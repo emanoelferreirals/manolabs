@@ -1,0 +1,91 @@
+/* ==========================================================
+   variables.css — DESIGN TOKENS GLOBAIS
+   Altere aqui para mudar o visual inteiro do site de uma vez.
+   ========================================================== */
+
+:root {
+
+  /* ---------- CORES PRINCIPAIS ---------- */
+  --color-bg:         #f5f3f0;   /* Fundo claro: tom papel com leve calor */
+  --color-text:       #1a1c1e;   /* Texto principal */
+  --color-text-muted: #3a3d40;   /* Texto secundário (subtítulo, descrições) */
+  --color-label:      #6b6f75;   /* Labels das bio-tags */
+
+  /* Acento neon (gradiente do logo) */
+  --color-neon-pink:  #ff3b8b;
+  --color-neon-blue:  #00c2ff;
+
+  /* Status verde online */
+  --color-status-ok:  #00ff00;
+
+  /* ---------- GLASS / CARDS ---------- */
+  --glass-bg:         rgba(255, 255, 255, 0.55);
+  --glass-border:     rgba(255, 255, 255, 0.8);
+  --glass-shadow:     rgba(0, 0, 0, 0.04);
+  --glass-blur:       14px;
+
+  --card-bg:          rgba(255, 255, 255, 0.5);
+  --card-border:      rgba(0, 0, 0, 0.05);
+  --card-hover-bg:    rgba(255, 255, 255, 0.75);
+  --card-hover-border: rgba(0, 194, 255, 0.4);
+  --card-hover-shadow: rgba(0, 0, 0, 0.08);
+
+  /* ---------- GRADE DE FUNDO (blueprint) ---------- */
+  --grid-color:       rgba(0, 0, 0, 0.03);
+  --grid-size:        32px;
+
+  /* ---------- TERMINAL ---------- */
+  --terminal-bg:      rgba(20, 22, 24, 0.9);
+  --terminal-text:    #b3f0ff;   /* Ciano suave */
+  --terminal-border:  rgba(255, 255, 255, 0.15);
+  --terminal-shadow:  rgba(0, 0, 0, 0.2);
+
+  /* ---------- THEME TOGGLE ---------- */
+  --toggle-bg:        rgba(255, 255, 255, 0.7);
+  --toggle-border:    rgba(255, 255, 255, 0.5);
+  --toggle-shadow:    rgba(0, 0, 0, 0.05);
+  --toggle-active-bg: #1a1c1e;
+  --toggle-active-text: #ffffff;
+  --toggle-text:      #444;
+
+  /* ---------- FONTES ---------- */
+  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+
+  /* ---------- BORDER RADIUS ---------- */
+  --radius-sm:   12px;
+  --radius-md:   24px;
+  --radius-lg:   28px;
+  --radius-pill: 60px;
+
+  /* ---------- TRANSIÇÃO PADRÃO ---------- */
+  --transition:  0.3s ease;
+}
+
+
+/* ==========================================================
+   DARK MODE — sobrescreve os tokens acima quando .dark está ativo
+   Apenas altere esses valores para customizar o tema escuro.
+   ========================================================== */
+
+body.dark {
+  --color-bg:          #0c0e10;
+  --color-text:        #eaeef2;
+  --color-text-muted:  #aaaaaa;
+
+  --glass-bg:          rgba(18, 22, 25, 0.65);
+  --glass-border:      rgba(255, 255, 255, 0.08);
+  --glass-shadow:      rgba(0, 0, 0, 0.4);
+
+  --card-bg:           rgba(18, 22, 25, 0.65);
+  --card-border:       rgba(255, 255, 255, 0.08);
+  --card-hover-bg:     rgba(30, 34, 38, 0.8);
+  --card-hover-border: var(--color-neon-pink);
+
+  --grid-color:        rgba(255, 255, 255, 0.04);
+
+  --toggle-bg:         rgba(20, 20, 20, 0.8);
+  --toggle-border:     rgba(255, 255, 255, 0.1);
+  --toggle-active-bg:  #f0f0f0;
+  --toggle-active-text: #000000;
+}

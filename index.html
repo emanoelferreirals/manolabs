@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MANOLABS | White Cyberpunk</title>
+
+  <!-- =====================================================
+       FONTES DO GOOGLE
+       Inter: texto geral  |  JetBrains Mono: dados/terminal
+       ===================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- =====================================================
+       CSS MODULAR — ordem importa!
+       1. variables  → tokens de design (cores, fontes…)
+       2. base       → reset e body
+       3. Componentes individuais
+       ===================================================== -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/theme-toggle.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       TOGGLE DE TEMA — fixo no canto superior direito
+       LAB = tema claro (white cyberpunk)
+       NEON = tema escuro (dark neon)
+       ===================================================== -->
+  <div class="theme-toggle" id="themeToggle">
+    <button id="lightBtn" class="active">⚡ LAB</button>
+    <button id="darkBtn">🌙 NEON</button>
+  </div>
+
+  <div class="container">
+
+    <!-- =================================================
+         HERO — Topo com título, status badge e subtítulo
+         ================================================= -->
+    <section class="hero">
+      <div class="glitch-wrapper">
+        <!-- O glitch é ativado via JS adicionando .glitch-active -->
+         <img src="img/logo.webp" alt="logo manolabs" class="logo">
+        <h1 id="mainTitle">MANOLABS</h1>
+      </div>
+
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>STATUS: ONLINE</span>
+      </div>
+
+      <p class="subtitle">
+        Explorando a intersecção entre software, automação e matéria.
+      </p>
+    </section>
+
+    <!-- =================================================
+         BIO — Ficha do desenvolvedor
+         ================================================= -->
+    <section class="glass-panel" style="margin-bottom: 3rem;">
+      <h2 class="section-title">📋 O DESENVOLVEDOR</h2>
+      <div class="bio-grid">
+
+        <div class="bio-item">
+          <span class="bio-label">LOCALIZAÇÃO</span>
+          <span class="bio-value">Sertão, PE // Setor Nordeste</span>
+        </div>
+
+        <div class="bio-item">
+          <span class="bio-label">ESPECIALIDADE</span>
+          <span class="bio-value">Fullstack | AI Automation | 3D Printing</span>
+        </div>
+
+        <div class="bio-item">
+          <span class="bio-label">FOCO ATUAL</span>
+          <span class="bio-value">Unificar fluxos digitais e manufatura aditiva.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================
+         LOGS — Cards de projetos
+         Para adicionar novo projeto: copie um .log-card
+         e atualize o LOG #, título, descrição e tech-tags.
+         ================================================= -->
+    <h2 style="font-weight: 500; margin: 2rem 0 0.5rem; font-size: 1.8rem;">
+      📂 LOGS RECUPERADOS
+    </h2>
+
+    <div class="logs-grid">
+
+      <div class="log-card">
+        <div class="log-id">LOG #001</div>
+        <div class="log-title">Automação de Landing Page</div>
+        <p style="font-size: 0.9rem; opacity: 0.8;">
+          Gerador dinâmico com IA para páginas de alta conversão.
+        </p>
+        <div class="tech-tags">
+          <span>Python</span><span>React</span><span>OpenAI</span>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <div class="log-id">LOG #002</div>
+        <div class="log-title">Prototipagem Componente MIDI</div>
+        <p style="font-size: 0.9rem; opacity: 0.8;">
+          Controlador físico impresso em 3D com firmware customizado.
+        </p>
+        <div class="tech-tags">
+          <span>C++</span><span>Fusion360</span><span>12h impressão</span>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <div class="log-id">LOG #003</div>
+        <div class="log-title">Dashboard White Cyberpunk</div>
+        <p style="font-size: 0.9rem; opacity: 0.8;">
+          Interface limpa para monitoramento de sistemas embarcados.
+        </p>
+        <div class="tech-tags">
+          <span>TypeScript</span><span>Node.js</span><span>MQTT</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =================================================
+         TERMINAL — Footer com efeito de digitação
+         O texto digitado é definido em js/typewriter.js
+         ================================================= -->
+    <div class="terminal">
+      <span class="prompt">emanoel@manolabs:~$</span>
+      <span id="typedText"></span><span class="cursor">█</span>
+    </div>
+
+    <p class="footer-copy">© MANOLABS — LAB AESTHETIC</p>
+
+  </div><!-- /container -->
+
+  <!-- =====================================================
+       JS MODULAR — carregados no final do body
+       Ordem: glitch → theme → typewriter
+       ===================================================== -->
+  <script src="js/glitch.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/typewriter.js"></script>
+
+</body>
+</html>

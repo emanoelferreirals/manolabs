@@ -1,0 +1,139 @@
+/* ==========================================================
+   cards.css — GLASS PANELS E CARDS DE PROJETOS
+   Estilos para o painel glass da bio e os log-cards de projetos.
+   ========================================================== */
+
+/* ---------- GLASS PANEL (painel grande da bio) ---------- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 15px 30px var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.2rem;
+  transition: all var(--transition);
+}
+
+/* Dark: herda via variáveis, mas declaramos o override explicitamente */
+body.dark .glass-panel {
+  background: var(--glass-bg);          /* já atualizado pelo dark em variables.css */
+  border-color: var(--glass-border);
+  box-shadow: 0 15px 30px var(--glass-shadow);
+}
+
+/* ---------- TÍTULO DAS SEÇÕES ---------- */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 1.8rem;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- GRID DE BIO (linha de dados do desenvolvedor) ---------- */
+.bio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.bio-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Label pequena em monospace (ex: "LOCALIZAÇÃO") */
+.bio-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-label);
+}
+
+/* Valor em gradiente neon (ex: "Sertão, PE") */
+.bio-value {
+  font-weight: 500;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, var(--color-neon-pink) 0%, var(--color-neon-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- GRID DE PROJETOS (LOG CARDS) ---------- */
+.logs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Card individual de projeto */
+.log-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.5px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.8rem;
+  transition: all var(--transition);
+  cursor: default;
+}
+
+/* Hover com lift e borda neon */
+.log-card:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--card-hover-border);
+  box-shadow: 0 20px 30px -10px var(--card-hover-shadow);
+  transform: translateY(-4px);
+}
+
+/* Dark override dos cards */
+body.dark .log-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: 0 15px 30px var(--glass-shadow);
+}
+
+body.dark .log-card:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--card-hover-border);
+}
+
+/* Identificador do log em monospace pink (ex: "LOG #001") */
+.log-id {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-neon-pink);
+  margin-bottom: 0.6rem;
+}
+
+/* Título do projeto */
+.log-title {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- TECH TAGS (badges de tecnologias) ---------- */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.tech-tags span {
+  background: rgba(0, 0, 0, 0.04);
+  padding: 0.3rem 0.8rem;
+  border-radius: 40px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}

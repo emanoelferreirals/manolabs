@@ -1,0 +1,41 @@
+/* ==========================================================
+   terminal.css — FOOTER TERMINAL
+   O bloco de terminal no final da página com efeito de digitação.
+   ========================================================== */
+
+/* Container principal do terminal */
+.terminal {
+  margin-top: 5rem;
+  background: var(--terminal-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  color: var(--terminal-text);
+  box-shadow: 0 20px 35px var(--terminal-shadow);
+  border: 1px solid var(--terminal-border);
+}
+
+/* Prompt colorido: "emanoel@manolabs:~$" */
+.prompt {
+  color: var(--color-neon-pink);
+}
+
+/* Cursor piscante após o texto digitado */
+.cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- RODAPÉ ---------- */
+.footer-copy {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  opacity: 0.5;
+  font-family: var(--font-mono);
+}
