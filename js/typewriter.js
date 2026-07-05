@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!typedEl) return;
 
   /* ---- CONFIGURAÇÕES ---- */
-  const message   = '"Obrigado pela visita. Vamos construir algo?"'; // Texto a digitar
+  const message   = '"Obrigado pela visita. :)"'; // Texto a digitar
   const speed     = 50;    // ms entre cada letra (menor = mais rápido)
   const startDelay = 400;  // ms de delay antes de começar a digitar
 

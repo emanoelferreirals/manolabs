@@ -1,0 +1,81 @@
+/* ==========================================================
+   nav.css — NAVEGAÇÃO SUPERIOR
+   Barra transparente, sem bloco de cor separado — os links
+   flutuam sobre a mesma textura do resto da página.
+   ========================================================== */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(10, 10, 15, 0.7);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Nome/logo — leva de volta ao topo */
+.site-nav .nav-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-nav .nav-brand:hover {
+  color: var(--color-accent);
+}
+
+/* Grupo de links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+}
+
+.nav-links a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Pequeno separador entre o grupo de seções internas e os outros projetos */
+.nav-links .nav-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--color-border);
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 1rem 1.2rem;
+  }
+
+  .nav-links .nav-divider {
+    display: none;
+  }
+}

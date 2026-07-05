@@ -1,0 +1,30 @@
+/* ==========================================================
+   contact.css — SEÇÃO DE CONTATO
+   ========================================================== */
+
+.contact-text {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 520px;
+  margin-bottom: 1.6rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.contact-links a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  border-bottom-color: var(--color-accent);
+}

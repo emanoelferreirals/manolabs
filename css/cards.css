@@ -1,13 +1,13 @@
 /* ==========================================================
-   cards.css — GLASS PANELS E CARDS DE PROJETOS
-   Estilos para o painel glass da bio e os log-cards de projetos.
+   cards.css — PAINÉIS E CARDS DE PROJETOS
+   Estilos para o painel da bio e os log-cards de projetos.
+   Painéis técnicos sólidos, sem blur — alinhados ao
+   Music Studio / Áudio Lab.
    ========================================================== */
 
-/* ---------- GLASS PANEL (painel grande da bio) ---------- */
+/* ---------- PAINEL (bio) ---------- */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--glass-border);
   box-shadow: 0 15px 30px var(--glass-shadow);
   border-radius: var(--radius-lg);
@@ -15,22 +15,24 @@
   transition: all var(--transition);
 }
 
-/* Dark: herda via variáveis, mas declaramos o override explicitamente */
-body.dark .glass-panel {
-  background: var(--glass-bg);          /* já atualizado pelo dark em variables.css */
-  border-color: var(--glass-border);
-  box-shadow: 0 15px 30px var(--glass-shadow);
-}
-
 /* ---------- TÍTULO DAS SEÇÕES ---------- */
 .section-title {
+  font-family: var(--font-display);
   font-size: 1.8rem;
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 1.8rem;
   letter-spacing: -0.3px;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.7rem;
+}
+
+/* Marcador mono antes do título (substitui os emojis) */
+.section-title .section-index {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
 /* ---------- GRID DE BIO (linha de dados do desenvolvedor) ---------- */
@@ -56,14 +58,11 @@ body.dark .glass-panel {
   color: var(--color-label);
 }
 
-/* Valor em gradiente neon (ex: "Sertão, PE") */
+/* Valor — cor sólida do acento (sem gradiente de texto) */
 .bio-value {
   font-weight: 500;
   font-size: 1.25rem;
-  background: linear-gradient(135deg, var(--color-neon-pink) 0%, var(--color-neon-blue) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-accent);
 }
 
 /* ---------- GRID DE PROJETOS (LOG CARDS) ---------- */
@@ -77,9 +76,7 @@ body.dark .glass-panel {
 /* Card individual de projeto */
 .log-card {
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 0.5px solid var(--card-border);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
   padding: 1.8rem;
   transition: all var(--transition);
@@ -94,31 +91,21 @@ body.dark .glass-panel {
   transform: translateY(-4px);
 }
 
-/* Dark override dos cards */
-body.dark .log-card {
-  background: var(--card-bg);
-  border-color: var(--card-border);
-  box-shadow: 0 15px 30px var(--glass-shadow);
-}
-
-body.dark .log-card:hover {
-  background: var(--card-hover-bg);
-  border-color: var(--card-hover-border);
-}
-
-/* Identificador do log em monospace pink (ex: "LOG #001") */
+/* Identificador do projeto em monospace (ex: "PROJETO 01") */
 .log-id {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--color-neon-pink);
+  color: var(--color-accent);
   margin-bottom: 0.6rem;
 }
 
 /* Título do projeto */
 .log-title {
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.3rem;
   margin-bottom: 0.8rem;
+  color: var(--color-text);
 }
 
 /* ---------- TECH TAGS (badges de tecnologias) ---------- */
@@ -132,8 +119,9 @@ body.dark .log-card:hover {
 }
 
 .tech-tags span {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--chip-bg);
+  color: var(--chip-text);
   padding: 0.3rem 0.8rem;
-  border-radius: 40px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--chip-border);
 }

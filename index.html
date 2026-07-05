@@ -3,25 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MANOLABS | White Cyberpunk</title>
+  <title>MANOLABS — Emanoel, Sertão de Pernambuco</title>
+
+  <meta name="description" content="ManoLabs é o laboratório pessoal de Emanoel, no Sertão de Pernambuco: ferramentas de áudio, automações e hardware construídos do zero.">
+  <meta property="og:title" content="MANOLABS">
+  <meta property="og:description" content="Ferramentas de áudio, automações e hardware construídos do zero, no Sertão de Pernambuco.">
+  <meta property="og:type" content="website">
+  <!-- Substitua pela URL real do site quando publicado -->
+  <meta property="og:url" content="https://seu-dominio.com">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/theme-toggle.css">
+  <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/contact.css">
   <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body id="topo">
 
-  <div class="theme-toggle" id="themeToggle">
-    <button id="lightBtn" class="active">⚡ LAB</button>
-    <button id="darkBtn">🌙 NEON</button>
-  </div>
+  <nav class="site-nav">
+    <a href="#topo" class="nav-brand">MANOLABS</a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+      <span class="nav-divider"></span>
+      <!-- Links para os outros dois sites do ecossistema — trocar pelas URLs reais -->
+      <a href="https://seu-dominio.com/music-studio" target="_blank" rel="noopener">Music Studio</a>
+      <a href="https://seu-dominio.com/audio-lab" target="_blank" rel="noopener">Áudio Lab</a>
+    </div>
+  </nav>
 
   <div class="container">
 
@@ -37,38 +54,96 @@
       </div>
 
       <p class="subtitle">
-        Orquestrando inteligência artificial, interfaces de alta performance e engenharia física em soluções autônomas.
+        Construo ferramentas de áudio, automações de hardware e software que uso no meu próprio fluxo de trabalho.
       </p>
     </section>
 
-    <section class="glass-panel" style="margin-bottom: 3rem;">
-      <h2 class="section-title">📋 O DESENVOLVEDOR</h2>
+    <section class="glass-panel" id="sobre" style="margin-bottom: 3rem;">
+      <h2 class="section-title"><span class="section-index">—</span> Sobre mim</h2>
+
+      <p class="contact-text" style="margin-bottom: 1.6rem;">
+        Sou o Emanoel, técnico em informática e servidor público em Salgueiro, no Sertão de Pernambuco. Nas horas vagas mexo com eletrônica e música, e é daqui que construo a maior parte do que você vê neste site: interfaces, automações e peças de hardware montadas do zero...
+      </p>
+
       <div class="bio-grid">
-
         <div class="bio-item">
-          <span class="bio-label">LOCALIZAÇÃO</span>
-          <span class="bio-value" id="bioLocalizacao">---</span>
+          <span class="bio-label">ONDE</span>
+          <span class="bio-value">Salgueiro - PE // Sertão</span>
         </div>
 
         <div class="bio-item">
-          <span class="bio-label">ESPECIALIDADE</span>
-          <span class="bio-value" id="bioEspecialidade">---</span>
+          <span class="bio-label">NO MOMENTO</span>
+          <span class="bio-value">Controladores MIDI & peças 3D</span>
         </div>
-
-        <div class="bio-item">
-          <span class="bio-label">FOCO ATUAL</span>
-          <span class="bio-value" id="bioFoco">---</span>
-        </div>
-
       </div>
     </section>
 
-    <h2 style="font-weight: 500; margin: 2rem 0 0.5rem; font-size: 1.8rem;">
-      📂 PROJECTS
+    <h2 class="section-title" id="projetos" style="margin: 2rem 0 0.5rem;">
+      <span class="section-index">—</span> Projetos
     </h2>
 
-    <div class="logs-grid" id="projectsContainer">
+    <div class="logs-grid">
+
+      <div class="log-card">
+        <div class="log-id">PROJETO 01</div>
+        <h3 class="log-title">FRETBOARD MAPPER & AUDIO LAB</h3>
+        <p class="subtitle" style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; text-align: left; max-width: 100%;">
+          Mostra as escalas no braço do violão e toca por cima uma base musical ao vivo, com suporte ao sistema CAGED. Roda direto no navegador, sem precisar de servidor.
+        </p>
+        <div class="tech-tags">
+          <span>Vanilla JS</span><span>Síntese de Áudio</span><span>CSS Grid</span><span>UX Design</span>
+        </div>
+        <!-- Substitua pela URL real -->
+        <a href="fretboard-mapper/index.html" target="_blank" rel="noopener"
+           style="display: inline-block; margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent); text-decoration: none; font-weight: 600;">
+          Ver projeto ↗
+        </a>
       </div>
+
+      <div class="log-card">
+        <div class="log-id">PROJETO 02</div>
+        <h3 class="log-title">AUDIO LAB // FX EDITOR</h3>
+        <p class="subtitle" style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; text-align: left; max-width: 100%;">
+          Editor de efeitos de áudio direto no navegador: sobe o arquivo, mostra a forma de onda em tempo real e aplica reverb, delay, distorção, lofi ou bass boost. Exporta em MP3 sem passar por servidor.
+        </p>
+        <div class="tech-tags">
+          <span>Web Audio API</span><span>HTML5 Canvas</span><span>OfflineAudioContext</span><span>Lame.js</span>
+        </div>
+        <!-- Substitua pela URL real -->
+        <a href="audio-editor/index.html" target="_blank" rel="noopener"
+           style="display: inline-block; margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-accent); text-decoration: none; font-weight: 600;">
+          Ver projeto ↗
+        </a>
+      </div>
+
+      <div class="log-card">
+        <div class="log-id">PROJETO 03</div>
+        <h3 class="log-title">MANOLABS MIDI CONTROLLER</h3>
+        <p class="subtitle" style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; text-align: left; max-width: 100%;">
+          Protótipo de controlador MIDI físico para produção musical, com o chassi todo projetado e impresso em 3D.
+        </p>
+        <div class="tech-tags">
+          <span>Raspberry Pi</span><span>MicroPython</span><span>Impressão 3D</span><span>Modelagem CAD</span>
+        </div>
+        <span style="display: inline-block; margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-label); font-weight: 600;">
+          Em construção
+        </span>
+      </div>
+
+    </div>
+
+    <section class="glass-panel" id="contato" style="margin-top: 3rem;">
+      <h2 class="section-title"><span class="section-index">—</span> Contato</h2>
+      <p class="contact-text">
+        Quer trocar uma ideia sobre algum desses projetos, ou tem alguma automação, ferramenta de áudio ou peça pra imprimir em mente? Me chama.
+      </p>
+      <div class="contact-links">
+        <!-- Troque pelos seus contatos reais -->
+        <a href="mailto:emanoelfls.dev@gmail.com" target="_blank" rel="noopener">Email</a>
+        <a href="https://github.com/emanoelferreirals" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://instagram.com/manolabsoficial" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
 
     <div class="terminal">
       <span class="prompt">emanoel@manolabs:~$</span>
@@ -77,9 +152,9 @@
 
     <p class="footer-copy">© MANOLABS — 2026</p>
 
-  </div><script src="js/dados.js"></script>
+  </div>
+
   <script src="js/glitch.js"></script>
-  <script src="js/theme.js"></script>
   <script src="js/typewriter.js"></script>
 
 </body>

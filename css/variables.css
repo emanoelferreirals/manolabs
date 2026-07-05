@@ -1,91 +1,73 @@
 /* ==========================================================
    variables.css — DESIGN TOKENS GLOBAIS
+   Paleta alinhada ao Music Studio / Áudio Lab (dark técnico).
    Altere aqui para mudar o visual inteiro do site de uma vez.
    ========================================================== */
 
 :root {
 
   /* ---------- CORES PRINCIPAIS ---------- */
-  --color-bg:         #f5f3f0;   /* Fundo claro: tom papel com leve calor */
-  --color-text:       #1a1c1e;   /* Texto principal */
-  --color-text-muted: #3a3d40;   /* Texto secundário (subtítulo, descrições) */
-  --color-label:      #6b6f75;   /* Labels das bio-tags */
+  --color-bg:         #0a0a0f;   /* Fundo quase preto, igual aos outros dois projetos */
+  --color-surface:    #111318;   /* Painéis / cards — um tom acima do fundo */
+  --color-border:     #1e1e2e;   /* Bordas sutis dos painéis */
+  --color-text:       #eaeef2;   /* Texto principal */
+  --color-text-muted: #a8adb5;   /* Texto secundário (subtítulo, descrições) */
+  --color-label:      #7a7f87;   /* Labels das bio-tags */
 
-  /* Acento neon (gradiente do logo) */
+  /* Acento principal — mesmo verde-limão do Music Studio */
+  --color-accent:      #c8ff5a;
+  --color-accent-dim:  rgba(200, 255, 90, 0.12);
+
+  /* Acentos secundários — usados com moderação (glitch, prompt do terminal) */
   --color-neon-pink:  #ff3b8b;
   --color-neon-blue:  #00c2ff;
 
   /* Status verde online */
   --color-status-ok:  #00ff00;
 
-  /* ---------- GLASS / CARDS ---------- */
-  --glass-bg:         rgba(255, 255, 255, 0.55);
-  --glass-border:     rgba(255, 255, 255, 0.8);
-  --glass-shadow:     rgba(0, 0, 0, 0.04);
-  --glass-blur:       14px;
+  /* ---------- PAINÉIS / CARDS (fundo sólido, sem blur) ---------- */
+  --glass-bg:         var(--color-surface);
+  --glass-border:     var(--color-border);
+  --glass-shadow:     rgba(0, 0, 0, 0.35);
+  --glass-blur:       0px;
 
-  --card-bg:          rgba(255, 255, 255, 0.5);
-  --card-border:      rgba(0, 0, 0, 0.05);
-  --card-hover-bg:    rgba(255, 255, 255, 0.75);
-  --card-hover-border: rgba(0, 194, 255, 0.4);
-  --card-hover-shadow: rgba(0, 0, 0, 0.08);
+  --card-bg:          var(--color-surface);
+  --card-border:      var(--color-border);
+  --card-hover-bg:    #161922;
+  --card-hover-border: var(--color-accent);
+  --card-hover-shadow: rgba(0, 0, 0, 0.45);
+
+  /* Chips de tecnologia */
+  --chip-bg:          #1a1d24;
+  --chip-border:      var(--color-border);
+  --chip-text:        var(--color-text-muted);
 
   /* ---------- GRADE DE FUNDO (blueprint) ---------- */
-  --grid-color:       rgba(0, 0, 0, 0.03);
+  --grid-color:       rgba(255, 255, 255, 0.05);
   --grid-size:        32px;
 
   /* ---------- TERMINAL ---------- */
-  --terminal-bg:      rgba(20, 22, 24, 0.9);
-  --terminal-text:    #b3f0ff;   /* Ciano suave */
-  --terminal-border:  rgba(255, 255, 255, 0.15);
-  --terminal-shadow:  rgba(0, 0, 0, 0.2);
+  --terminal-bg:      #111318;
+  --terminal-text:    var(--color-accent);
+  --terminal-border:  var(--color-border);
+  --terminal-shadow:  rgba(0, 0, 0, 0.35);
 
-  /* ---------- THEME TOGGLE ---------- */
-  --toggle-bg:        rgba(255, 255, 255, 0.7);
-  --toggle-border:    rgba(255, 255, 255, 0.5);
-  --toggle-shadow:    rgba(0, 0, 0, 0.05);
-  --toggle-active-bg: #1a1c1e;
-  --toggle-active-text: #ffffff;
-  --toggle-text:      #444;
+  /* ---------- BADGE DE STATUS ---------- */
+  --status-bg:        var(--color-surface);
+  --status-border:    var(--color-border);
+  --status-text:      var(--color-text-muted);
 
   /* ---------- FONTES ---------- */
-  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono:   'JetBrains Mono', monospace;
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
 
   /* ---------- BORDER RADIUS ---------- */
-  --radius-sm:   12px;
-  --radius-md:   24px;
-  --radius-lg:   28px;
-  --radius-pill: 60px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   14px;
+  --radius-pill: 40px;
 
   /* ---------- TRANSIÇÃO PADRÃO ---------- */
   --transition:  0.3s ease;
-}
-
-
-/* ==========================================================
-   DARK MODE — sobrescreve os tokens acima quando .dark está ativo
-   Apenas altere esses valores para customizar o tema escuro.
-   ========================================================== */
-
-body.dark {
-  --color-bg:          #0c0e10;
-  --color-text:        #eaeef2;
-  --color-text-muted:  #aaaaaa;
-
-  --glass-bg:          rgba(18, 22, 25, 0.65);
-  --glass-border:      rgba(255, 255, 255, 0.08);
-  --glass-shadow:      rgba(0, 0, 0, 0.4);
-
-  --card-bg:           rgba(18, 22, 25, 0.65);
-  --card-border:       rgba(255, 255, 255, 0.08);
-  --card-hover-bg:     rgba(30, 34, 38, 0.8);
-  --card-hover-border: var(--color-neon-pink);
-
-  --grid-color:        rgba(255, 255, 255, 0.04);
-
-  --toggle-bg:         rgba(20, 20, 20, 0.8);
-  --toggle-border:     rgba(255, 255, 255, 0.1);
-  --toggle-active-bg:  #f0f0f0;
-  --toggle-active-text: #000000;
 }

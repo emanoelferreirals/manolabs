@@ -10,7 +10,7 @@
  * @param {HTMLElement} el       - Elemento alvo
  * @param {number}      duration - Duração do glitch em ms
  */
-function triggerGlitch(el, duration = 500) {
+function triggerGlitch(el, duration = 1600) {
   el.classList.add('glitch-active');
   setTimeout(() => el.classList.remove('glitch-active'), duration);
 }
@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!title) return;
 
   // Dispara glitch ao carregar a página (com pequeno delay)
-  window.addEventListener('load', () => triggerGlitch(title, 600));
+  window.addEventListener('load', () => triggerGlitch(title, 1600));
 
   // Dispara glitch ao clicar no título (interação do usuário)
-  title.addEventListener('click', () => triggerGlitch(title, 500));
+  title.addEventListener('click', () => triggerGlitch(title, 1200));
 });
