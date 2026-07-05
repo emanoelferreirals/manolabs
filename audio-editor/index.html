@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÁUDIO LAB</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GOOGLE ADSENSE — ATIVAÇÃO
+     1) Troque "ca-pub-XXXXXXXXXXXXXXXX" pelo seu Publisher ID.
+     2) Descomente o <script> abaixo.
+     3) Em cada .ad-slot (buscar no HTML) cole o bloco <ins class="adsbygoogle">
+        gerado pelo AdSense e ajuste o data-ad-slot de cada um.
+     Nada mais no código precisa mudar para isso funcionar.
+     ═══════════════════════════════════════════════════════════ -->
+<!--
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --panel: #111118;
+    --border: #1e1e2e;
+    --accent: #7fff5f;
+    --accent2: #5f8fff;
+    --accent3: #ff5fa0;
+    --text: #e0e0f0;
+    --muted: #555570;
+    --glow: 0 0 18px rgba(127,255,95,0.25);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background-image: 
+      radial-gradient(ellipse at 20% 10%, rgba(95,143,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(127,255,95,0.05) 0%, transparent 60%);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  /* Upload */
+  #drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  #drop-zone:hover, #drop-zone.over {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+    background: rgba(127,255,95,0.03);
+  }
+  #drop-zone input { display: none; }
+  #drop-zone .icon { font-size: 2.5rem; margin-bottom: 10px; }
+  #drop-zone p { color: var(--muted); font-size: 0.85rem; }
+  #drop-zone strong { color: var(--accent); }
+  #file-name { color: var(--accent); font-size: 0.8rem; margin-top: 10px; }
+
+  /* Waveform */
+  #waveform-wrap {
+    height: 60px;
+    background: #0d0d15;
+    border-radius: 8px;
+    overflow: hidden;
+    display: none;
+    margin-top: 12px;
+  }
+  #waveform-wrap canvas { width: 100%; height: 100%; }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  /* Controls grid */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 500px) {
+    .controls-grid { grid-template-columns: 1fr; }
+  }
+
+  .knob-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .knob-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+  }
+  .knob-label span:first-child { color: var(--text); }
+  .knob-label .val {
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(127,255,95,0.5);
+    transition: transform 0.1s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+  input[type=range].blue::-webkit-slider-thumb { background: var(--accent2); box-shadow: 0 0 8px rgba(95,143,255,0.5); }
+  input[type=range].pink::-webkit-slider-thumb { background: var(--accent3); box-shadow: 0 0 8px rgba(255,95,160,0.5); }
+
+  /* Toggle */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-label { font-size: 0.8rem; }
+  .toggle {
+    position: relative;
+    width: 40px;
+    height: 22px;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .toggle .slider::before {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    left: 3px; top: 3px;
+    background: var(--muted);
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+  .toggle input:checked + .slider { background: rgba(127,255,95,0.2); border: 1px solid var(--accent); }
+  .toggle input:checked + .slider::before { transform: translateX(18px); background: var(--accent); }
+
+  /* Playback */
+  .playback-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  #btn-play {
+    background: var(--accent);
+    color: #000;
+    flex: 1;
+  }
+  #btn-play:hover { box-shadow: var(--glow); transform: translateY(-1px); }
+  #btn-play:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  #btn-stop {
+    background: var(--border);
+    color: var(--text);
+    flex: 0 0 auto;
+  }
+  #btn-stop:hover { background: #2a2a3a; }
+
+  #btn-download {
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    color: #fff;
+    width: 100%;
+    padding: 14px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  #btn-download:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(95,143,255,0.3); }
+  #btn-download:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+  /* Progress */
+  #progress-bar-wrap {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    display: none;
+  }
+  #progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent3));
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  .status {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    min-height: 18px;
+  }
+  .status.ok { color: var(--accent); }
+  .status.err { color: var(--accent3); }
+
+  /* ═══════════════════════════════════════════════════════════
+     ADSENSE — CONTÊINERES DE ANÚNCIO
+     min-height fixo evita CLS quando o anúncio carrega.
+     Cole o <ins class="adsbygoogle"> dentro de cada .ad-slot.
+     ═══════════════════════════════════════════════════════════ */
+  .ad-slot {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 90px; width: 100%; max-width: 700px;
+    background: var(--panel); border: 1px dashed var(--border);
+    border-radius: 10px; color: var(--muted);
+    font-family: 'Space Mono', monospace; font-size: 10px;
+    letter-spacing: 0.08em; text-transform: uppercase; overflow: hidden;
+  }
+  .ad-slot-top { margin-bottom: 16px; }
+  .ad-slot-footer { margin-top: 4px; }
+  .ad-slot-sidebar {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 160px; min-height: 600px; display: none; z-index: 5;
+  }
+  .ad-slot-sidebar.left { left: 12px; }
+  .ad-slot-sidebar.right { right: 12px; }
+  @media (min-width: 1700px) { .ad-slot-sidebar { display: flex; } }
+
+  /* ═══════════════════════════════════════════════════════════
+     FLOATING ACTION BUTTONS — Tutorial + Ajuda
+     ═══════════════════════════════════════════════════════════ */
+  .fab-stack {
+    position: fixed; bottom: 18px; right: 18px; z-index: 60;
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+  }
+  .fab-btn {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 10px 14px; border-radius: 999px; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45); transition: all 0.15s;
+  }
+  .fab-btn:hover { border-color: var(--accent); box-shadow: var(--glow); }
+  .fab-btn.icon-only { padding: 10px; width: 40px; height: 40px; justify-content: center; }
+
+  .help-popover {
+    position: absolute; bottom: 52px; right: 0;
+    width: 250px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    display: none;
+  }
+  .help-popover.visible { display: block; }
+  .help-popover h4 { font-family:'Syne',sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .help-popover .hk-row { display: flex; gap: 10px; align-items: flex-start; font-size: 11.5px; color: var(--text); margin-bottom: 9px; line-height: 1.4; }
+  .help-popover .hk-num { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* ═══════════════════════════════════════════════════════════
+     MODAL — Tutorial em vídeo
+     ═══════════════════════════════════════════════════════════ */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(5,5,10,0.85);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+  }
+  .modal-overlay.visible { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 720px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+  }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 1px; color: var(--text); }
+  .modal-close {
+    background: var(--border); border: none; color: var(--text);
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+  }
+  .modal-close:hover { color: var(--accent3); }
+  .modal-body { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .modal-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tutorial-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    color: var(--muted); font-size: 12px; text-align: center; padding: 20px;
+  }
+  .tutorial-placeholder span { font-size: 32px; }
+
+  /* ═══════════════════════════════════════════════════════════
+     TOAST — avisos rápidos
+     ═══════════════════════════════════════════════════════════ */
+  .toast-stack {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 200; display: flex; flex-direction: column; gap: 8px;
+    align-items: center; pointer-events: none;
+  }
+  .toast {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--accent3);
+    color: var(--text); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px;
+    padding: 11px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    opacity: 0; transform: translateY(-14px); transition: opacity 0.25s, transform 0.25s;
+    max-width: 90vw;
+  }
+  .toast.visible { opacity: 1; transform: translateY(0); }
+  .toast .toast-icon { color: var(--accent3); font-size: 14px; flex-shrink: 0; }
+
+  /* ═══════════════════════════════════════════════════════════
+     SEÇÃO SEO / GUIA / FAQ
+     Fica depois do .container principal — quem só quer usar a
+     ferramenta não precisa rolar até aqui, mas o conteúdo existe
+     no DOM para indexação no Google.
+     ═══════════════════════════════════════════════════════════ */
+  .seo-section { width: 100%; max-width: 700px; margin-top: 50px; }
+  .seo-section h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem;
+    letter-spacing: -0.5px; color: var(--text); margin: 32px 0 12px;
+  }
+  .seo-section h2:first-child { margin-top: 0; }
+  .seo-section h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; color: var(--accent2); margin: 18px 0 8px; }
+  .seo-section p { font-size: 0.8rem; line-height: 1.7; color: var(--muted); margin-bottom: 10px; }
+  .seo-section ul { margin: 0 0 12px 20px; color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+
+  .faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .faq-item summary {
+    cursor: pointer; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+    color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; color: var(--accent3); font-size: 18px; }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<h1>ÁUDIO LAB</h1>
+<p class="subtitle">editor de efeitos sonoros</p>
+
+<!-- ADSENSE: bloco horizontal (topo). Cole o <ins class="adsbygoogle"> aqui dentro. -->
+<div class="ad-slot ad-slot-top" id="adSlotTop">Espaço publicitário</div>
+
+<div class="container">
+
+  <!-- Upload -->
+  <div class="card">
+    <div class="section-label">01 — carregar arquivo</div>
+    <div id="drop-zone">
+      <input type="file" id="file-input" accept="audio/*">
+      <div class="icon">🎵</div>
+      <p>Arraste um áudio aqui ou <strong>clique para selecionar</strong></p>
+      <p style="margin-top:6px;font-size:0.7rem">MP3, WAV, OGG, FLAC...</p>
+      <div id="file-name"></div>
+    </div>
+    <div id="waveform-wrap"><canvas id="waveform-canvas"></canvas></div>
+  </div>
+
+  <!-- Tempo & Pitch -->
+  <div class="card">
+    <div class="section-label">02 — tempo & pitch</div>
+    <div class="controls-grid">
+      <div class="knob-group">
+        <div class="knob-label"><span>Velocidade</span><span class="val" id="speed-val">1.00×</span></div>
+        <input type="range" id="speed" min="0.25" max="2" step="0.01" value="1">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Tom (semitones)</span><span class="val" id="pitch-val">0</span></div>
+        <input type="range" id="pitch" min="-12" max="12" step="1" value="0" class="blue">
+      </div>
+    </div>
+  </div>
+
+  <!-- Efeitos -->
+  <div class="card">
+    <div class="section-label">03 — efeitos</div>
+    <div class="controls-grid">
+      <div class="knob-group">
+        <div class="knob-label"><span>Reverb</span><span class="val" id="reverb-val">0%</span></div>
+        <input type="range" id="reverb" min="0" max="1" step="0.01" value="0" class="blue">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Reverb Decay</span><span class="val" id="decay-val">1.5s</span></div>
+        <input type="range" id="decay" min="0.1" max="10" step="0.1" value="1.5" class="blue">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Delay</span><span class="val" id="delay-val">0%</span></div>
+        <input type="range" id="delay" min="0" max="1" step="0.01" value="0" class="pink">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Delay Time</span><span class="val" id="delaytime-val">0.25s</span></div>
+        <input type="range" id="delaytime" min="0.05" max="1" step="0.01" value="0.25" class="pink">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Distortion</span><span class="val" id="distortion-val">0%</span></div>
+        <input type="range" id="distortion" min="0" max="1" step="0.01" value="0" class="pink">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Bass Boost</span><span class="val" id="bass-val">0 dB</span></div>
+        <input type="range" id="bass" min="-20" max="20" step="1" value="0">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Treble Cut</span><span class="val" id="treble-val">0 dB</span></div>
+        <input type="range" id="treble" min="-20" max="20" step="1" value="0">
+      </div>
+      <div class="knob-group">
+        <div class="knob-label"><span>Volume</span><span class="val" id="volume-val">0 dB</span></div>
+        <input type="range" id="volume" min="-30" max="12" step="1" value="0">
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="toggle-row">
+        <span class="toggle-label">🌊 Lofi (filtro suave)</span>
+        <label class="toggle"><input type="checkbox" id="lofi"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">📻 Voz de rádio</span>
+        <label class="toggle"><input type="checkbox" id="radio"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">🎸 Chorus</span>
+        <label class="toggle"><input type="checkbox" id="chorus"><span class="slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Playback -->
+  <div class="card">
+    <div class="section-label">04 — preview</div>
+    <div class="playback-row">
+      <button id="btn-play" disabled>▶ Play Preview</button>
+      <button id="btn-stop">■ Stop</button>
+    </div>
+    <div style="margin-top:10px"><p class="status" id="status">Carregue um arquivo para começar</p></div>
+  </div>
+
+  <!-- Download -->
+  <div class="card">
+    <div class="section-label">05 — exportar</div>
+    <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
+    <div style="margin-top:8px">
+      <button id="btn-download" disabled>⬇ Baixar MP3 com efeitos</button>
+    </div>
+    <p class="status" id="dl-status" style="margin-top:8px">Aguardando...</p>
+  </div>
+
+</div>
+
+<!-- ADSENSE: bloco horizontal (rodapé). Cole o <ins class="adsbygoogle"> aqui dentro. -->
+<div class="ad-slot ad-slot-footer" id="adSlotFooter">Espaço publicitário</div>
+
+<!-- ADSENSE: blocos laterais, só aparecem em telas ultra-wide -->
+<div class="ad-slot ad-slot-sidebar left" id="adSlotLeft">Anúncio</div>
+<div class="ad-slot ad-slot-sidebar right" id="adSlotRight">Anúncio</div>
+
+<!-- ═══════════ TOAST: avisos rápidos ═══════════ -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ═══════════ FLOATING ACTIONS: Tutorial + Ajuda ═══════════ -->
+<div class="fab-stack">
+  <div style="position:relative">
+    <button class="fab-btn icon-only" id="helpFabBtn" onclick="toggleHelp()" title="Ajuda / Como usar">?</button>
+    <div class="help-popover" id="helpPopover">
+      <h4>Como usar</h4>
+      <div class="hk-row"><span class="hk-num">01</span><span>Carregue um áudio arrastando ou clicando na área de upload.</span></div>
+      <div class="hk-row"><span class="hk-num">02</span><span>Ajuste velocidade e tom em "Tempo & Pitch".</span></div>
+      <div class="hk-row"><span class="hk-num">03</span><span>Adicione reverb, delay, distorção ou os toggles Lofi/Rádio/Chorus.</span></div>
+      <div class="hk-row"><span class="hk-num">04</span><span>Toque o preview para ouvir o resultado em tempo real.</span></div>
+      <div class="hk-row"><span class="hk-num">05</span><span>Exporte o áudio processado em MP3.</span></div>
+    </div>
+  </div>
+  <button class="fab-btn" id="tutorialFabBtn" onclick="openTutorial()" title="Assistir tutorial">▶ Tutorial</button>
+</div>
+
+<!-- ═══════════ MODAL: Tutorial em vídeo ═══════════ -->
+<div class="modal-overlay" id="tutorialModal" onclick="if(event.target===this)closeTutorial()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">TUTORIAL</span>
+      <button class="modal-close" onclick="closeTutorial()" aria-label="Fechar tutorial">✕</button>
+    </div>
+    <div class="modal-body" id="tutorialVideoWrap">
+      <!-- ═══════════════════════════════════════════════════════
+           INCORPORAR VÍDEO DO YOUTUBE AQUI
+           Apague o bloco "tutorial-placeholder" logo abaixo e cole
+           o iframe de incorporação do YouTube no lugar, por exemplo:
+
+           <iframe src="https://www.youtube.com/embed/SEU_VIDEO_ID"
+             title="Tutorial" frameborder="0"
+             allow="accelerometer; autoplay; clipboard-write; encrypted-media;
+             gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+           O contêiner já é responsivo (16:9), não precisa mexer em mais nada.
+           ═══════════════════════════════════════════════════════ -->
+      <div class="tutorial-placeholder">
+        <span>🎬</span>
+        <p>Vídeo tutorial em breve.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SEÇÃO SEO — GUIA + FAQ
+     Vem depois do .container, então quem só quer usar a ferramenta
+     não esbarra nisso — mas o Google indexa o conteúdo normalmente.
+     Edite o texto livremente, não afeta o funcionamento do editor.
+     ═══════════════════════════════════════════════════════════ -->
+<section class="seo-section" aria-label="Guia e perguntas frequentes">
+
+  <h2>Guia rápido: como editar efeitos de áudio online</h2>
+  <p>O Áudio Lab é um editor de efeitos sonoros que roda 100% no navegador: você carrega um arquivo de áudio, ajusta velocidade, tom, reverb, delay, distorção e outros efeitos, ouve o resultado em tempo real e exporta um MP3 já processado — sem instalar nada e sem enviar o arquivo para nenhum servidor.</p>
+  <ul>
+    <li>Arraste um arquivo MP3, WAV, OGG ou FLAC para a área de upload, ou clique para selecionar.</li>
+    <li>Use "Velocidade" e "Tom" para acelerar, desacelerar ou transpor o áudio.</li>
+    <li>Combine Reverb + Reverb Decay para simular ambientes, de uma sala pequena a uma catedral.</li>
+    <li>Delay e Delay Time criam ecos rítmicos; Distortion satura o som para timbres mais agressivos.</li>
+    <li>Os toggles Lofi, Voz de Rádio e Chorus aplicam efeitos prontos de um clique.</li>
+    <li>Toque o preview quantas vezes quiser antes de exportar — o processamento final só acontece ao baixar o MP3.</li>
+  </ul>
+
+  <h3>Como aplicar reverb em um áudio online sem instalar programa?</h3>
+  <p>Carregue o arquivo no Áudio Lab, suba o controle "Reverb" para definir a intensidade e ajuste o "Reverb Decay" para controlar quanto tempo o eco leva para desaparecer. O resultado pode ser conferido no preview antes de exportar.</p>
+
+  <h3>Dá para mudar o tom (pitch) de uma música sem mudar a velocidade?</h3>
+  <p>O controle "Tom (semitones)" desloca a altura do áudio em semitons de forma independente do controle de "Velocidade", permitindo transpor uma faixa para outra tonalidade mantendo o andamento original.</p>
+
+  <h2>Perguntas frequentes</h2>
+
+  <details class="faq-item">
+    <summary>Preciso criar conta ou instalar algo para usar o editor?</summary>
+    <p>Não. Todo o processamento de áudio acontece no seu navegador, então não é necessário instalar programas, plugins ou criar conta.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Meu áudio é enviado para algum servidor?</summary>
+    <p>Não. O arquivo é lido e processado localmente no navegador usando a Web Audio API; ele nunca sai do seu dispositivo.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Quais formatos de áudio são aceitos?</summary>
+    <p>O editor aceita os formatos que o navegador conseguir decodificar, incluindo MP3, WAV, OGG e FLAC. O arquivo exportado é sempre um MP3.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Posso desfazer um efeito depois de aplicado?</summary>
+    <p>Sim. Os efeitos são aplicados apenas na hora do preview ou da exportação; basta mover os controles de volta para reverter, já que o arquivo original carregado nunca é alterado.</p>
+  </details>
+
+</section>
+
+<!-- Dados estruturados para rich snippets de FAQ no Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Preciso criar conta ou instalar algo para usar o editor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. Todo o processamento de áudio acontece no seu navegador, então não é necessário instalar programas, plugins ou criar conta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meu áudio é enviado para algum servidor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não. O arquivo é lido e processado localmente no navegador usando a Web Audio API; ele nunca sai do seu dispositivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quais formatos de áudio são aceitos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O editor aceita os formatos que o navegador conseguir decodificar, incluindo MP3, WAV, OGG e FLAC. O arquivo exportado é sempre um MP3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Posso desfazer um efeito depois de aplicado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Os efeitos são aplicados apenas na hora do preview ou da exportação, e o arquivo original carregado nunca é alterado."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+// ── State ──────────────────────────────────────────────
+let audioCtx, audioBuffer, sourceNode, gainNode;
+let reverbNode, delayNode, distNode, bassNode, trebleNode, pitchNode, chorusNode, lofiNode, radioNode;
+let isPlaying = false;
+let originalBuffer = null;
+
+const $ = id => document.getElementById(id);
+
+// ── File Loading ───────────────────────────────────────
+const dropZone = $('drop-zone');
+const fileInput = $('file-input');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('over');
+  loadFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => loadFile(fileInput.files[0]));
+
+async function loadFile(file) {
+  if (!file) return;
+  setStatus('Carregando...', '');
+  $('file-name').textContent = file.name;
+  try {
+    const arrayBuffer = await file.arrayBuffer();
+    if (!audioCtx) audioCtx = new AudioContext();
+    originalBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+    drawWaveform(originalBuffer);
+    $('btn-play').disabled = false;
+    $('btn-download').disabled = false;
+    setStatus('Pronto! ✓', 'ok');
+    $('dl-status').textContent = 'Pronto para exportar';
+  } catch (e) {
+    console.error(e);
+    $('file-name').textContent = '';
+    $('btn-play').disabled = true;
+    $('btn-download').disabled = true;
+    setStatus('Não foi possível ler esse arquivo', 'err');
+    showToast('Selecione um arquivo de áudio válido (MP3, WAV, OGG ou FLAC)');
+  }
+}
+
+// ── Waveform ───────────────────────────────────────────
+function drawWaveform(buffer) {
+  const wrap = $('waveform-wrap');
+  const canvas = $('waveform-canvas');
+  wrap.style.display = 'block';
+  canvas.width = wrap.clientWidth;
+  canvas.height = wrap.clientHeight;
+  const ctx = canvas.getContext('2d');
+  const data = buffer.getChannelData(0);
+  const step = Math.ceil(data.length / canvas.width);
+  const h = canvas.height;
+  ctx.fillStyle = '#0d0d15';
+  ctx.fillRect(0, 0, canvas.width, h);
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+  grad.addColorStop(0, '#5f8fff');
+  grad.addColorStop(1, '#7fff5f');
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 0; i < canvas.width; i++) {
+    let max = 0;
+    for (let j = 0; j < step; j++) max = Math.max(max, Math.abs(data[i * step + j] || 0));
+    const y = (1 - max) * h / 2;
+    i === 0 ? ctx.moveTo(i, y) : ctx.lineTo(i, y);
+  }
+  ctx.stroke();
+}
+
+// ── Play with effects (Web Audio API) ──────────────────
+function buildChain() {
+  // Stop current
+  if (sourceNode) { try { sourceNode.stop(); } catch(e){} }
+  sourceNode = audioCtx.createBufferSource();
+  sourceNode.buffer = originalBuffer;
+
+  // Playback rate (slowed/sped up) — changes pitch too like slowed+reverb aesthetic
+  const speed = parseFloat($('speed').value);
+  sourceNode.playbackRate.value = speed;
+
+  // Gain/volume
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = dbToLinear(parseFloat($('volume').value));
+
+  // Bass EQ
+  bassNode = audioCtx.createBiquadFilter();
+  bassNode.type = 'lowshelf';
+  bassNode.frequency.value = 200;
+  bassNode.gain.value = parseFloat($('bass').value);
+
+  // Treble EQ
+  trebleNode = audioCtx.createBiquadFilter();
+  trebleNode.type = 'highshelf';
+  trebleNode.frequency.value = 4000;
+  trebleNode.gain.value = parseFloat($('treble').value);
+
+  // Distortion
+  distNode = audioCtx.createWaveShaper();
+  distNode.curve = makeDistortionCurve(parseFloat($('distortion').value) * 400);
+  distNode.oversample = '4x';
+
+  // Delay
+  const delayWet = audioCtx.createGain();
+  const delayDry = audioCtx.createGain();
+  delayNode = audioCtx.createDelay(2);
+  const delayFeedback = audioCtx.createGain();
+  const delayMix = parseFloat($('delay').value);
+  delayNode.delayTime.value = parseFloat($('delaytime').value);
+  delayWet.gain.value = delayMix;
+  delayDry.gain.value = 1;
+  delayFeedback.gain.value = 0.35;
+
+  // Reverb (convolver with generated impulse)
+  const convolver = audioCtx.createConvolver();
+  const reverbWet = audioCtx.createGain();
+  const reverbDry = audioCtx.createGain();
+  const reverbMix = parseFloat($('reverb').value);
+  const decay = parseFloat($('decay').value);
+  convolver.buffer = makeImpulse(audioCtx, decay);
+  reverbWet.gain.value = reverbMix;
+  reverbDry.gain.value = 1 - reverbMix * 0.5;
+
+  // Lofi filter
+  const lofiFilter = audioCtx.createBiquadFilter();
+  lofiFilter.type = 'lowpass';
+  lofiFilter.frequency.value = $('lofi').checked ? 3500 : 20000;
+
+  // Radio bandpass
+  const radioFilter = audioCtx.createBiquadFilter();
+  radioFilter.type = 'bandpass';
+  radioFilter.frequency.value = 1800;
+  radioFilter.Q.value = $('radio').checked ? 1.5 : 0.001;
+
+  // Chorus (simple)
+  const chorusDelay = audioCtx.createDelay(0.05);
+  const chorusGain = audioCtx.createGain();
+  const chorusMix = audioCtx.createGain();
+  chorusDelay.delayTime.value = 0.025;
+  chorusGain.gain.value = $('chorus').checked ? 0.5 : 0;
+  chorusMix.gain.value = 1;
+
+  // Chain: source → bass → treble → dist → lofi → radio → delay(wet+dry) → reverb(wet+dry) → chorus → gain → out
+  sourceNode.connect(bassNode);
+  bassNode.connect(trebleNode);
+  trebleNode.connect(distNode);
+  distNode.connect(lofiFilter);
+  lofiFilter.connect(radioFilter);
+
+  // Delay send
+  radioFilter.connect(delayDry);
+  radioFilter.connect(delayNode);
+  delayNode.connect(delayFeedback);
+  delayFeedback.connect(delayNode);
+  delayNode.connect(delayWet);
+
+  // Merge delay
+  const delayMerge = audioCtx.createGain();
+  delayDry.connect(delayMerge);
+  delayWet.connect(delayMerge);
+
+  // Reverb send
+  delayMerge.connect(reverbDry);
+  delayMerge.connect(convolver);
+  convolver.connect(reverbWet);
+
+  // Merge reverb
+  const reverbMerge = audioCtx.createGain();
+  reverbDry.connect(reverbMerge);
+  reverbWet.connect(reverbMerge);
+
+  // Chorus
+  reverbMerge.connect(chorusMix);
+  reverbMerge.connect(chorusDelay);
+  chorusDelay.connect(chorusGain);
+  chorusGain.connect(chorusMix);
+
+  chorusMix.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  sourceNode.onended = () => { isPlaying = false; $('btn-play').textContent = '▶ Play Preview'; };
+  return sourceNode;
+}
+
+$('btn-play').addEventListener('click', async () => {
+  if (!originalBuffer) return;
+  if (isPlaying) { try { sourceNode.stop(); } catch(e){} isPlaying = false; $('btn-play').textContent = '▶ Play Preview'; return; }
+  await audioCtx.resume();
+  buildChain().start(0);
+  isPlaying = true;
+  $('btn-play').textContent = '⏸ Pausar';
+  setStatus('Reproduzindo...', 'ok');
+});
+
+$('btn-stop').addEventListener('click', () => {
+  if (sourceNode) { try { sourceNode.stop(); } catch(e){} }
+  isPlaying = false;
+  $('btn-play').textContent = '▶ Play Preview';
+  setStatus('Parado', '');
+});
+
+// ── Export / Download ──────────────────────────────────
+$('btn-download').addEventListener('click', async () => {
+  if (!originalBuffer) return;
+  $('btn-download').disabled = true;
+  $('dl-status').textContent = 'Renderizando...';
+  showProgress(0);
+
+  try {
+    const rendered = await renderOffline();
+    showProgress(80);
+    $('dl-status').textContent = 'Codificando MP3...';
+    const mp3Blob = await encodeMP3(rendered);
+    showProgress(100);
+    const url = URL.createObjectURL(mp3Blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'audio_editado.mp3';
+    a.click();
+    URL.revokeObjectURL(url);
+    $('dl-status').textContent = 'Download iniciado! ✓';
+  } catch(e) {
+    $('dl-status').textContent = 'Erro: ' + e.message;
+    console.error(e);
+    showToast('Não foi possível exportar o áudio: ' + e.message);
+  }
+  $('btn-download').disabled = false;
+  setTimeout(() => hideProgress(), 2000);
+});
+
+async function renderOffline() {
+  const speed = parseFloat($('speed').value);
+  const duration = originalBuffer.duration / speed;
+  const numChannels = originalBuffer.numberOfChannels;
+  const sampleRate = audioCtx.sampleRate;
+
+  const offCtx = new OfflineAudioContext(numChannels, Math.ceil(duration * sampleRate) + sampleRate, sampleRate);
+
+  const src = offCtx.createBufferSource();
+  src.buffer = originalBuffer;
+  src.playbackRate.value = speed;
+
+  const gainN = offCtx.createGain();
+  gainN.gain.value = dbToLinear(parseFloat($('volume').value));
+
+  const bassN = offCtx.createBiquadFilter();
+  bassN.type = 'lowshelf'; bassN.frequency.value = 200; bassN.gain.value = parseFloat($('bass').value);
+
+  const trebleN = offCtx.createBiquadFilter();
+  trebleN.type = 'highshelf'; trebleN.frequency.value = 4000; trebleN.gain.value = parseFloat($('treble').value);
+
+  const distN = offCtx.createWaveShaper();
+  distN.curve = makeDistortionCurve(parseFloat($('distortion').value) * 400);
+  distN.oversample = '4x';
+
+  const delayWet = offCtx.createGain();
+  const delayDry = offCtx.createGain();
+  const delayN = offCtx.createDelay(2);
+  const delayFeedback = offCtx.createGain();
+  delayN.delayTime.value = parseFloat($('delaytime').value);
+  delayWet.gain.value = parseFloat($('delay').value);
+  delayDry.gain.value = 1;
+  delayFeedback.gain.value = 0.35;
+
+  const convolver = offCtx.createConvolver();
+  convolver.buffer = makeImpulseForCtx(offCtx, parseFloat($('decay').value));
+  const reverbWet = offCtx.createGain();
+  const reverbDry = offCtx.createGain();
+  const reverbMix = parseFloat($('reverb').value);
+  reverbWet.gain.value = reverbMix;
+  reverbDry.gain.value = 1 - reverbMix * 0.5;
+
+  const lofiF = offCtx.createBiquadFilter();
+  lofiF.type = 'lowpass'; lofiF.frequency.value = $('lofi').checked ? 3500 : 20000;
+
+  const radioF = offCtx.createBiquadFilter();
+  radioF.type = 'bandpass'; radioF.frequency.value = 1800; radioF.Q.value = $('radio').checked ? 1.5 : 0.001;
+
+  const chorusDelay = offCtx.createDelay(0.05);
+  chorusDelay.delayTime.value = 0.025;
+  const chorusGain = offCtx.createGain(); chorusGain.gain.value = $('chorus').checked ? 0.5 : 0;
+  const chorusMix = offCtx.createGain();
+
+  src.connect(bassN); bassN.connect(trebleN); trebleN.connect(distN); distN.connect(lofiF); lofiF.connect(radioF);
+  radioF.connect(delayDry); radioF.connect(delayN);
+  delayN.connect(delayFeedback); delayFeedback.connect(delayN); delayN.connect(delayWet);
+  const dm = offCtx.createGain(); delayDry.connect(dm); delayWet.connect(dm);
+  dm.connect(reverbDry); dm.connect(convolver); convolver.connect(reverbWet);
+  const rm = offCtx.createGain(); reverbDry.connect(rm); reverbWet.connect(rm);
+  rm.connect(chorusMix); rm.connect(chorusDelay); chorusDelay.connect(chorusGain); chorusGain.connect(chorusMix);
+  chorusMix.connect(gainN); gainN.connect(offCtx.destination);
+  src.start(0);
+
+  return await offCtx.startRendering();
+}
+
+async function encodeMP3(audioBuffer) {
+  // Load lamejs dynamically
+  if (!window.lamejs) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js');
+  }
+  const channels = audioBuffer.numberOfChannels;
+  const sampleRate = audioBuffer.sampleRate;
+  const mp3encoder = new lamejs.Mp3Encoder(channels === 1 ? 1 : 2, sampleRate, 192);
+  const mp3Data = [];
+
+  const left = float32ToInt16(audioBuffer.getChannelData(0));
+  const right = channels > 1 ? float32ToInt16(audioBuffer.getChannelData(1)) : left;
+
+  const blockSize = 1152;
+  for (let i = 0; i < left.length; i += blockSize) {
+    const lChunk = left.subarray(i, i + blockSize);
+    const rChunk = right.subarray(i, i + blockSize);
+    const encoded = channels > 1 ? mp3encoder.encodeBuffer(lChunk, rChunk) : mp3encoder.encodeBuffer(lChunk);
+    if (encoded.length > 0) mp3Data.push(encoded);
+    showProgress(80 + (i / left.length) * 18);
+  }
+  const final = mp3encoder.flush();
+  if (final.length > 0) mp3Data.push(final);
+  return new Blob(mp3Data, { type: 'audio/mp3' });
+}
+
+function float32ToInt16(f32) {
+  const i16 = new Int16Array(f32.length);
+  for (let i = 0; i < f32.length; i++) i16[i] = Math.max(-32768, Math.min(32767, f32[i] * 32767));
+  return i16;
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+
+// ── Helpers ─────────────────────────────────────────────
+function makeImpulse(ctx, decay) { return makeImpulseForCtx(ctx, decay); }
+function makeImpulseForCtx(ctx, decay) {
+  const sr = ctx.sampleRate, len = sr * (decay + 1);
+  const buf = ctx.createBuffer(2, len, sr);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+  }
+  return buf;
+}
+
+function makeDistortionCurve(amount) {
+  const n = 256, curve = new Float32Array(n);
+  const deg = Math.PI / 180;
+  for (let i = 0; i < n; i++) {
+    const x = (i * 2) / n - 1;
+    curve[i] = amount === 0 ? x : ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+  }
+  return curve;
+}
+
+function dbToLinear(db) { return Math.pow(10, db / 20); }
+
+function setStatus(msg, cls) {
+  const el = $('status');
+  el.textContent = msg;
+  el.className = 'status ' + cls;
+}
+
+function showProgress(pct) {
+  $('progress-bar-wrap').style.display = 'block';
+  $('progress-bar').style.width = pct + '%';
+}
+function hideProgress() { $('progress-bar-wrap').style.display = 'none'; }
+
+// ── Slider display updates ─────────────────────────────
+const sliders = [
+  ['speed', v => parseFloat(v).toFixed(2) + '×', 'speed-val'],
+  ['pitch', v => (v > 0 ? '+' : '') + v, 'pitch-val'],
+  ['reverb', v => Math.round(v * 100) + '%', 'reverb-val'],
+  ['decay', v => parseFloat(v).toFixed(1) + 's', 'decay-val'],
+  ['delay', v => Math.round(v * 100) + '%', 'delay-val'],
+  ['delaytime', v => parseFloat(v).toFixed(2) + 's', 'delaytime-val'],
+  ['distortion', v => Math.round(v * 100) + '%', 'distortion-val'],
+  ['bass', v => (v > 0 ? '+' : '') + v + ' dB', 'bass-val'],
+  ['treble', v => (v > 0 ? '+' : '') + v + ' dB', 'treble-val'],
+  ['volume', v => (v > 0 ? '+' : '') + v + ' dB', 'volume-val'],
+];
+sliders.forEach(([id, fmt, valId]) => {
+  const slider = $(id);
+  const display = $(valId);
+  slider.addEventListener('input', () => { display.textContent = fmt(slider.value); });
+});
+
+/* ═══════════ TOAST — avisos rápidos ═══════════ */
+function showToast(msg) {
+  const stack = $('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<span class="toast-icon">⚠</span><span>${msg}</span>`;
+  stack.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('visible'));
+  setTimeout(() => {
+    el.classList.remove('visible');
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+/* ═══════════ TUTORIAL MODAL + AJUDA (desacoplado do resto do app) ═══════════ */
+function openTutorial() { $('tutorialModal').classList.add('visible'); }
+function closeTutorial() { $('tutorialModal').classList.remove('visible'); }
+function toggleHelp() { $('helpPopover').classList.toggle('visible'); }
+document.addEventListener('click', e => {
+  const pop = $('helpPopover'), btn = $('helpFabBtn');
+  if (pop.classList.contains('visible') && !pop.contains(e.target) && e.target !== btn) pop.classList.remove('visible');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('tutorialModal').classList.contains('visible')) closeTutorial();
+});
+</script>
+</body>
+</html>

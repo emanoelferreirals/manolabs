@@ -1,7 +1,7 @@
 /**
  * ==========================================================
  * dados.js — COPY E PROJETOS DA MANOLABS (2026)
- * Ajustado para casar perfeitamente com os arquivos CSS nativos.
+ * Centralização de dados integrada nativamente ao CSS do site.
  * ==========================================================
  */
 
@@ -15,22 +15,33 @@ const PERFIL_DADOS = {
 const PROJETOS_LISTA = [
   {
     id: "LOG #001",
-    titulo: "MUSIC STUDIO & MAPPER",
-    descricao: "Mapeador dinâmico de escalas musicais integrado a uma backing track interativa. Desenvolvido em JavaScript client-side puro com Web Audio API para síntese e processamento de som no navegador, eliminando custos de infraestrutura.",
-    link: "guitar/", // Substitua pela URL final do seu app de guitarra
-    tecnologias: ["Vanilla JS", "Web Audio API", "CSS Grid", "Audio Synthesis"]
+    titulo: "FRETBOARD MAPPER & AUDIO LAB",
+    categoria: "MANOLABS MUSIC STUDIO",
+    descricao: "Mapeador dinâmico de escalas musicais integrado a uma backing track interativa com suporte ao sistema CAGED. Módulo de software do ecossistema de áudio, rodando inteiramente client-side com síntese nativa via Web Audio API.",
+    link: "https://seu-dominio.com/fretboard-mapper", // Substitua pela URL real
+    tecnologias: ["Vanilla JS", "Audio Synthesis", "CSS Grid", "UX Design"]
   },
   {
     id: "LOG #002",
+    titulo: "AUDIO LAB // FX EDITOR",
+    categoria: "MANOLABS MUSIC STUDIO",
+    descricao: "Editor e processador de efeitos de áudio digital no navegador. Permite upload de arquivos, renderização de forma de onda em tempo real e aplicação de filtros complexos (Reverb Decay, Delay, Distortion, Lofi e Bass Boost) com exportação nativa para MP3.",
+    link: "https://seu-dominio.com/audio-lab", // Link para o index desse novo projeto
+    tecnologias: ["Web Audio API", "HTML5 Canvas", "OfflineAudioContext", "Lame.js"]
+  },
+  {
+    id: "LOG #003",
     titulo: "MANOLABS MIDI CONTROLLER",
-    descricao: "Protótipo de controlador MIDI físico personalizado. Arquitetura de hardware baseada em Raspberry Pi, firmware embarcado em MicroPython e case projetado e impresso em 3D para integração nativa com DAWs profissionais.",
+    categoria: "HARDWARE / 3D PRINTING",
+    descricao: "Protótipo de controlador MIDI físico personalizado para produção musical. Arquitetura baseada em Raspberry Pi, firmware bare-metal desenvolvido em MicroPython e chassi estrutural projetado e impresso em 3D.",
     link: "#",
     tecnologias: ["Raspberry Pi", "MicroPython", "3D Printing", "CAD Modeling"]
   },
   {
-    id: "LOG #003",
+    id: "LOG #004",
     titulo: "IA AUTOMATIONS PACK",
-    descricao: "Orquestração de agentes inteligentes assíncronos e pipelines automatizados. Integração avançada de LLMs e APIs focada em automação de tarefas repetitivas, extração de dados e geração de landing pages otimizadas.",
+    categoria: "AUTOMATION / API",
+    descricao: "Orquestração assíncrona de agentes inteligentes baseados em LLMs locais e via API. Soluções focadas em automação de rotinas de scraping, processamento de dados e geração automatizada de landing pages otimizadas para tráfego.",
     link: "#",
     tecnologias: ["AI Agents", "Python", "API Integration", "Automations"]
   }

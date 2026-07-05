@@ -653,6 +653,25 @@ input[type=range]::-webkit-slider-thumb {
 .faq-item summary::after { content: '+'; color: var(--accent3); font-size: 16px; }
 .faq-item[open] summary::after { content: '–'; }
 .faq-item p { margin-top: 8px; }
+
+/* ═══════════════════════════════════════════════════════════
+   TOAST — avisos rápidos (ex: "adicione acordes antes de tocar")
+   ═══════════════════════════════════════════════════════════ */
+.toast-stack {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+  z-index: 200; display: flex; flex-direction: column; gap: 8px;
+  align-items: center; pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg4); border: 1px solid var(--accent3);
+  color: var(--text); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px;
+  padding: 11px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  opacity: 0; transform: translateY(-14px); transition: opacity 0.25s, transform 0.25s;
+  max-width: 90vw;
+}
+.toast.visible { opacity: 1; transform: translateY(0); }
+.toast .toast-icon { color: var(--accent3); font-size: 15px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -927,6 +946,9 @@ input[type=range]::-webkit-slider-thumb {
 <div class="ad-slot ad-slot-sidebar right" id="adSlotRight">Anúncio</div>
 
 <div class="tooltip" id="tooltip"></div>
+
+<!-- ═══════════ TOAST: avisos rápidos ═══════════ -->
+<div class="toast-stack" id="toastStack"></div>
 
 <!-- ═══════════ FLOATING ACTIONS: Tutorial + Ajuda/Atalhos ═══════════ -->
 <div class="fab-stack">
@@ -1728,7 +1750,16 @@ function stopPlay(){btIsPlaying=false;clearInterval(btScheduler);grooveStep=0;do
 function stopReset(){stopPlay();btStepIdx=0;btCurrentChordIdx=-1;grooveStep=0;renderChordList();setCurrentChord(null);setStatus('Parado');}
 
 async function startPlay(){
-  if(btChords.length===0){setStatus('Adicione acordes primeiro!');return;}
+  if(btChords.length===0){
+    setStatus('Adicione acordes primeiro!');
+    showToast('Adicione pelo menos um acorde à progressão para tocar');
+    return;
+  }
+  if(!Object.values(btInstruments).some(v=>v)){
+    setStatus('Selecione ao menos um instrumento!');
+    showToast('Selecione ao menos um instrumento antes de tocar');
+    return;
+  }
   await initAudio();
   if(audioCtx.state==='suspended')await audioCtx.resume();
   btStepQueue=buildQueue();if(!btStepQueue.length)return;
@@ -1858,6 +1889,20 @@ function showTip(e,s,f,noteIdx,dot){
 }
 function moveTip(e){tooltip.style.left=(e.clientX+12)+'px';tooltip.style.top=(e.clientY-72)+'px';}
 function hideTip(){tooltip.classList.remove('visible');}
+
+/* ═══════════ TOAST — avisos rápidos ═══════════ */
+function showToast(msg){
+  const stack=document.getElementById('toastStack');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=`<span class="toast-icon">⚠</span><span>${msg}</span>`;
+  stack.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('visible'));
+  setTimeout(()=>{
+    el.classList.remove('visible');
+    setTimeout(()=>el.remove(),300);
+  },3200);
+}
 
 /* ═══════════ TUTORIAL MODAL + AJUDA (desacoplado do resto do app) ═══════════ */
 function openTutorial(){document.getElementById('tutorialModal').classList.add('visible');}
