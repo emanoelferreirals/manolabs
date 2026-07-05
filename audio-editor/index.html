@@ -761,9 +761,13 @@ function buildChain() {
   sourceNode = audioCtx.createBufferSource();
   sourceNode.buffer = originalBuffer;
 
-  // Playback rate (slowed/sped up) — changes pitch too like slowed+reverb aesthetic
+  // Playback rate (slowed/sped up)
   const speed = parseFloat($('speed').value);
   sourceNode.playbackRate.value = speed;
+
+  // Pitch (semitones) — independente do slider de velocidade
+  const semitones = parseFloat($('pitch').value);
+  sourceNode.detune.value = semitones * 100; // 100 cents = 1 semitom
 
   // Gain/volume
   gainNode = audioCtx.createGain();
@@ -916,7 +920,10 @@ $('btn-download').addEventListener('click', async () => {
 
 async function renderOffline() {
   const speed = parseFloat($('speed').value);
-  const duration = originalBuffer.duration / speed;
+  const semitones = parseFloat($('pitch').value);
+  const pitchFactor = Math.pow(2, semitones / 12);
+  const effectiveRate = speed * pitchFactor; // combinação real de velocidade + detune
+  const duration = originalBuffer.duration / effectiveRate;
   const numChannels = originalBuffer.numberOfChannels;
   const sampleRate = audioCtx.sampleRate;
 
@@ -925,6 +932,7 @@ async function renderOffline() {
   const src = offCtx.createBufferSource();
   src.buffer = originalBuffer;
   src.playbackRate.value = speed;
+  src.detune.value = semitones * 100; // 100 cents = 1 semitom
 
   const gainN = offCtx.createGain();
   gainN.gain.value = dbToLinear(parseFloat($('volume').value));
