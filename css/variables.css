@@ -1,73 +1,56 @@
 /* ==========================================================
-   variables.css — DESIGN TOKENS GLOBAIS
-   Paleta alinhada ao Music Studio / Áudio Lab (dark técnico).
-   Altere aqui para mudar o visual inteiro do site de uma vez.
+   variables.css — DESIGN TOKENS MANOLABS (BRAND IDENTITY)
+   Paleta vibrante e profissional alinhada à marca oficial:
+   Magenta, Azul Elétrico, Ciano, Roxo e tons escuros cósmicos.
    ========================================================== */
 
 :root {
+  /* ---------- PALETA OFICIAL MANOLABS ---------- */
+  --color-pink:        #ff2a8d;   /* Magenta vibrante (logo ML) */
+  --color-pink-glow:   rgba(255, 42, 141, 0.35);
+  --color-pink-dim:    rgba(255, 42, 141, 0.12);
 
-  /* ---------- CORES PRINCIPAIS ---------- */
-  --color-bg:         #0a0a0f;   /* Fundo quase preto, igual aos outros dois projetos */
-  --color-surface:    #111318;   /* Painéis / cards — um tom acima do fundo */
-  --color-border:     #1e1e2e;   /* Bordas sutis dos painéis */
-  --color-text:       #eaeef2;   /* Texto principal */
-  --color-text-muted: #a8adb5;   /* Texto secundário (subtítulo, descrições) */
-  --color-label:      #7a7f87;   /* Labels das bio-tags */
+  --color-blue:        #2979ff;   /* Azul elétrico (logo ML) */
+  --color-blue-glow:   rgba(41, 121, 255, 0.35);
+  --color-blue-dim:    rgba(41, 121, 255, 0.12);
 
-  /* Acento principal — mesmo verde-limão do Music Studio */
-  --color-accent:      #c8ff5a;
-  --color-accent-dim:  rgba(200, 255, 90, 0.12);
+  --color-cyan:        #00e5ff;   /* Ciano digital / inovação */
+  --color-cyan-glow:   rgba(0, 229, 255, 0.35);
+  --color-cyan-dim:    rgba(0, 229, 255, 0.10);
 
-  /* Acentos secundários — usados com moderação (glitch, prompt do terminal) */
-  --color-neon-pink:  #ff3b8b;
-  --color-neon-blue:  #00c2ff;
+  --color-purple:      #7c3aed;   /* Roxo sofisticado / IA */
+  --color-green:       #00e676;   /* Verde esmeralda (chip do logo / online) */
 
-  /* Status verde online */
-  --color-status-ok:  #00ff00;
+  /* ---------- FUNDO E SUPERFÍCIES (DARK PREMIUM) ---------- */
+  --color-bg:          #050510;   /* Preto cósmico azulado */
+  --color-bg-alt:      #080918;   /* Variação para seções */
+  --color-surface:     rgba(15, 17, 32, 0.75); /* Cards com backdrop blur */
+  --color-surface-hover: rgba(22, 26, 48, 0.85);
+  --color-border:      rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 42, 141, 0.35);
 
-  /* ---------- PAINÉIS / CARDS (fundo sólido, sem blur) ---------- */
-  --glass-bg:         var(--color-surface);
-  --glass-border:     var(--color-border);
-  --glass-shadow:     rgba(0, 0, 0, 0.35);
-  --glass-blur:       0px;
+  /* ---------- TIPOGRAFIA E CORES DE TEXTO ---------- */
+  --color-text:        #f1f5f9;   /* Branco luminoso */
+  --color-text-muted:  #94a3b8;   /* Cinza azulado suave */
+  --color-label:       #64748b;   /* Labels técnicas */
 
-  --card-bg:          var(--color-surface);
-  --card-border:      var(--color-border);
-  --card-hover-bg:    #161922;
-  --card-hover-border: var(--color-accent);
-  --card-hover-shadow: rgba(0, 0, 0, 0.45);
+  /* ---------- FONTES MODERNAS E LIMPAS ---------- */
+  --font-display:      'Rajdhani', sans-serif;
+  --font-sans:         'Inter', sans-serif;
+  --font-heading:      'Syne', sans-serif;
+  --font-mono:         'JetBrains Mono', monospace;
 
-  /* Chips de tecnologia */
-  --chip-bg:          #1a1d24;
-  --chip-border:      var(--color-border);
-  --chip-text:        var(--color-text-muted);
-
-  /* ---------- GRADE DE FUNDO (blueprint) ---------- */
-  --grid-color:       rgba(255, 255, 255, 0.05);
-  --grid-size:        32px;
-
-  /* ---------- TERMINAL ---------- */
-  --terminal-bg:      #111318;
-  --terminal-text:    var(--color-accent);
-  --terminal-border:  var(--color-border);
-  --terminal-shadow:  rgba(0, 0, 0, 0.35);
-
-  /* ---------- BADGE DE STATUS ---------- */
-  --status-bg:        var(--color-surface);
-  --status-border:    var(--color-border);
-  --status-text:      var(--color-text-muted);
-
-  /* ---------- FONTES ---------- */
-  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  /* ---------- BOTÕES & CTAs ---------- */
+  --btn-primary-gradient: linear-gradient(135deg, var(--color-pink), var(--color-purple));
+  --btn-primary-shadow:   0 0 25px rgba(255, 42, 141, 0.35);
+  --btn-primary-hover:    0 0 40px rgba(255, 42, 141, 0.55);
 
   /* ---------- BORDER RADIUS ---------- */
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   14px;
-  --radius-pill: 40px;
+  --radius-sm:         8px;
+  --radius-md:         14px;
+  --radius-lg:         18px;
+  --radius-pill:       999px;
 
   /* ---------- TRANSIÇÃO PADRÃO ---------- */
-  --transition:  0.3s ease;
+  --transition:        0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }

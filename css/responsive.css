@@ -1,48 +1,75 @@
 /* ==========================================================
-   responsive.css — AJUSTES DE RESPONSIVIDADE
-   Carregado por último para poder sobrescrever os outros
-   arquivos em telas menores.
+   responsive.css — AJUSTES DE RESPONSIVIDADE E ADAPTAÇÃO
    ========================================================== */
 
-@media (orientation: landscape){
- 
-  .hero h1{
-    font-size: 8vw;
+@media (max-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
   .container {
-    padding: 1.5rem 1.2rem;
+    padding: 1.6rem 1.2rem;
+  }
+
+  .site-nav {
+    padding: 1rem 1.2rem;
   }
 
   .hero {
     min-height: 60vh;
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
   }
 
-  .hero .logo {
+  .bg-grid-wall {
+    height: 50vh;
+    background-size: 80vw 1px, 18px 18px, 100% 100%, 18px 18px, 18px 18px;
+  }
+
+  .bg-grid-floor-wrap {
+    top: 32vh;
+    height: 68vh;
+    perspective: 320px;
+  }
+
+  .bg-grid-floor {
+    width: 220vw;
+    transform: translateX(-50%) rotateX(74deg);
+    background-size: 18px 18px, 100% 100%, 18px 18px, 18px 18px;
+  }
+
+  .hero-logo {
     width: 140px;
   }
 
   .glass-panel {
-    padding: 1.5rem 1.4rem;
+    padding: 1.8rem 1.5rem;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .bio-grid {
-    gap: 1.4rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
   }
 
   .section-title {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
   }
 
   .logs-grid {
     grid-template-columns: 1fr;
   }
 
-  .terminal {
-    margin-top: 3rem;
+  .console-panel {
+    margin-top: 3.5rem;
+  }
+
+  .console-body {
     padding: 1.2rem;
     font-size: 0.85rem;
     word-break: break-word;
@@ -50,45 +77,48 @@
 }
 
 @media (max-width: 480px) {
-  .hero .subtitle {
-    font-size: 1rem;
-    max-width: 100%;
+  .hero-tagline {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
   }
 
   .status-badge {
-    font-size: 0.75rem;
-    padding: 0.35rem 1rem;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.9rem;
+    max-width: 95%;
   }
 
-  .bio-value {
-    font-size: 1.1rem;
+  .bio-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
-  .contact-links {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .container {
-    padding: 1.5rem 1rem;
-  }
-
-  .hero h1 {
-    letter-spacing: -0.01em;
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-/* Respeita preferência de menos movimento */
+/* Redução de Movimento */
 @media (prefers-reduced-motion: reduce) {
-  .hero h1.glitch-active,
-  .hero h1.glitch-active::before,
-  .hero h1.glitch-active::after,
   .status-dot,
-  .log-card {
+  .btn,
+  .log-card,
+  .pillar-card,
+  .highlight-card {
     animation: none !important;
     transition: none !important;
   }
+
 }

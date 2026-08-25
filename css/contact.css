@@ -1,30 +1,87 @@
 /* ==========================================================
-   contact.css — SEÇÃO DE CONTATO
+   contact.css — SEÇÃO DE CONTATO E PARCERIAS
+   Cards modernos, com ícones e transição com glow da marca.
    ========================================================== */
 
 .contact-text {
   font-size: 1.05rem;
   color: var(--color-text-muted);
-  max-width: 520px;
-  margin-bottom: 1.6rem;
+  max-width: 720px;
+  line-height: 1.7;
+  margin-bottom: 2.2rem;
+  font-weight: 300;
 }
 
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.4rem;
+  margin-top: 1rem;
 }
 
-.contact-links a {
-  color: var(--color-accent);
+.contact-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 1.8rem;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all var(--transition);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
 }
 
-.contact-links a:hover,
-.contact-links a:focus-visible {
-  border-bottom-color: var(--color-accent);
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-pink), var(--color-blue));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.contact-card:hover {
+  background: var(--color-surface-hover);
+  border-color: rgba(255, 42, 141, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 42, 141, 0.15);
+}
+
+.contact-card:hover::before {
+  opacity: 1;
+}
+
+.contact-card-type {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-label);
+}
+
+.contact-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.contact-card-desc {
+  font-size: 0.88rem;
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
 }

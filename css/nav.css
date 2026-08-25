@@ -1,7 +1,6 @@
 /* ==========================================================
    nav.css — NAVEGAÇÃO SUPERIOR
-   Barra transparente, sem bloco de cor separado — os links
-   flutuam sobre a mesma textura do resto da página.
+   Barra translúcida em vidro fumê com reflexos e alinhamento moderno.
    ========================================================== */
 
 .site-nav {
@@ -11,68 +10,95 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1.2rem 1.5rem;
-  background: rgba(10, 10, 15, 0.7);
+  padding: 1.1rem 2.5rem;
+  background: rgba(5, 5, 16, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--color-border);
+  transition: all var(--transition);
 }
 
-/* Nome/logo — leva de volta ao topo */
+/* Brand com Logo & Nome */
 .site-nav .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: 0.5px;
-  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: #ffffff;
   text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.site-nav .nav-brand img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
 }
 
 .site-nav .nav-brand:hover {
-  color: var(--color-accent);
+  text-shadow: 0 0 15px var(--color-pink-glow);
 }
 
-/* Grupo de links */
+/* Links */
 .nav-links {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.4px;
+  gap: 1.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .nav-links a {
   color: var(--color-text-muted);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
   white-space: nowrap;
 }
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
-  color: var(--color-accent);
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
-/* Pequeno separador entre o grupo de seções internas e os outros projetos */
+.nav-links a.nav-highlight {
+  color: var(--color-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a.nav-highlight:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--color-cyan-glow);
+}
+
+/* Divisor */
 .nav-links .nav-divider {
   width: 1px;
-  height: 14px;
+  height: 16px;
   background: var(--color-border);
   display: inline-block;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .site-nav {
-    justify-content: center;
-    text-align: center;
-    padding: 1rem;
+    padding: 1rem 1.2rem;
+    flex-direction: column;
+    gap: 0.8rem;
   }
 
   .nav-links {
+    gap: 1rem;
+    font-size: 0.82rem;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem 1.2rem;
   }
 
   .nav-links .nav-divider {

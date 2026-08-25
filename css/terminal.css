@@ -1,28 +1,70 @@
 /* ==========================================================
-   terminal.css — FOOTER TERMINAL
-   O bloco de terminal no final da página com efeito de digitação.
+   terminal.css — CONSOLE DE OPERAÇÃO & STATUS
+   Visual sofisticado de console de engenharia, sem parecer terminal bruto.
    ========================================================== */
 
-/* Container principal do terminal */
-.terminal {
-  margin-top: 5rem;
-  background: var(--terminal-bg);
+.console-panel {
+  margin-top: 4.5rem;
+  background: rgba(10, 12, 24, 0.85);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(41, 121, 255, 0.08);
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.6rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.console-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.console-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.console-dot.pink  { background: var(--color-pink); box-shadow: 0 0 8px var(--color-pink); }
+.console-dot.cyan  { background: var(--color-cyan); box-shadow: 0 0 8px var(--color-cyan); }
+.console-dot.green { background: var(--color-green); box-shadow: 0 0 8px var(--color-green); }
+
+.console-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+
+.console-body {
+  padding: 1.6rem 2rem;
   font-family: var(--font-mono);
-  color: var(--terminal-text);
-  box-shadow: 0 20px 35px var(--terminal-shadow);
-  border: 1px solid var(--terminal-border);
+  font-size: 0.92rem;
+  color: #ffffff;
+  line-height: 1.6;
 }
 
-/* Prompt colorido: "emanoel@manolabs:~$" */
 .prompt {
-  color: var(--color-neon-pink);
+  color: var(--color-pink);
+  font-weight: 600;
+  margin-right: 8px;
 }
 
-/* Cursor piscante após o texto digitado */
 .cursor {
+  color: var(--color-cyan);
   animation: blink 1s step-end infinite;
+  margin-left: 2px;
 }
 
 @keyframes blink {
@@ -32,8 +74,13 @@
 /* ---------- RODAPÉ ---------- */
 .footer-copy {
   text-align: center;
-  margin-top: 2rem;
-  font-size: 0.8rem;
-  opacity: 0.5;
-  font-family: var(--font-mono);
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  color: var(--color-label);
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+}
+
+.footer-copy span {
+  color: var(--color-pink);
 }

@@ -8,26 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!typedEl) return;
 
   /* ---- CONFIGURAÇÕES ---- */
-  const message   = '"Obrigado pela visita. :)"'; // Texto a digitar
-  const speed     = 50;    // ms entre cada letra (menor = mais rápido)
-  const startDelay = 400;  // ms de delay antes de começar a digitar
+  const message    = 'manolabs --status => "Sistemas operacionais. Do Sertão para o mundo. Pronto para construir."';
+  const speed      = 40;   // ms entre cada caractere
+  const startDelay = 500;  // ms de delay antes de começar
 
   /* ---- LÓGICA ---- */
   let index = 0;
 
-  /**
-   * Adiciona uma letra por vez ao elemento e agenda a próxima.
-   * Para automaticamente quando atinge o fim da string.
-   */
   function typeWriter() {
     if (index < message.length) {
       typedEl.textContent += message.charAt(index);
       index++;
       setTimeout(typeWriter, speed);
     }
-    // Chegou ao fim: cursor continua piscando via CSS
   }
 
-  // Aguarda o delay inicial antes de começar
   setTimeout(typeWriter, startDelay);
 });
