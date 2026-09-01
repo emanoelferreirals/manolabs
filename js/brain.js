@@ -80,16 +80,16 @@ class NeuralBrain {
     
     this.ctx.scale(dpr, dpr);
     
-    // Responsive scale
+    // Responsive scale (Aumentado para presença mais imponente)
     if (this.width < 480) {
-      this.baseRadius = 105;
-      this.focalLength = 360;
+      this.baseRadius = 135;
+      this.focalLength = 390;
     } else if (this.width < 768) {
-      this.baseRadius = 125;
-      this.focalLength = 420;
+      this.baseRadius = 165;
+      this.focalLength = 450;
     } else {
-      this.baseRadius = 150;
-      this.focalLength = 480;
+      this.baseRadius = 205;
+      this.focalLength = 540;
     }
   }
 
@@ -318,8 +318,8 @@ class NeuralBrain {
     const sinX = Math.sin(this.rotX);
 
     const centerX = this.width * 0.5;
-    const centerY = this.height * 0.5;
-    const mouseRadius = 90;
+    const centerY = this.height * 0.44;
+    const mouseRadius = 95;
 
     // Project each 3D point and apply mouse interaction forces
     for (let i = 0; i < this.nodes.length; i++) {

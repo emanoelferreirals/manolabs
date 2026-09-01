@@ -95,8 +95,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 540px;
+  height: 620px;
   width: 100%;
+  margin-top: -32px;
 }
 
 .hero-brain-wrap {
@@ -167,7 +168,8 @@
   }
 
   .hero-brain-column {
-    height: 440px;
+    height: 480px;
+    margin-top: -10px;
   }
 }
 
@@ -185,6 +187,7 @@
   }
 
   .hero-brain-column {
-    height: 360px;
+    height: 400px;
+    margin-top: -10px;
   }
 }
