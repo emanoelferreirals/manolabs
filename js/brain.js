@@ -1,12 +1,10 @@
 /**
  * ==========================================================
- * brain.js — 3D INTERACTIVE NEURAL BRAIN SIMULATION
- * ManoLabs / Paleta Oficial: #F207A0, #0F5CBF, #097341, #312F73
+ * brain.js — 3D MINIMALIST NEURAL BRAIN SIMULATION
+ * ManoLabs / Paleta Oficial: #F207A0, #0F5CBF, #00E5FF, #312F73
  * 
- * Generates an anatomical 3D brain point cloud with cortical
- * gyri/sulci, synaptic network connections, action potential
- * signal pulses, 3D perspective projection, and interactive
- * mouse repulsion & orbit dynamics.
+ * Simulação de Segundo Cérebro: menor densidade, pontos maiores,
+ * conexões sinápticas limpas, pulsos suaves e rotação 3D interativa.
  * ==========================================================
  */
 
@@ -21,13 +19,13 @@ class NeuralBrain {
     this.pulses = [];
     
     // Physics & Camera parameters
-    this.focalLength = 480;
-    this.baseRadius = 140;
-    this.rotX = 0.15;
-    this.rotY = -0.3;
-    this.targetRotX = 0.15;
-    this.targetRotY = -0.3;
-    this.autoRotateSpeed = 0.0035;
+    this.focalLength = 500;
+    this.baseRadius = 160;
+    this.rotX = 0.12;
+    this.rotY = 0.25;
+    this.targetRotX = 0.12;
+    this.targetRotY = 0.25;
+    this.autoRotateSpeed = 0.0025;
     
     // Mouse state
     this.mouse = {
@@ -40,10 +38,9 @@ class NeuralBrain {
     
     // Accent colors palette (Official ManoLabs Brand)
     this.accentColors = [
-      '#F207A0', // ManoLabs Magenta
-      '#0F5CBF', // Electric Blue
       '#00E5FF', // Digital Cyan
-      '#097341', // Emerald Green
+      '#0F5CBF', // Electric Blue
+      '#F207A0', // ManoLabs Magenta
       '#312F73', // Deep Indigo
       '#FFFFFF'  // Pure White Signal
     ];
@@ -80,78 +77,73 @@ class NeuralBrain {
     
     this.ctx.scale(dpr, dpr);
     
-    // Responsive scale (Aumentado para presença mais imponente)
+    // Responsive scale
     if (this.width < 480) {
-      this.baseRadius = 135;
-      this.focalLength = 390;
+      this.baseRadius = 125;
+      this.focalLength = 380;
     } else if (this.width < 768) {
-      this.baseRadius = 165;
-      this.focalLength = 450;
+      this.baseRadius = 150;
+      this.focalLength = 440;
     } else {
-      this.baseRadius = 205;
-      this.focalLength = 540;
+      this.baseRadius = 185;
+      this.focalLength = 520;
     }
   }
 
   buildBrainGeometry() {
     this.nodes = [];
-    const totalPoints = 380;
+    // Densidade reduzida: ~120 pontos para visual minimalista e limpo
+    const totalPoints = 124;
     
-    // Anatomical Brain Generation using dual-hemisphere spherical coordinates
     for (let i = 0; i < totalPoints; i++) {
-      // Choose hemisphere: -1 (left), +1 (right)
       const hemisphere = i % 2 === 0 ? -1 : 1;
       
-      // Fibonacci sphere distribution modified for anatomical lobes
       const phi = Math.acos(1 - 2 * (i + 0.5) / totalPoints);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
       
-      // Ellipsoidal base deformation
-      // X = lateral width, Y = vertical height, Z = frontal/occipital length
       let u = Math.sin(phi) * Math.cos(theta);
       let v = Math.cos(phi);
       let w = Math.sin(phi) * Math.sin(theta);
       
-      // Separate hemispheres along the longitudinal fissure (X axis)
-      let posX = (Math.abs(u) * 0.85 + 0.12) * hemisphere;
-      let posY = v * 0.8;
-      let posZ = w * 1.15; // Elongate front-to-back
+      // Separação dos hemisférios
+      let posX = (Math.abs(u) * 0.86 + 0.12) * hemisphere;
+      let posY = v * 0.82;
+      let posZ = w * 1.15;
       
-      // Flatten bottom and shape cerebellum / temporal lobes
+      // Cerebelo e base
       if (posY < -0.2) {
-        posX *= 0.85;
+        posX *= 0.88;
         if (posZ < -0.1) {
-          // Cerebellum cluster
-          posY -= 0.1;
-          posZ -= 0.05;
+          posY -= 0.08;
+          posZ -= 0.04;
         }
       }
       
-      // Frontal lobe lift & widening
+      // Lobo frontal
       if (posZ > 0.3) {
-        posY *= 0.95;
-        posX *= 1.05;
+        posY *= 0.96;
+        posX *= 1.04;
       }
       
-      // Cortex surface perturbation (Gyri & Sulci folds)
-      const gyrusFreq = 6.5;
-      const fold = Math.sin(posX * gyrusFreq) * Math.cos(posY * gyrusFreq) * Math.sin(posZ * gyrusFreq) * 0.08;
+      // Dobras anatômicas sutis
+      const gyrusFreq = 5.0;
+      const fold = Math.sin(posX * gyrusFreq) * Math.cos(posY * gyrusFreq) * Math.sin(posZ * gyrusFreq) * 0.06;
       
       posX += fold * posX;
       posY += fold * posY;
       posZ += fold * posZ;
       
-      // Internal neural core points (20% of points inside the cortex)
-      const isInternal = Math.random() < 0.22;
-      const scaleMultiplier = isInternal ? (0.35 + Math.random() * 0.45) : (0.92 + Math.random() * 0.16);
+      const isInternal = Math.random() < 0.15;
+      const scaleMultiplier = isInternal ? (0.4 + Math.random() * 0.35) : (0.94 + Math.random() * 0.12);
+
+      // Pontos maiores e mais nítidos
+      const baseRadiusNode = isInternal ? 2.6 : (3.4 + Math.random() * 1.8);
 
       const node = {
-        // Base anatomical 3D coordinates (normalized)
         baseX: posX * scaleMultiplier,
-        baseY: -posY * scaleMultiplier, // Invert Y for canvas orientation
+        baseY: -posY * scaleMultiplier,
         baseZ: posZ * scaleMultiplier,
         
-        // Dynamic offset for mouse elasticity physics
         currentX: posX * scaleMultiplier,
         currentY: -posY * scaleMultiplier,
         currentZ: posZ * scaleMultiplier,
@@ -160,18 +152,16 @@ class NeuralBrain {
         vy: 0,
         vz: 0,
         
-        // 2D Projected screen coordinates
         screenX: 0,
         screenY: 0,
         screenZ: 0,
         scale: 1,
         
-        // Visual attributes
-        radius: isInternal ? 1.5 : (2.0 + Math.random() * 1.2),
+        radius: baseRadiusNode,
         hemisphere: hemisphere,
         isInternal: isInternal,
-        activity: Math.random() * 0.3,
-        baseColor: isInternal ? 'rgba(75, 85, 99, 0.7)' : 'rgba(242, 7, 160, 0.8)',
+        activity: Math.random() * 0.25,
+        baseColor: isInternal ? 'rgba(30, 41, 59, 0.75)' : 'rgba(0, 229, 255, 0.85)',
         activeColor: this.accentColors[Math.floor(Math.random() * this.accentColors.length)],
         flash: 0
       };
@@ -182,16 +172,19 @@ class NeuralBrain {
 
   buildSynapticConnections() {
     this.connections = [];
-    const maxDist = 0.32; // Connection radius in normalized units
+    const maxDist = 0.38;
+    const maxConnectionsPerNode = 4;
+    const connCounts = new Array(this.nodes.length).fill(0);
 
     for (let i = 0; i < this.nodes.length; i++) {
       for (let j = i + 1; j < this.nodes.length; j++) {
+        if (connCounts[i] >= maxConnectionsPerNode || connCounts[j] >= maxConnectionsPerNode) continue;
+
         const nodeA = this.nodes[i];
         const nodeB = this.nodes[j];
 
-        // Favor connections within the same hemisphere or central bridge (corpus callosum)
         const sameHemi = nodeA.hemisphere === nodeB.hemisphere;
-        const isBridge = Math.abs(nodeA.baseX) < 0.28 && Math.abs(nodeB.baseX) < 0.28 && Math.abs(nodeA.baseY) < 0.3;
+        const isBridge = Math.abs(nodeA.baseX) < 0.26 && Math.abs(nodeB.baseX) < 0.26 && Math.abs(nodeA.baseY) < 0.28;
 
         if (sameHemi || isBridge) {
           const dx = nodeA.baseX - nodeB.baseX;
@@ -207,6 +200,8 @@ class NeuralBrain {
               maxDist: maxDist,
               weight: 1 - (dist / maxDist)
             });
+            connCounts[i]++;
+            connCounts[j]++;
           }
         }
       }
@@ -223,12 +218,11 @@ class NeuralBrain {
       this.mouse.y = clientY - rect.top;
       this.mouse.isHovered = true;
 
-      // Normalized coordinates (-1 to 1) for orbit tilt
       this.mouse.normalizedX = (this.mouse.x / this.width) * 2 - 1;
       this.mouse.normalizedY = (this.mouse.y / this.height) * 2 - 1;
 
-      this.targetRotY = this.mouse.normalizedX * 0.75;
-      this.targetRotX = -this.mouse.normalizedY * 0.45;
+      this.targetRotY = this.mouse.normalizedX * 0.65;
+      this.targetRotX = -this.mouse.normalizedY * 0.35;
     };
 
     parent.addEventListener('mousemove', (e) => {
@@ -241,12 +235,10 @@ class NeuralBrain {
       this.mouse.y = -9999;
     });
 
-    parent.addEventListener('click', (e) => {
-      // Trigger a synaptic wave of action potentials
-      this.triggerSynapticBurst(20);
+    parent.addEventListener('click', () => {
+      this.triggerSynapticBurst(10);
     });
 
-    // Touch support for mobile devices
     parent.addEventListener('touchmove', (e) => {
       if (e.touches.length > 0) {
         onMove(e.touches[0].clientX, e.touches[0].clientY);
@@ -261,56 +253,50 @@ class NeuralBrain {
   }
 
   startPulseGenerator() {
-    // Generate periodic synaptic signal pulses travelling along connections
     setInterval(() => {
       if (this.connections.length === 0) return;
       
-      const numPulses = this.mouse.isHovered ? 3 : 1;
-      for (let k = 0; k < numPulses; k++) {
-        if (this.pulses.length < 45) {
-          const conn = this.connections[Math.floor(Math.random() * this.connections.length)];
-          const forward = Math.random() > 0.5;
+      if (this.pulses.length < 18) {
+        const conn = this.connections[Math.floor(Math.random() * this.connections.length)];
+        if (conn) {
           this.pulses.push({
             conn: conn,
             progress: 0,
-            speed: 0.02 + Math.random() * 0.03,
+            speed: 0.016 + Math.random() * 0.02,
             color: this.accentColors[Math.floor(Math.random() * this.accentColors.length)],
-            size: 2.4 + Math.random() * 1.8,
-            forward: forward
+            size: 2.8 + Math.random() * 1.5,
+            forward: Math.random() > 0.5
           });
         }
       }
-    }, 110);
+    }, 180);
   }
 
-  triggerSynapticBurst(count = 18) {
+  triggerSynapticBurst(count = 8) {
     for (let k = 0; k < count; k++) {
       const conn = this.connections[Math.floor(Math.random() * this.connections.length)];
       if (!conn) continue;
       this.pulses.push({
         conn: conn,
         progress: 0,
-        speed: 0.035 + Math.random() * 0.045,
+        speed: 0.025 + Math.random() * 0.03,
         color: this.accentColors[Math.floor(Math.random() * this.accentColors.length)],
-        size: 3.2 + Math.random() * 2.2,
+        size: 3.2 + Math.random() * 1.8,
         forward: Math.random() > 0.5
       });
-      
-      // Flash the connected nodes
-      this.nodes[conn.from].flash = 1.0;
-      this.nodes[conn.to].flash = 1.0;
+      this.nodes[conn.from].flash = 0.8;
+      this.nodes[conn.to].flash = 0.8;
     }
   }
 
   updatePhysics() {
-    // Damped camera rotation towards target + continuous idle drift
     if (!this.mouse.isHovered) {
       this.targetRotY += this.autoRotateSpeed;
-      this.targetRotX = Math.sin(Date.now() * 0.001) * 0.12;
+      this.targetRotX = Math.sin(Date.now() * 0.0008) * 0.08;
     }
 
-    this.rotX += (this.targetRotX - this.rotX) * 0.06;
-    this.rotY += (this.targetRotY - this.rotY) * 0.06;
+    this.rotX += (this.targetRotX - this.rotX) * 0.05;
+    this.rotY += (this.targetRotY - this.rotY) * 0.05;
 
     const cosY = Math.cos(this.rotY);
     const sinY = Math.sin(this.rotY);
@@ -318,16 +304,14 @@ class NeuralBrain {
     const sinX = Math.sin(this.rotX);
 
     const centerX = this.width * 0.5;
-    const centerY = this.height * 0.44;
-    const mouseRadius = 95;
+    const centerY = this.height * 0.48;
+    const mouseRadius = 85;
 
-    // Project each 3D point and apply mouse interaction forces
     for (let i = 0; i < this.nodes.length; i++) {
       const node = this.nodes[i];
 
-      // Spring-damper force returning node to base position
-      const k = 0.12; // Spring stiffness
-      const damping = 0.82; // Damping ratio
+      const k = 0.1;
+      const damping = 0.84;
 
       const fx = (node.baseX - node.currentX) * k;
       const fy = (node.baseY - node.currentY) * k;
@@ -341,24 +325,20 @@ class NeuralBrain {
       node.currentY += node.vy;
       node.currentZ += node.vz;
 
-      // Decay flash
       if (node.flash > 0) {
-        node.flash = Math.max(0, node.flash - 0.035);
+        node.flash = Math.max(0, node.flash - 0.025);
       }
 
-      // World coordinate scale
       const worldX = node.currentX * this.baseRadius;
       const worldY = node.currentY * this.baseRadius;
       const worldZ = node.currentZ * this.baseRadius;
 
-      // 3D Matrix Rotation (Y then X)
       const x1 = worldX * cosY + worldZ * sinY;
       const z1 = -worldX * sinY + worldZ * cosY;
 
       const y2 = worldY * cosX - z1 * sinX;
       const z2 = worldY * sinX + z1 * cosX;
 
-      // Perspective Projection
       const depth = this.focalLength + z2;
       const scale = depth > 0 ? this.focalLength / depth : 1;
 
@@ -367,32 +347,28 @@ class NeuralBrain {
       node.screenZ = z2;
       node.scale = scale;
 
-      // Mouse Proximity Repulsion & Elastic Field
       if (this.mouse.isHovered) {
         const dx = node.screenX - this.mouse.x;
         const dy = node.screenY - this.mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < mouseRadius && dist > 1) {
-          const force = (1 - dist / mouseRadius) * 0.035;
-          // Apply displacement in 3D
+          const force = (1 - dist / mouseRadius) * 0.025;
           node.vx += (dx / dist) * force;
           node.vy += (dy / dist) * force;
-          node.flash = Math.min(1.0, node.flash + force * 2);
+          node.flash = Math.min(0.8, node.flash + force * 1.5);
         }
       }
     }
 
-    // Update Action Potential Pulses
     for (let p = this.pulses.length - 1; p >= 0; p--) {
       const pulse = this.pulses[p];
       pulse.progress += pulse.speed;
 
       if (pulse.progress >= 1.0) {
-        // Pulse reached destination node
         const targetIndex = pulse.forward ? pulse.conn.to : pulse.conn.from;
         if (this.nodes[targetIndex]) {
-          this.nodes[targetIndex].flash = 0.8;
+          this.nodes[targetIndex].flash = 0.6;
         }
         this.pulses.splice(p, 1);
       }
@@ -402,35 +378,34 @@ class NeuralBrain {
   render() {
     this.ctx.clearRect(0, 0, this.width, this.height);
 
-    // 1. Draw Synaptic Connections (Lines in Blue-Violet / Magenta on Dark)
+    // 1. Linhas de Conexão Sinápticas Finas e Sutis
     for (let i = 0; i < this.connections.length; i++) {
       const conn = this.connections[i];
       const nodeA = this.nodes[conn.from];
       const nodeB = this.nodes[conn.to];
 
-      // Depth modulation for alpha
       const avgZ = (nodeA.screenZ + nodeB.screenZ) * 0.5;
-      const depthAlpha = Math.max(0.1, Math.min(0.65, (avgZ + this.baseRadius) / (this.baseRadius * 2)));
-      const baseAlpha = conn.weight * depthAlpha * 0.7;
+      const depthAlpha = Math.max(0.08, Math.min(0.5, (avgZ + this.baseRadius) / (this.baseRadius * 2)));
+      const baseAlpha = conn.weight * depthAlpha * 0.6;
 
-      const flashAlpha = Math.max(nodeA.flash, nodeB.flash) * 0.8;
-      const finalAlpha = Math.min(0.95, baseAlpha + flashAlpha);
+      const flashAlpha = Math.max(nodeA.flash, nodeB.flash) * 0.6;
+      const finalAlpha = Math.min(0.85, baseAlpha + flashAlpha);
 
       this.ctx.beginPath();
       this.ctx.moveTo(nodeA.screenX, nodeA.screenY);
       this.ctx.lineTo(nodeB.screenX, nodeB.screenY);
 
-      if (flashAlpha > 0.15) {
-        this.ctx.strokeStyle = `rgba(242, 7, 160, ${finalAlpha})`;
-        this.ctx.lineWidth = 1.4;
+      if (flashAlpha > 0.1) {
+        this.ctx.strokeStyle = `rgba(0, 229, 255, ${finalAlpha})`;
+        this.ctx.lineWidth = 1.0;
       } else {
-        this.ctx.strokeStyle = `rgba(15, 92, 191, ${finalAlpha * 0.75})`;
-        this.ctx.lineWidth = 0.8;
+        this.ctx.strokeStyle = `rgba(15, 92, 191, ${finalAlpha * 0.7})`;
+        this.ctx.lineWidth = 0.75;
       }
       this.ctx.stroke();
     }
 
-    // 2. Draw Travelling Signal Pulses (Glowing Action Potentials)
+    // 2. Pulsos de Sinal Suaves
     for (let p = 0; p < this.pulses.length; p++) {
       const pulse = this.pulses[p];
       const nodeA = this.nodes[pulse.forward ? pulse.conn.from : pulse.conn.to];
@@ -440,61 +415,59 @@ class NeuralBrain {
       const py = nodeA.screenY + (nodeB.screenY - nodeA.screenY) * pulse.progress;
       const pScale = (nodeA.scale + nodeB.scale) * 0.5;
 
-      // Glow halo
-      const glowGrad = this.ctx.createRadialGradient(px, py, 0, px, py, pulse.size * 3.5 * pScale);
+      // Glow sutil
+      const glowGrad = this.ctx.createRadialGradient(px, py, 0, px, py, pulse.size * 2.2 * pScale);
       glowGrad.addColorStop(0, pulse.color);
       glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
       this.ctx.fillStyle = glowGrad;
       this.ctx.beginPath();
-      this.ctx.arc(px, py, pulse.size * 3.5 * pScale, 0, Math.PI * 2);
+      this.ctx.arc(px, py, pulse.size * 2.2 * pScale, 0, Math.PI * 2);
       this.ctx.fill();
 
-      // Sharp pulse core
+      // Ponto do pulso
       this.ctx.fillStyle = '#ffffff';
       this.ctx.beginPath();
-      this.ctx.arc(px, py, pulse.size * 0.9 * pScale, 0, Math.PI * 2);
+      this.ctx.arc(px, py, pulse.size * 0.7 * pScale, 0, Math.PI * 2);
       this.ctx.fill();
     }
 
-    // 3. Draw Synaptic Nodes
+    // 3. Nós Neurais Maiores com Alto Contraste e Luz Suave
     for (let i = 0; i < this.nodes.length; i++) {
       const node = this.nodes[i];
       const r = node.radius * node.scale;
       
-      // Depth-based opacity
-      const depthFactor = Math.max(0.25, Math.min(1.0, (node.screenZ + this.baseRadius * 1.2) / (this.baseRadius * 2.4)));
+      const depthFactor = Math.max(0.3, Math.min(1.0, (node.screenZ + this.baseRadius * 1.2) / (this.baseRadius * 2.4)));
 
       if (node.flash > 0.05) {
-        // Flashing Active Node
-        const haloGrad = this.ctx.createRadialGradient(node.screenX, node.screenY, 0, node.screenX, node.screenY, r * 4.5);
+        const haloGrad = this.ctx.createRadialGradient(node.screenX, node.screenY, 0, node.screenX, node.screenY, r * 2.8);
         haloGrad.addColorStop(0, node.activeColor);
         haloGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
         this.ctx.fillStyle = haloGrad;
         this.ctx.beginPath();
-        this.ctx.arc(node.screenX, node.screenY, r * 4.5, 0, Math.PI * 2);
+        this.ctx.arc(node.screenX, node.screenY, r * 2.8, 0, Math.PI * 2);
         this.ctx.fill();
 
         this.ctx.fillStyle = '#ffffff';
         this.ctx.beginPath();
-        this.ctx.arc(node.screenX, node.screenY, r * 1.4, 0, Math.PI * 2);
+        this.ctx.arc(node.screenX, node.screenY, r * 1.1, 0, Math.PI * 2);
         this.ctx.fill();
       } else {
-        // Standard Neural Node on Dark Background
+        // Cor do nó
         this.ctx.fillStyle = node.isInternal 
-          ? `rgba(75, 85, 99, ${depthFactor * 0.6})` 
-          : `rgba(242, 7, 160, ${depthFactor * 0.85})`;
+          ? `rgba(71, 85, 105, ${depthFactor * 0.7})` 
+          : `rgba(0, 229, 255, ${depthFactor * 0.85})`;
 
         this.ctx.beginPath();
-        this.ctx.arc(node.screenX, node.screenY, Math.max(0.8, r), 0, Math.PI * 2);
+        this.ctx.arc(node.screenX, node.screenY, Math.max(1.5, r), 0, Math.PI * 2);
         this.ctx.fill();
 
-        // Subtle core highlight on prominent outer nodes
-        if (!node.isInternal && node.screenZ > 0 && depthFactor > 0.65) {
-          this.ctx.fillStyle = `rgba(255, 255, 255, ${depthFactor * 0.8})`;
+        // Ponto de brilho central
+        if (!node.isInternal && node.screenZ > 0 && depthFactor > 0.6) {
+          this.ctx.fillStyle = `rgba(255, 255, 255, ${depthFactor * 0.9})`;
           this.ctx.beginPath();
-          this.ctx.arc(node.screenX - r * 0.3, node.screenY - r * 0.3, r * 0.45, 0, Math.PI * 2);
+          this.ctx.arc(node.screenX - r * 0.25, node.screenY - r * 0.25, r * 0.35, 0, Math.PI * 2);
           this.ctx.fill();
         }
       }
@@ -514,3 +487,4 @@ document.addEventListener('DOMContentLoaded', () => {
     window.neuralBrain = new NeuralBrain('brainCanvas');
   }
 });
+

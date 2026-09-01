@@ -1,0 +1,146 @@
+/* ==========================================================
+   story-animation.css — ESTILOS DA SEÇÃO DE ANIMAÇÃO DA TRANSFORMAÇÃO
+   ManoLabs / Google Antigravity Inspired Architecture
+   ========================================================== */
+
+.story-animation-section {
+  padding: 4rem 0 6rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Moldura Dark Glass do Palco da Animação */
+.story-stage-frame {
+  background: rgba(10, 13, 22, 0.94);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-frame);
+  padding: 2.5rem 2rem 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(0, 229, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+}
+
+/* Header do Palco */
+.story-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.story-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.05em;
+}
+
+/* Barra de Progresso do Ciclo */
+.story-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.story-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-pink), var(--color-blue), var(--color-cyan), var(--color-green));
+  transition: width 0.1s linear;
+}
+
+/* Container do Canvas Interativo */
+.story-canvas-container {
+  width: 100%;
+  height: 460px;
+  position: relative;
+  background: radial-gradient(circle at 44% 65%, rgba(15, 92, 191, 0.12) 0%, rgba(5, 7, 13, 0.95) 70%);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+#transformationCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Barra de Controles Interativos na Base */
+.story-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.story-buttons-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.story-control-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.story-control-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.story-control-btn.active {
+  background: var(--color-blue);
+  color: #FFFFFF;
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+}
+
+.story-caption-info {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .story-canvas-container {
+    height: 380px;
+  }
+
+  .story-stage-frame {
+    padding: 1.5rem 1rem 1.2rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .story-controls-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

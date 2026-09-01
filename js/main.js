@@ -11,26 +11,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Navbar Scroll Behavior & Mobile Drawer
   initNavbar();
 
-  // 3. Demo Block Interactive Tabs & Audio Wave Simulator
+  // 3. Demo Block Interactive Tabs & Audio Wave Simulator (if present)
   initDemoBlock();
 
-  // 4. Editorial Story Carousel
-  initStoryCarousel();
+  // 4. Video Player Placeholder Handler
+  initVideoPlayer();
 
   // 5. Scroll Triggered Element Reveals
   initScrollAnimations();
 });
 
 /* ---------------------------------------------------------
-   1. HERO PROGRESSIVE TYPING & MULTI-COLOR CURSOR
+   1. HERO PROGRESSIVE TYPING
    --------------------------------------------------------- */
 function initHeroTyping() {
   const titleEl = document.getElementById('heroTypewriter');
   if (!titleEl) return;
 
-  const phrase = 'Engenharia física, inteligência aplicada e hardware construído do zero.';
+  const phrase = 'Automação humanizada';
   let index = 0;
-  const speed = 28; // ms per char
+  const speed = 45; // ms per char
 
   titleEl.textContent = '';
 
@@ -42,7 +42,27 @@ function initHeroTyping() {
     }
   }
 
-  setTimeout(type, 350);
+  setTimeout(type, 250);
+}
+
+/* ---------------------------------------------------------
+   VIDEO PLAYER CONTROLLER
+   --------------------------------------------------------- */
+function initVideoPlayer() {
+  const placeholder = document.getElementById('videoPlaceholder');
+  const videoFrame = document.getElementById('videoPlayerFrame');
+  if (!placeholder || !videoFrame) return;
+
+  placeholder.addEventListener('click', () => {
+    placeholder.style.display = 'none';
+    const video = videoFrame.querySelector('video');
+    const iframe = videoFrame.querySelector('iframe');
+    if (video) {
+      video.play();
+    } else if (iframe && iframe.getAttribute('data-src')) {
+      iframe.src = iframe.getAttribute('data-src');
+    }
+  });
 }
 
 /* ---------------------------------------------------------

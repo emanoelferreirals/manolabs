@@ -1,6 +1,6 @@
 /* ==========================================================
-   hero.css — HERO SECTION COM 3D NEURAL BRAIN
-   ManoLabs / Synthwave Grid Integration & Dark Premium Layout
+   hero.css — HERO SECTION (CÉREBRO À ESQUERDA + CONTEÚDO À DIREITA)
+   ManoLabs / Minimalismo Tech & Alto Contraste
    ========================================================== */
 
 /* ---------- HERO CONTAINER (~100vh) ---------- */
@@ -9,95 +9,27 @@
   display: flex;
   align-items: center;
   position: relative;
-  padding: 4rem 0 3rem;
+  padding: 3.5rem 0 3rem;
   overflow: hidden;
   z-index: 2;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
   gap: 3.5rem;
   width: 100%;
 }
 
-/* ---------- COLUNA ESQUERDA: CONTEÚDO EDITORIAL ---------- */
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 680px;
-}
-
-.hero-status-wrap {
-  margin-bottom: 2rem;
-}
-
-.hero-title {
-  font-family: var(--font-sans);
-  font-size: clamp(3.2rem, 5.8vw, 5.4rem);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-  margin-bottom: 1.8rem;
-  min-height: 2.2em; /* Evita layout shifts enquanto digita */
-  text-shadow: 0 0 40px rgba(15, 92, 191, 0.2);
-}
-
-/* Cursor fino com glow vertical nas 4 cores ManoLabs */
-.hero-cursor {
-  display: inline-block;
-  width: 2.5px;
-  height: 0.95em;
-  vertical-align: -0.08em;
-  margin-left: 4px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-pink) 0%,
-    var(--color-purple) 33%,
-    var(--color-blue) 66%,
-    var(--color-green) 100%
-  );
-  box-shadow: 
-    0 0 10px rgba(242, 7, 160, 0.6),
-    0 0 10px rgba(15, 92, 191, 0.6),
-    0 0 10px rgba(9, 115, 65, 0.6);
-  animation: cursorBlink 1.05s infinite;
-}
-
-@keyframes cursorBlink {
-  0%, 45% { opacity: 1; }
-  50%, 95% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-.hero-subtitle {
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin-bottom: 2.5rem;
-  max-width: 540px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-/* ---------- COLUNA DIREITA: 3D NEURAL BRAIN CANVAS ---------- */
+/* ---------- COLUNA ESQUERDA: 3D NEURAL BRAIN CANVAS ---------- */
 .hero-brain-column {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 620px;
+  height: 560px;
   width: 100%;
-  margin-top: -32px;
 }
 
 .hero-brain-wrap {
@@ -116,26 +48,25 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 35px rgba(242, 7, 160, 0.18)) drop-shadow(0 0 50px rgba(15, 92, 191, 0.22));
+  filter: drop-shadow(0 0 25px rgba(0, 229, 255, 0.15)) drop-shadow(0 0 40px rgba(15, 92, 191, 0.2));
 }
 
 .brain-hint {
   position: absolute;
   bottom: 8px;
-  right: 16px;
+  left: 16px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-tertiary);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   pointer-events: none;
-  background: rgba(18, 20, 32, 0.85);
+  background: rgba(12, 16, 26, 0.9);
   padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   gap: 6px;
-  backdrop-filter: blur(10px);
 }
 
 .brain-hint-dot {
@@ -143,7 +74,64 @@
   height: 6px;
   border-radius: 50%;
   background: var(--color-cyan);
+  box-shadow: 0 0 6px var(--color-cyan);
+}
+
+/* ---------- COLUNA DIREITA: CONTEÚDO EDITORIAL ---------- */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 640px;
+}
+
+.hero-status-wrap {
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+  margin-bottom: 1.6rem;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Cursor fino de digitação */
+.hero-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  vertical-align: -0.05em;
+  margin-left: 4px;
+  background-color: var(--color-cyan);
   box-shadow: 0 0 8px var(--color-cyan);
+  animation: cursorBlink 1.05s infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 2.2rem;
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* Responsive adjustments for Hero */
@@ -154,7 +142,14 @@
     text-align: center;
   }
 
+  /* No mobile e tablet, coloca o cérebro primeiro ou conteúdo primeiro de forma equilibrada */
+  .hero-brain-column {
+    order: 1;
+    height: 420px;
+  }
+
   .hero-content {
+    order: 2;
     align-items: center;
     max-width: 100%;
   }
@@ -167,27 +162,26 @@
     justify-content: center;
   }
 
-  .hero-brain-column {
-    height: 480px;
-    margin-top: -10px;
+  .brain-hint {
+    left: 50%;
+    transform: translateX(-50%);
   }
 }
 
 @media (max-width: 640px) {
   .hero-section {
-    padding: 2.5rem 0 1.5rem;
+    padding: 2rem 0 1.5rem;
   }
 
   .hero-title {
-    font-size: clamp(2.4rem, 9vw, 3.2rem);
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
   }
 
   .hero-subtitle {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
 
   .hero-brain-column {
-    height: 400px;
-    margin-top: -10px;
+    height: 340px;
   }
 }

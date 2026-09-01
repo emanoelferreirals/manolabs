@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Como Funciona — MANOLABS | Vídeo Explicativo & Demonstração</title>
+
+  <meta name="description" content="Veja como funciona o seu segundo cérebro personalizado e a automação humanizada da ManoLabs.">
+  <meta property="og:title" content="Como Funciona — MANOLABS | Vídeo Explicativo">
+  <meta property="og:description" content="Demonstração prática do segundo cérebro inteligente da ManoLabs. Pronto pra começar? Me chama aqui.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://manolabs.com.br/como-funciona.html">
+
+  <!-- Google Fonts: Inter + Manrope + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="topo">
+
+  <!-- GRADE TECNOLÓGICA 3D RETROFUTURISTA FIXA DE FUNDO -->
+  <div class="bg-grid-fixed" aria-hidden="true">
+    <div class="bg-grid-wall"></div>
+    <div class="bg-grid-floor-wrap">
+      <div class="bg-grid-floor"></div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- CABEÇALHO / NAVBAR -->
+    <header class="site-nav">
+      <div class="nav-container">
+        <!-- Logo & Marca -->
+        <a href="index.html" class="nav-brand" aria-label="ManoLabs Home">
+          <img src="img/logo.png" alt="ManoLabs Logo" width="26" height="26">
+          <span>MANOLABS</span>
+          <span class="nav-brand-tag">CORE</span>
+        </a>
+
+        <!-- Links Centrais -->
+        <ul class="nav-center-links">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Início</a>
+          </li>
+          <li class="nav-item">
+            <a href="index.html#o-que-oferecemos" class="nav-link">O que oferecemos?</a>
+          </li>
+          <li class="nav-item">
+            <a href="como-funciona.html" class="nav-link active" style="color: #FFFFFF;">Como Funciona / Vídeo</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contato" class="nav-link">Contato</a>
+          </li>
+        </ul>
+
+        <!-- CTA Direita & Menu Mobile -->
+        <div class="nav-actions">
+          <a href="https://wa.me/5587988000000?text=Ol%C3%A1%20Emanoel,%20vi%20o%20v%C3%ADdeo%20explicativo%20da%20ManoLabs%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+            <span>Falar no WhatsApp</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Abrir Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu Drawer Mobile -->
+    <div class="mobile-drawer" id="mobileMenuDrawer">
+      <div class="mobile-drawer-links">
+        <a href="index.html" class="mobile-drawer-link">Início <span>→</span></a>
+        <a href="index.html#o-que-oferecemos" class="mobile-drawer-link">O que oferecemos? <span>→</span></a>
+        <a href="como-funciona.html" class="mobile-drawer-link">Como Funciona / Vídeo <span>→</span></a>
+        <a href="#contato" class="mobile-drawer-link">Contato <span>→</span></a>
+      </div>
+      <div>
+        <a href="https://wa.me/5587988000000?text=Ol%C3%A1%20Emanoel,%20vi%20o%20v%C3%ADdeo%20da%20ManoLabs." target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Falar no WhatsApp ↗</a>
+      </div>
+    </div>
+
+    <!-- ==========================================================
+         SEÇÃO PRINCIPAL: VÍDEO EXPLICATIVO
+         ========================================================== -->
+    <main class="video-page-section">
+      <div class="container">
+
+        <!-- Cabeçalho do Vídeo -->
+        <div class="section-header text-center reveal-on-scroll">
+          <div class="badge-pill">
+            <span class="badge-dot"></span>
+            <span>DEMONSTRAÇÃO EM VÍDEO</span>
+          </div>
+          <h1 class="section-title">Como funciona o seu Segundo Cérebro</h1>
+          <p class="section-subtitle">
+            Veja na prática como a automação humanizada e a inteligência de dados potencializam a sua rotina, sua memória e seus projetos.
+          </p>
+        </div>
+
+        <!-- Frame do Player de Vídeo -->
+        <div class="video-player-frame reveal-on-scroll" id="videoPlayerFrame">
+          
+          <!-- Telemetria do Player -->
+          <div class="video-telemetry-bar">
+            <span>MANOLABS // DEMO STREAM 01</span>
+            <span style="color: var(--color-cyan);">HD 1080P // AUDIO 48kHz</span>
+          </div>
+
+          <!-- Placeholder Customizado com Botão Play -->
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="video-play-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <div class="video-play-title">Assistir Vídeo Explicativo</div>
+            <div class="video-play-caption">Clique para reproduzir a demonstração prática</div>
+          </div>
+
+          <!-- Video Element (pode ser substituído por MP4 local, YouTube ou Vimeo) -->
+          <video controls playsinline preload="metadata" poster="img/logo.png" style="background: #05070D;">
+            <source src="video/explicativo.mp4" type="video/mp4">
+            Seu navegador não suporta a reprodução de vídeo HTML5.
+          </video>
+        </div>
+
+        <!-- 3 Passos Práticos de Como Funciona -->
+        <div class="steps-grid reveal-on-scroll">
+
+          <!-- PASSO 01 -->
+          <div class="step-card">
+            <div class="step-badge">ETAPA 01 // INTEGRAÇÃO</div>
+            <h3 class="step-title">Mapeamento e Conexão</h3>
+            <p class="step-desc">
+              Conectamos seus documentos, contratos, notas e fluxos operacionais em uma base privada e segura, indexada semânticamente.
+            </p>
+          </div>
+
+          <!-- PASSO 02 -->
+          <div class="step-card">
+            <div class="step-badge">ETAPA 02 // PERSONALIZAÇÃO</div>
+            <h3 class="step-title">Calibragem do Assistente</h3>
+            <p class="step-desc">
+              O sistema é configurado sob medida para suas prioridades e rotinas, integrando-se diretamente ao seu WhatsApp ou Telegram.
+            </p>
+          </div>
+
+          <!-- PASSO 03 -->
+          <div class="step-card" style="border-color: rgba(15, 92, 191, 0.45);">
+            <div class="step-badge" style="color: var(--color-cyan);">ETAPA 03 // POTENCIALIZAÇÃO</div>
+            <h3 class="step-title">Execução Contínua</h3>
+            <p class="step-desc">
+              Seu segundo cérebro trabalha 24/7 respondendo dúvidas, organizando dados, lembrando prioridades e gerenciando entregas.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==========================================================
+         SEÇÃO FINAL: PRONTO PRA COMEÇAR?
+         ========================================================== -->
+    <section class="ready-start-section" id="contato">
+      <div class="container">
+        <div class="ready-start-box reveal-on-scroll">
+          <div class="badge-pill" style="margin-bottom: 1.2rem;">
+            <span class="badge-dot"></span>
+            <span>INÍCIO IMEDIATO // SALGUEIRO - PE</span>
+          </div>
+          <h2 class="ready-title">Pronto pra começar? me chama aqui</h2>
+          <p class="ready-subtitle">
+            Vamos conversar diretamente no WhatsApp para estruturar a automação sob medida para a sua necessidade.
+          </p>
+          <div class="ready-actions">
+            <a href="https://wa.me/5587988000000?text=Ol%C3%A1%20Emanoel,%20vi%20o%20v%C3%ADdeo%20explicativo%20e%20estou%20pronto%20para%20come%C3%A7ar." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 1.05rem; padding: 0.95rem 2.2rem;">
+              <span>Falar no WhatsApp</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="index.html" class="btn btn-secondary">
+              <span>← Voltar para o Início</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         RODAPÉ (FOOTER)
+         ========================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+
+          <div class="footer-brand-bio">
+            <div class="footer-logo">
+              <img src="img/logo.png" alt="ManoLabs Logo" width="22" height="22">
+              <span>MANOLABS</span>
+            </div>
+            <p class="footer-bio-text">
+              Automação humanizada, engenharia aplicada e sistemas inteligentes desenvolvidos sob medida em Salgueiro, Sertão de Pernambuco.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Navegação</h4>
+            <ul class="footer-links">
+              <li><a href="index.html" class="footer-link">Início</a></li>
+              <li><a href="index.html#o-que-oferecemos" class="footer-link">O que oferecemos?</a></li>
+              <li><a href="como-funciona.html" class="footer-link">Como Funciona (Vídeo)</a></li>
+              <li><a href="#contato" class="footer-link">Contato</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Labs & Ferramentas</h4>
+            <ul class="footer-links">
+              <li><a href="guitar/index.html" target="_blank" rel="noopener" class="footer-link">Fretboard Mapper ↗</a></li>
+              <li><a href="audio-lab/index.html" target="_blank" rel="noopener" class="footer-link">Áudio Lab FX ↗</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Contato Direto</h4>
+            <ul class="footer-links">
+              <li><a href="https://wa.me/5587988000000" target="_blank" rel="noopener" class="footer-link">WhatsApp ↗</a></li>
+              <li><a href="mailto:emanoelfls.dev@gmail.com" class="footer-link">emanoelfls.dev@gmail.com</a></li>
+              <li><a href="https://github.com/emanoelferreirals" target="_blank" rel="noopener" class="footer-link">GitHub @emanoelferreirals ↗</a></li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <div>
+            © 2026 MANOLABS // Fundado por Emanoel Ferreira — Salgueiro, Pernambuco, Brasil.
+          </div>
+          <div>
+            <a href="#topo" class="footer-link">Voltar ao topo ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

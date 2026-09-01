@@ -1,72 +1,74 @@
 /* ==========================================================
-   variables.css — DESIGN TOKENS MANOLABS (PALETA OFICIAL & RETRO-FUTURISTA)
+   variables.css — DESIGN TOKENS MANOLABS (MINIMALISMO & ALTO CONTRASTE)
    Cores Oficiais da Marca:
    - Magenta Vibrante:  #F207A0
    - Roxo Índigo:       #312F73
    - Azul Elétrico:     #0F5CBF
    - Verde Esmeralda:   #097341
-   - Preto Cósmico:     #0D0D0D
+   - Preto Cósmico:     #080B12
    ========================================================== */
 
 :root {
   /* ---------- PALETA OFICIAL MANOLABS ---------- */
   --color-pink:        #F207A0;       /* Magenta ManoLabs */
-  --color-pink-glow:   rgba(242, 7, 160, 0.45);
-  --color-pink-dim:    rgba(242, 7, 160, 0.14);
+  --color-pink-glow:   rgba(242, 7, 160, 0.35);
+  --color-pink-dim:    rgba(242, 7, 160, 0.12);
 
   --color-purple:      #312F73;       /* Roxo Índigo Profundo */
-  --color-purple-glow: rgba(49, 47, 115, 0.45);
-  --color-purple-dim:  rgba(49, 47, 115, 0.18);
+  --color-purple-glow: rgba(49, 47, 115, 0.35);
+  --color-purple-dim:  rgba(49, 47, 115, 0.15);
 
   --color-blue:        #0F5CBF;       /* Azul Elétrico / Conexão */
-  --color-blue-glow:   rgba(15, 92, 191, 0.45);
-  --color-blue-dim:    rgba(15, 92, 191, 0.14);
+  --color-blue-glow:   rgba(15, 92, 191, 0.35);
+  --color-blue-dim:    rgba(15, 92, 191, 0.12);
 
   --color-green:       #097341;       /* Verde Esmeralda / Operacional */
-  --color-green-glow:  rgba(9, 115, 65, 0.45);
-  --color-green-dim:   rgba(9, 115, 65, 0.15);
+  --color-green-glow:  rgba(9, 115, 65, 0.35);
+  --color-green-dim:   rgba(9, 115, 65, 0.12);
 
-  --color-dark:        #0D0D0D;       /* Preto Cósmico Puro */
-  --color-cyan:        #00E5FF;       /* Ciano Digital / Acento */
+  --color-dark:        #080B12;       /* Azul-marinho quase preto cósmico */
+  --color-cyan:        #00E5FF;       /* Ciano Digital / Acento Técnico */
 
-  /* ---------- SUPERFÍCIES ESCURAS PREMIUM ---------- */
-  --bg-main:           #0D0D0D;       /* Fundo principal escuro */
-  --bg-surface:        rgba(18, 20, 32, 0.72); /* Superfícies translúcidas */
-  --bg-surface-hover:  rgba(26, 29, 48, 0.85);
-  --bg-card:           rgba(15, 17, 28, 0.82);
-  --bg-card-hover:     rgba(24, 27, 44, 0.92);
-  --bg-dark-deep:      #08080C;
+  /* ---------- SUPERFÍCIES ESCURAS DE ALTO CONTRASTE ---------- */
+  --bg-main:           #080B12;       /* Fundo principal escuro */
+  --bg-surface:        rgba(13, 17, 27, 0.88); /* Superfícies limpas */
+  --bg-surface-hover:  rgba(20, 26, 40, 0.95);
+  --bg-card:           rgba(12, 16, 26, 0.92);
+  --bg-card-hover:     rgba(18, 24, 38, 0.96);
+  --bg-dark-deep:      #05070D;
 
-  /* ---------- BORDAS E DIVISÓRIAS ---------- */
-  --border-light:      rgba(255, 255, 255, 0.09);
-  --border-subtle:     rgba(255, 255, 255, 0.05);
-  --border-accent:     rgba(242, 7, 160, 0.35);
-  --border-blue:       rgba(15, 92, 191, 0.35);
+  /* ---------- BORDAS E DIVISÓRIAS CIRÚRGICAS (1px) ---------- */
+  --border-light:      rgba(255, 255, 255, 0.12);
+  --border-subtle:     rgba(255, 255, 255, 0.06);
+  --border-accent:     rgba(242, 7, 160, 0.4);
+  --border-blue:       rgba(15, 92, 191, 0.45);
+  --border-cyan:       rgba(0, 229, 255, 0.35);
 
-  /* ---------- TIPOGRAFIA & CORES DE TEXTO ---------- */
-  --text-primary:      #F8FAFC;       /* Branco luminoso */
-  --text-secondary:    #CBD5E1;       /* Cinza claro legível */
-  --text-tertiary:     #94A3B8;       /* Cinza azulado médio */
-  --text-muted:        #64748B;       /* Cinza label técnica */
+  /* ---------- TIPOGRAFIA & ALTO CONTRASTE ---------- */
+  --text-primary:      #FFFFFF;       /* Branco 100% nítido */
+  --text-secondary:    #E2E8F0;       /* Cinza muito claro legível */
+  --text-tertiary:     #94A3B8;       /* Cinza técnico médio */
+  --text-muted:        #64748B;       /* Cinza legendas */
 
   /* Fontes */
-  --font-sans:         'Google Sans Flex', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:         'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono:         'JetBrains Mono', monospace;
 
-  /* ---------- BOTÕES & GRADIENTES ---------- */
-  --btn-primary-bg:    linear-gradient(135deg, var(--color-pink), var(--color-blue));
-  --btn-primary-shadow: 0 0 24px rgba(242, 7, 160, 0.35);
+  /* ---------- BOTÕES SÓLIDOS (SEM GRADIENTES EXAGERADOS) ---------- */
+  --btn-primary-bg:    #0F5CBF;
+  --btn-primary-shadow: 0 0 16px rgba(15, 92, 191, 0.4);
 
-  /* ---------- BORDER RADIUS ---------- */
-  --radius-sm:         8px;
-  --radius-md:         14px;
-  --radius-lg:         22px;
-  --radius-xl:         32px;
-  --radius-frame:      36px;
+  /* ---------- BORDER RADIUS (ESTILO GOOGLE ANTIGRAVITY) ---------- */
+  --radius-xs:         3px;
+  --radius-sm:         6px;
+  --radius-md:         10px;
+  --radius-lg:         14px;
+  --radius-xl:         18px;
+  --radius-frame:      22px;
   --radius-pill:       999px;
 
   /* ---------- TRANSIÇÕES ---------- */
   --ease-out:          cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast:   0.2s var(--ease-out);
-  --transition-normal: 0.35s var(--ease-out);
+  --transition-fast:   0.18s var(--ease-out);
+  --transition-normal: 0.3s var(--ease-out);
 }
