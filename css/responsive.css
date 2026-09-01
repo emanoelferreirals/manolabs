@@ -1,124 +1,129 @@
 /* ==========================================================
-   responsive.css — AJUSTES DE RESPONSIVIDADE E ADAPTAÇÃO
+   responsive.css — AJUSTES GLOBAIS DE RESPONSIVIDADE
+   ManoLabs / Google Antigravity Architecture
    ========================================================== */
 
-@media (max-width: 1024px) {
-  .pillars-grid {
-    grid-template-columns: 1fr;
+/* Telas Grandes / Ultrawide */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1380px;
   }
 }
 
+/* Laptops e Tablets Paisagem */
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 36px;
+  }
+
+  .nav-container {
+    padding: 0 36px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+  }
+}
+
+/* Tablets Retrato */
+@media (max-width: 992px) {
+  .container {
+    padding: 0 28px;
+  }
+
+  .nav-container {
+    padding: 0 28px;
+  }
+
+  .statement-title {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+}
+
+/* Mobile Devices */
 @media (max-width: 768px) {
   .container {
-    padding: 1.6rem 1.2rem;
+    padding: 0 20px;
   }
 
-  .site-nav {
-    padding: 1rem 1.2rem;
+  .nav-container {
+    padding: 0 20px;
   }
 
-  .hero {
-    min-height: 60vh;
-    margin-bottom: 3rem;
+  .hero-section {
+    padding: 2rem 0;
   }
 
-  .bg-grid-wall {
-    height: 50vh;
-    background-size: 80vw 1px, 18px 18px, 100% 100%, 18px 18px, 18px 18px;
+  .hero-title {
+    font-size: clamp(2.3rem, 8.5vw, 3.2rem);
+    line-height: 1.08;
   }
 
-  .bg-grid-floor-wrap {
-    top: 32vh;
-    height: 68vh;
-    perspective: 320px;
+  .hero-subtitle {
+    font-size: 1.02rem;
   }
 
-  .bg-grid-floor {
-    width: 220vw;
-    transform: translateX(-50%) rotateX(74deg);
-    background-size: 18px 18px, 100% 100%, 18px 18px, 18px 18px;
+  .demo-section {
+    padding: 3rem 0;
   }
 
-  .hero-logo {
-    width: 140px;
+  .demo-frame {
+    padding: 1.5rem;
+    border-radius: 22px;
   }
 
-  .glass-panel {
-    padding: 1.8rem 1.5rem;
+  .features-list {
+    gap: 4.5rem;
   }
 
-  .highlights-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .bio-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.2rem;
-  }
-
-  .section-title {
-    font-size: 1.6rem;
-  }
-
-  .logs-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .console-panel {
-    margin-top: 3.5rem;
-  }
-
-  .console-body {
+  .feature-frame {
     padding: 1.2rem;
-    font-size: 0.85rem;
-    word-break: break-word;
+    border-radius: 20px;
+  }
+
+  .story-slide {
+    border-radius: 22px;
+  }
+
+  .story-visual-side {
+    padding: 2rem 1.5rem;
+    min-height: 280px;
+  }
+
+  .story-info-side {
+    padding: 2rem 1.5rem;
+  }
+
+  .audience-section {
+    padding: 4rem 0;
+  }
+
+  .news-section {
+    padding: 4rem 0;
+  }
+
+  .final-cta-section {
+    padding: 5rem 0 6rem;
   }
 }
 
+/* Pequenos Smartphones */
 @media (max-width: 480px) {
-  .hero-tagline {
-    font-size: 1.3rem;
-  }
-
-  .subtitle {
-    font-size: 0.95rem;
-  }
-
-  .hero-cta {
+  .hero-actions {
     flex-direction: column;
     width: 100%;
   }
 
-  .btn {
+  .hero-actions .btn {
     width: 100%;
   }
 
-  .status-badge {
-    font-size: 0.72rem;
-    padding: 0.35rem 0.9rem;
-    max-width: 95%;
+  .final-cta-actions {
+    flex-direction: column;
+    width: 100%;
   }
 
-  .bio-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  .final-cta-actions .btn {
+    width: 100%;
   }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Redução de Movimento */
-@media (prefers-reduced-motion: reduce) {
-  .status-dot,
-  .btn,
-  .log-card,
-  .pillar-card,
-  .highlight-card {
-    animation: none !important;
-    transition: none !important;
-  }
-
 }

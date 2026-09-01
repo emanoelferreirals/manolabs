@@ -1,56 +1,72 @@
 /* ==========================================================
-   variables.css — DESIGN TOKENS MANOLABS (BRAND IDENTITY)
-   Paleta vibrante e profissional alinhada à marca oficial:
-   Magenta, Azul Elétrico, Ciano, Roxo e tons escuros cósmicos.
+   variables.css — DESIGN TOKENS MANOLABS (PALETA OFICIAL & RETRO-FUTURISTA)
+   Cores Oficiais da Marca:
+   - Magenta Vibrante:  #F207A0
+   - Roxo Índigo:       #312F73
+   - Azul Elétrico:     #0F5CBF
+   - Verde Esmeralda:   #097341
+   - Preto Cósmico:     #0D0D0D
    ========================================================== */
 
 :root {
   /* ---------- PALETA OFICIAL MANOLABS ---------- */
-  --color-pink:        #ff2a8d;   /* Magenta vibrante (logo ML) */
-  --color-pink-glow:   rgba(255, 42, 141, 0.35);
-  --color-pink-dim:    rgba(255, 42, 141, 0.12);
+  --color-pink:        #F207A0;       /* Magenta ManoLabs */
+  --color-pink-glow:   rgba(242, 7, 160, 0.45);
+  --color-pink-dim:    rgba(242, 7, 160, 0.14);
 
-  --color-blue:        #2979ff;   /* Azul elétrico (logo ML) */
-  --color-blue-glow:   rgba(41, 121, 255, 0.35);
-  --color-blue-dim:    rgba(41, 121, 255, 0.12);
+  --color-purple:      #312F73;       /* Roxo Índigo Profundo */
+  --color-purple-glow: rgba(49, 47, 115, 0.45);
+  --color-purple-dim:  rgba(49, 47, 115, 0.18);
 
-  --color-cyan:        #00e5ff;   /* Ciano digital / inovação */
-  --color-cyan-glow:   rgba(0, 229, 255, 0.35);
-  --color-cyan-dim:    rgba(0, 229, 255, 0.10);
+  --color-blue:        #0F5CBF;       /* Azul Elétrico / Conexão */
+  --color-blue-glow:   rgba(15, 92, 191, 0.45);
+  --color-blue-dim:    rgba(15, 92, 191, 0.14);
 
-  --color-purple:      #7c3aed;   /* Roxo sofisticado / IA */
-  --color-green:       #00e676;   /* Verde esmeralda (chip do logo / online) */
+  --color-green:       #097341;       /* Verde Esmeralda / Operacional */
+  --color-green-glow:  rgba(9, 115, 65, 0.45);
+  --color-green-dim:   rgba(9, 115, 65, 0.15);
 
-  /* ---------- FUNDO E SUPERFÍCIES (DARK PREMIUM) ---------- */
-  --color-bg:          #050510;   /* Preto cósmico azulado */
-  --color-bg-alt:      #080918;   /* Variação para seções */
-  --color-surface:     rgba(15, 17, 32, 0.75); /* Cards com backdrop blur */
-  --color-surface-hover: rgba(22, 26, 48, 0.85);
-  --color-border:      rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 42, 141, 0.35);
+  --color-dark:        #0D0D0D;       /* Preto Cósmico Puro */
+  --color-cyan:        #00E5FF;       /* Ciano Digital / Acento */
 
-  /* ---------- TIPOGRAFIA E CORES DE TEXTO ---------- */
-  --color-text:        #f1f5f9;   /* Branco luminoso */
-  --color-text-muted:  #94a3b8;   /* Cinza azulado suave */
-  --color-label:       #64748b;   /* Labels técnicas */
+  /* ---------- SUPERFÍCIES ESCURAS PREMIUM ---------- */
+  --bg-main:           #0D0D0D;       /* Fundo principal escuro */
+  --bg-surface:        rgba(18, 20, 32, 0.72); /* Superfícies translúcidas */
+  --bg-surface-hover:  rgba(26, 29, 48, 0.85);
+  --bg-card:           rgba(15, 17, 28, 0.82);
+  --bg-card-hover:     rgba(24, 27, 44, 0.92);
+  --bg-dark-deep:      #08080C;
 
-  /* ---------- FONTES MODERNAS E LIMPAS ---------- */
-  --font-display:      'Rajdhani', sans-serif;
-  --font-sans:         'Inter', sans-serif;
-  --font-heading:      'Syne', sans-serif;
+  /* ---------- BORDAS E DIVISÓRIAS ---------- */
+  --border-light:      rgba(255, 255, 255, 0.09);
+  --border-subtle:     rgba(255, 255, 255, 0.05);
+  --border-accent:     rgba(242, 7, 160, 0.35);
+  --border-blue:       rgba(15, 92, 191, 0.35);
+
+  /* ---------- TIPOGRAFIA & CORES DE TEXTO ---------- */
+  --text-primary:      #F8FAFC;       /* Branco luminoso */
+  --text-secondary:    #CBD5E1;       /* Cinza claro legível */
+  --text-tertiary:     #94A3B8;       /* Cinza azulado médio */
+  --text-muted:        #64748B;       /* Cinza label técnica */
+
+  /* Fontes */
+  --font-sans:         'Google Sans Flex', 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono:         'JetBrains Mono', monospace;
 
-  /* ---------- BOTÕES & CTAs ---------- */
-  --btn-primary-gradient: linear-gradient(135deg, var(--color-pink), var(--color-purple));
-  --btn-primary-shadow:   0 0 25px rgba(255, 42, 141, 0.35);
-  --btn-primary-hover:    0 0 40px rgba(255, 42, 141, 0.55);
+  /* ---------- BOTÕES & GRADIENTES ---------- */
+  --btn-primary-bg:    linear-gradient(135deg, var(--color-pink), var(--color-blue));
+  --btn-primary-shadow: 0 0 24px rgba(242, 7, 160, 0.35);
 
   /* ---------- BORDER RADIUS ---------- */
   --radius-sm:         8px;
   --radius-md:         14px;
-  --radius-lg:         18px;
+  --radius-lg:         22px;
+  --radius-xl:         32px;
+  --radius-frame:      36px;
   --radius-pill:       999px;
 
-  /* ---------- TRANSIÇÃO PADRÃO ---------- */
-  --transition:        0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  /* ---------- TRANSIÇÕES ---------- */
+  --ease-out:          cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast:   0.2s var(--ease-out);
+  --transition-normal: 0.35s var(--ease-out);
 }

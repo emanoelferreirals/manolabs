@@ -1,247 +1,190 @@
 /* ==========================================================
-   hero.css — SEÇÃO HERO & GRADE TECNOLÓGICA 3D FIXA (PARALLAX)
+   hero.css — HERO SECTION COM 3D NEURAL BRAIN
+   ManoLabs / Synthwave Grid Integration & Dark Premium Layout
    ========================================================== */
 
-/* Fundo 3D Fixo em Toda a Página (Efeito Parallax) */
-.bg-grid-fixed {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-  contain: strict;
-}
-
-/* Parede Traseira / Backdrop Superior */
-.bg-grid-wall {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 55vh;
-  background-image:
-    /* Linha sutil no horizonte */
-    linear-gradient(90deg, transparent 0%, rgba(0, 229, 255, 0.25) 25%, rgba(124, 58, 237, 0.12) 50%, rgba(255, 42, 141, 0.25) 75%, transparent 100%),
-    /* Micro-pontos de luz */
-    radial-gradient(circle 0.85px at 0 0, rgba(255, 255, 255, 0.28) 0.85px, transparent 1.2px),
-    /* Tintura ciano -> magenta */
-    linear-gradient(to right, rgba(0, 229, 255, 0.07) 0%, rgba(41, 121, 255, 0.02) 35%, rgba(124, 58, 237, 0.02) 65%, rgba(255, 42, 141, 0.07) 100%),
-    /* Linhas ultra-finas */
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 75vw 1px, 22px 22px, 100% 100%, 22px 22px, 22px 22px;
-  background-position: center bottom, 0 0, 0 0, 0 0, 0 0;
-  background-repeat: no-repeat, repeat, no-repeat, repeat, repeat;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 80%);
-}
-
-/* Piso 3D em Perspectiva */
-.bg-grid-floor-wrap {
-  position: absolute;
-  top: 35vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  height: 65vh;
-  perspective: 420px;
-  perspective-origin: 50% 0%;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, black 8%, black 65%, transparent 98%),
-    radial-gradient(ellipse 80% 70% at 50% 25%, black 25%, transparent 85%);
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, black 8%, black 65%, transparent 98%),
-    radial-gradient(ellipse 80% 70% at 50% 25%, black 25%, transparent 85%);
-}
-
-.bg-grid-floor {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 180vw;
-  height: 150%;
-  transform-origin: 50% 0%;
-  transform: translateX(-50%) rotateX(75deg);
-  background-image:
-    /* Micro-pontos */
-    radial-gradient(circle 0.85px at 0 0, rgba(255, 255, 255, 0.38) 0.85px, transparent 1.2px),
-    /* Gradiente ciano -> magenta */
-    linear-gradient(90deg, rgba(0, 229, 255, 0.12) 0%, rgba(41, 121, 255, 0.04) 30%, rgba(124, 58, 237, 0.04) 70%, rgba(255, 42, 141, 0.12) 100%),
-    /* Linhas ultra-finas */
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 22px 22px, 100% 100%, 22px 22px, 22px 22px;
-}
-
-.hero {
-  min-height: 75vh;
+/* ---------- HERO CONTAINER (~100vh) ---------- */
+.hero-section {
+  min-height: calc(100vh - 72px);
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
   position: relative;
-  margin-bottom: 4rem;
-  padding-top: 2rem;
+  padding: 4rem 0 3rem;
+  overflow: hidden;
   z-index: 2;
 }
 
-/* Wrapper do Logo & Título */
-.hero-brand-wrap {
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 3.5rem;
+  width: 100%;
+}
+
+/* ---------- COLUNA ESQUERDA: CONTEÚDO EDITORIAL ---------- */
+.hero-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.2rem;
-  margin-bottom: 1rem;
-}
-
-.hero-logo {
-  width: 180px;
-  max-width: 80%;
-  height: auto;
-  filter: drop-shadow(0 10px 30px rgba(255, 42, 141, 0.25));
-  transition: transform 0.3s ease;
-}
-
-.hero-logo:hover {
-  transform: scale(1.04);
-}
-
-/* Título Principal */
-.hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: 3px;
-  line-height: 1;
-  text-transform: uppercase;
-  color: #ffffff;
-  margin: 0;
-  background: linear-gradient(135deg, #ffffff 50%, var(--color-pink) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 0 35px rgba(255, 42, 141, 0.2);
-}
-
-/* Status Badge */
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 42, 141, 0.25);
-  color: var(--color-text-muted);
-  padding: 0.45rem 1.4rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 1px;
-  margin: 1.2rem 0 1.8rem;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--color-green);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--color-green);
-  animation: pulse-dot 2s infinite;
-}
-
-@keyframes pulse-dot {
-  0%   { opacity: 0.9; transform: scale(1); }
-  50%  { opacity: 0.3; transform: scale(0.85); }
-  100% { opacity: 0.9; transform: scale(1); }
-}
-
-/* Tagline & Subtítulo */
-.hero-tagline {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-  font-weight: 700;
-  color: #ffffff;
-  max-width: 800px;
-  margin: 0 auto 1rem;
-  line-height: 1.25;
-  letter-spacing: 0.5px;
-}
-
-.hero-tagline .accent-pink {
-  color: var(--color-pink);
-  -webkit-text-fill-color: var(--color-pink);
-}
-
-.hero-tagline .accent-blue {
-  color: var(--color-cyan);
-  -webkit-text-fill-color: var(--color-cyan);
-}
-
-.subtitle {
-  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  align-items: flex-start;
   max-width: 680px;
-  font-weight: 300;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-  margin: 0 auto 2.4rem;
 }
 
-/* Botões do Hero */
-.hero-cta {
+.hero-status-wrap {
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(3.2rem, 5.8vw, 5.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-bottom: 1.8rem;
+  min-height: 2.2em; /* Evita layout shifts enquanto digita */
+  text-shadow: 0 0 40px rgba(15, 92, 191, 0.2);
+}
+
+/* Cursor fino com glow vertical nas 4 cores ManoLabs */
+.hero-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.95em;
+  vertical-align: -0.08em;
+  margin-left: 4px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-pink) 0%,
+    var(--color-purple) 33%,
+    var(--color-blue) 66%,
+    var(--color-green) 100%
+  );
+  box-shadow: 
+    0 0 10px rgba(242, 7, 160, 0.6),
+    0 0 10px rgba(15, 92, 191, 0.6),
+    0 0 10px rgba(9, 115, 65, 0.6);
+  animation: cursorBlink 1.05s infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  max-width: 540px;
+}
+
+.hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 16px;
   flex-wrap: wrap;
-  gap: 1.2rem;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.95rem 2rem;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition);
-  cursor: pointer;
+/* ---------- COLUNA DIREITA: 3D NEURAL BRAIN CANVAS ---------- */
+.hero-brain-column {
   position: relative;
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 540px;
+  width: 100%;
 }
 
-.btn-primary {
-  background: var(--btn-primary-gradient);
-  color: #ffffff;
-  border: none;
-  box-shadow: var(--btn-primary-shadow);
+.hero-brain-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
 }
 
-.btn-primary:hover {
-  box-shadow: var(--btn-primary-hover);
-  transform: translateY(-3px);
+.hero-brain-wrap:active {
+  cursor: grabbing;
 }
 
-.btn-outline {
-  background: rgba(255, 255, 255, 0.02);
-  color: #ffffff;
-  border: 1px solid rgba(0, 229, 255, 0.35);
-  box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+#brainCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 35px rgba(242, 7, 160, 0.18)) drop-shadow(0 0 50px rgba(15, 92, 191, 0.22));
 }
 
-.btn-outline:hover {
-  border-color: var(--color-cyan);
-  background: var(--color-cyan-dim);
-  color: var(--color-cyan);
-  box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
-  transform: translateY(-3px);
+.brain-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  background: rgba(18, 20, 32, 0.85);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+}
+
+.brain-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 8px var(--color-cyan);
+}
+
+/* Responsive adjustments for Hero */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-content {
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .hero-subtitle {
+    max-width: 600px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-brain-column {
+    height: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 9vw, 3.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-brain-column {
+    height: 360px;
+  }
 }

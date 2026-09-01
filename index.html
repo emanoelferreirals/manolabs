@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MANOLABS — Engenharia, Automação & Hardware</title>
+  <title>MANOLABS — Engenharia Física, IA Aplicada & Hardware</title>
 
-  <meta name="description" content="ManoLabs é um laboratório de engenharia aplicada, inteligência artificial e hardware IoT fundado em Salgueiro, Sertão de Pernambuco.">
-  <meta property="og:title" content="MANOLABS — Engenharia, Automação & Hardware">
-  <meta property="og:description" content="Assistentes inteligentes para empresas, controladores de áudio e engenharia sob medida construída do zero.">
+  <meta name="description" content="ManoLabs é um laboratório independente de engenharia aplicada, inteligência artificial B2B e hardware IoT fundado em Salgueiro, Sertão de Pernambuco.">
+  <meta property="og:title" content="MANOLABS — Engenharia Física, IA Aplicada & Hardware">
+  <meta property="og:description" content="Assistentes inteligentes corporativos, controladores de áudio DSP e engenharia sob medida construída do zero.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://manolabs.com.br">
 
-  <!-- Google Fonts: Rajdhani + Inter + Syne + JetBrains Mono -->
+  <!-- Google Fonts: Manrope + Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <!-- CSS Design System (ManoLabs Dark Retro-Futuristic Architecture) -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/cards.css">
-  <link rel="stylesheet" href="css/contact.css">
-  <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/editorial.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body id="topo">
 
-  <!-- Grade Tecnológica 3D Fixa de Fundo (Efeito Parallax) -->
+  <!-- ==========================================================
+       GRADE TECNOLÓGICA 3D RETROFUTURISTA FIXA DE FUNDO
+       ========================================================== -->
   <div class="bg-grid-fixed" aria-hidden="true">
     <div class="bg-grid-wall"></div>
     <div class="bg-grid-floor-wrap">
@@ -35,351 +37,770 @@
     </div>
   </div>
 
-  <!-- NAVEGAÇÃO -->
-  <nav class="site-nav">
-    <a href="#topo" class="nav-brand">
-      <img src="img/logo.png" alt="ManoLabs Logo">
-      <span>MANOLABS</span>
-    </a>
-    <div class="nav-links">
-      <a href="#sobre">Sobre</a>
-      <a href="#pilares">Pilares</a>
-      <a href="#laboratorio">Laboratório</a>
-      <a href="#contato">Contato</a>
-      <span class="nav-divider"></span>
-      <a href="guitar/index.html" target="_blank" rel="noopener" class="nav-highlight">Fretboard Mapper ↗</a>
-      <a href="audio-lab/index.html" target="_blank" rel="noopener" class="nav-highlight">Áudio Lab ↗</a>
+  <div class="page-wrapper">
+
+    <!-- ==========================================================
+         CABEÇALHO / NAVBAR (72px, DARK GLASS, STICKY)
+         ========================================================== -->
+    <header class="site-nav">
+      <div class="nav-container">
+        <!-- Logo & Marca -->
+        <a href="#topo" class="nav-brand" aria-label="ManoLabs Home">
+          <img src="img/logo.png" alt="ManoLabs Logo" width="26" height="26">
+          <span>MANOLABS</span>
+          <span class="nav-brand-tag">LAB</span>
+        </a>
+
+        <!-- Links Centrais -->
+        <ul class="nav-center-links">
+          <li class="nav-item">
+            <a href="#recursos" class="nav-link">
+              Produtos
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="guitar/index.html" target="_blank" rel="noopener" class="dropdown-link">
+                <span class="dropdown-title">Fretboard Mapper ↗</span>
+                <span class="dropdown-desc">Mapeador de escalas e sintetizador</span>
+              </a>
+              <a href="audio-lab/index.html" target="_blank" rel="noopener" class="dropdown-link">
+                <span class="dropdown-title">Áudio Lab FX ↗</span>
+                <span class="dropdown-desc">Processador de áudio no navegador</span>
+              </a>
+              <a href="#hardware" class="dropdown-link">
+                <span class="dropdown-title">Controlador MIDI 3x7</span>
+                <span class="dropdown-desc">Hardware embarcado RP2350</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#ia-b2b" class="nav-link">
+              Soluções
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="#ia-b2b" class="dropdown-link">
+                <span class="dropdown-title">Automação & IA B2B</span>
+                <span class="dropdown-desc">Assistentes para WhatsApp e Telegram</span>
+              </a>
+              <a href="#sobre" class="dropdown-link">
+                <span class="dropdown-title">Engenharia Física</span>
+                <span class="dropdown-desc">Prototipagem de hardware e DSP</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#planos" class="nav-link">Preços</a>
+          </li>
+          <li class="nav-item">
+            <a href="#sobre" class="nav-link">Empresa</a>
+          </li>
+          <li class="nav-item">
+            <a href="#novidades" class="nav-link">Recursos</a>
+          </li>
+        </ul>
+
+        <!-- CTA Direita & Menu Mobile -->
+        <div class="nav-actions">
+          <a href="#contato" class="btn btn-primary nav-cta">
+            <span>Falar com Emanoel</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Abrir Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu Drawer Mobile -->
+    <div class="mobile-drawer" id="mobileMenuDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#recursos" class="mobile-drawer-link">Produtos <span>→</span></a>
+        <a href="#ia-b2b" class="mobile-drawer-link">Soluções <span>→</span></a>
+        <a href="#planos" class="mobile-drawer-link">Preços <span>→</span></a>
+        <a href="#sobre" class="mobile-drawer-link">Empresa <span>→</span></a>
+        <a href="#novidades" class="mobile-drawer-link">Recursos <span>→</span></a>
+        <a href="guitar/index.html" target="_blank" class="mobile-drawer-link">Fretboard Mapper ↗</a>
+        <a href="audio-lab/index.html" target="_blank" class="mobile-drawer-link">Áudio Lab FX ↗</a>
+      </div>
+      <div>
+        <a href="#contato" class="btn btn-primary" style="width: 100%;">Falar com Emanoel ↗</a>
+      </div>
     </div>
-  </nav>
 
-  <div class="container">
+    <!-- ==========================================================
+         HERO SECTION (~100vh) COM 3D NEURAL BRAIN INTERATIVO
+         ========================================================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <div class="hero-brand-wrap">
-        <img src="img/logo.png" alt="ManoLabs Brand Logo" class="hero-logo">
-        <h1 id="mainTitle">MANOLABS</h1>
-      </div>
+          <!-- Coluna Esquerda: Texto Editorial e Typwriter -->
+          <div class="hero-content">
+            <div class="hero-status-wrap">
+              <div class="badge-pill">
+                <span class="badge-dot"></span>
+                <span>STATUS: OPERACIONAL // SALGUEIRO - PE // MANOLABS CORE</span>
+              </div>
+            </div>
 
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        <span>STATUS: OPERACIONAL // ENGENHARIA, IA & HARDWARE</span>
-      </div>
+            <h1 class="hero-title">
+              <span id="heroTypewriter">Engenharia física, inteligência aplicada e hardware construído do zero.</span><span class="hero-cursor"></span>
+            </h1>
 
-      <h2 class="hero-tagline">
-        Engenharia física, <span class="accent-pink">inteligência aplicada</span> e tecnologia <span class="accent-blue">sob medida</span>.
-      </h2>
-
-      <p class="subtitle">
-        Desenvolvemos assistentes inteligentes integrados aos dados do seu negócio e equipamentos de áudio e IoT de alta precisão. Sem intermediários: da bancada ao mundo real.
-      </p>
-
-      <div class="hero-cta">
-        <a href="#pilares" class="btn btn-primary">Conhecer os Pilares</a>
-        <a href="#contato" class="btn btn-outline">Falar com Emanoel</a>
-      </div>
-    </section>
-
-    <!-- HIGHLIGHTS / MANIFESTO (3 COLUNAS) -->
-    <div class="highlights-grid">
-      <div class="highlight-card">
-        <div class="highlight-index">01 // SOFTWARE & IA B2B</div>
-        <h3 class="highlight-title">Assistentes & Processos</h3>
-        <p class="highlight-text">
-          Agentes inteligentes no Telegram e WhatsApp conectados à base de dados da sua empresa para respostas instantâneas e automação de fluxos diários.
-        </p>
-      </div>
-
-      <div class="highlight-card">
-        <div class="highlight-index">02 // HARDWARE & IOT</div>
-        <h3 class="highlight-title">Engenharia Física & DSP</h3>
-        <p class="highlight-text">
-          Controladores MIDI de pé, pedais inteligentes com processamento digital de áudio em tempo real e eletrônica embarcada em microcontroladores.
-        </p>
-      </div>
-
-      <div class="highlight-card">
-        <div class="highlight-index">03 // ENGENHARIA REAL</div>
-        <h3 class="highlight-title">Salgueiro — PE</h3>
-        <p class="highlight-text">
-          Desenvolvimento independente, código limpo e prototipagem física direto do Sertão de Pernambuco, com foco absoluto em utilidade prática e resultado.
-        </p>
-      </div>
-    </div>
-
-    <!-- SOBRE A MANOLABS -->
-    <section class="glass-panel" id="sobre" style="margin-bottom: 4rem;">
-      <div class="section-header" style="margin-bottom: 1.4rem;">
-        <span class="section-label">Origem & Propósito</span>
-        <h2 class="section-title"><span class="section-index">—</span> Sobre a ManoLabs</h2>
-      </div>
-
-      <p class="contact-text" style="max-width: 100%; margin-bottom: 1.2rem; font-size: 1.05rem;">
-        A <strong>ManoLabs</strong> é um laboratório independente de tecnologia e engenharia aplicada fundado por <strong>Emanoel Ferreira</strong> em Salgueiro, no Sertão de Pernambuco.
-      </p>
-
-      <p class="contact-text" style="max-width: 100%; margin-bottom: 1.2rem; font-size: 0.98rem;">
-        Aqui não acreditamos em tecnologia por mera vaidade ou em promessas vazias. Acreditamos em construir ferramentas funcionais e sólidas: seja um assistente de inteligência artificial que economiza horas da sua equipe vasculhando contratos e documentos, seja um pedal MIDI soldado na bancada para conduzir a harmonia musical com precisão absoluta.
-      </p>
-
-      <p class="contact-text" style="max-width: 100%; margin-bottom: 1.8rem; font-size: 0.98rem;">
-        Unimos software contemporâneo (Python, APIs de LLM, bancos locais e automações em nuvem 24/7) com engenharia física (Raspberry Pi Pico, DSP de sinal, matrizes eletrônicas e prototipagem de carcaças). Tudo projetado para solucionar gargalos concretos.
-      </p>
-
-      <div class="bio-grid">
-        <div class="bio-item">
-          <span class="bio-label">LOCALIZAÇÃO</span>
-          <span class="bio-value">Salgueiro - PE // Sertão</span>
-        </div>
-
-        <div class="bio-item">
-          <span class="bio-label">PILAR DIGITAL</span>
-          <span class="bio-value">Automação & IA B2B</span>
-        </div>
-
-        <div class="bio-item">
-          <span class="bio-label">PILAR FÍSICO</span>
-          <span class="bio-value">Hardware & Áudio IoT</span>
-        </div>
-
-        <div class="bio-item">
-          <span class="bio-label">DIRETRIZ</span>
-          <span class="bio-value">Construir, testar e aplicar</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PILARES DE ATUAÇÃO -->
-    <section id="pilares" style="margin-bottom: 4rem;">
-      <div class="section-header">
-        <span class="section-label">Estrutura Operacional</span>
-        <h2 class="section-title"><span class="section-index">—</span> Nossos Pilares de Atuação</h2>
-        <p class="section-desc">
-          Atuamos em duas frentes com alto rigor técnico: soluções de software e inteligência artificial para otimização de negócios, e engenharia de hardware para performance sonora e IoT.
-        </p>
-      </div>
-
-      <div class="pillars-grid">
-
-        <!-- PILAR 1: AUTOMAÇÃO & IA -->
-        <div class="pillar-card">
-          <div>
-            <div class="pillar-badge">Software & IA B2B // Eficiência Operacional</div>
-            <h3 class="pillar-title">ManoLabs Automation & AI</h3>
-            <p class="pillar-lead">
-              Assistentes inteligentes e robôs de monitoramento desenvolvidos sob medida para escritórios, imobiliárias, clínicas e profissionais liberais.
+            <p class="hero-subtitle">
+              Desenvolvemos assistentes de inteligência artificial conectados à base de dados da sua empresa e equipamentos de áudio e IoT de alta precisão. Sem intermediários: da bancada ao mundo real.
             </p>
 
-            <ul class="pillar-features">
-              <li class="pillar-feature-item">
-                <span class="bullet">▸</span>
-                <div>
-                  <strong>Segundo Cérebro Empresarial:</strong> Bots no Telegram ou WhatsApp que consultam contratos, peças jurídicas, tabelas de imóveis ou manuais operacionais, respondendo em segundos.
+            <div class="hero-actions">
+              <a href="#demonstracao" class="btn btn-primary">
+                <span>Conhecer Soluções</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#contato" class="btn btn-secondary">
+                <span>Falar no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: 3D Neural Brain Canvas Interativo -->
+          <div class="hero-brain-column">
+            <div class="hero-brain-wrap" title="Passe o mouse ou toque para interagir com a rede neural 3D">
+              <canvas id="brainCanvas"></canvas>
+              <div class="brain-hint">
+                <span class="brain-hint-dot"></span>
+                <span>INTERAÇÃO 3D // MOVA O CURSOR</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         BLOCO DE DEMONSTRAÇÃO (DEEP BLACK FRAME INTERATIVO)
+         ========================================================== -->
+    <section class="demo-section" id="demonstracao">
+      <div class="container-wide">
+        <div class="demo-frame reveal-on-scroll">
+
+          <!-- Micro-partículas discretas flutuantes nas cores ManoLabs -->
+          <div class="demo-particles-layer" aria-hidden="true">
+            <div class="demo-particle blue"></div>
+            <div class="demo-particle pink"></div>
+            <div class="demo-particle purple"></div>
+            <div class="demo-particle green"></div>
+            <div class="demo-particle cyan"></div>
+          </div>
+
+          <!-- Header da Demonstração & Abas -->
+          <div class="demo-header">
+            <div class="demo-tabs">
+              <button class="demo-tab-btn active" data-tab="tab-ai">
+                01 // AI Agent Studio
+              </button>
+              <button class="demo-tab-btn" data-tab="tab-dsp">
+                02 // DSP & Hardware Lab
+              </button>
+            </div>
+
+            <div class="demo-live-badge">
+              <span class="badge-dot" style="background-color: var(--color-cyan); box-shadow: 0 0 8px var(--color-cyan);"></span>
+              <span>LIVE TELEMETRY // SALGUEIRO NODE 01</span>
+            </div>
+          </div>
+
+          <!-- Corpo da Demonstração -->
+          <div class="demo-body">
+
+            <!-- ABA 01: AI AGENT STUDIO WORKFLOW -->
+            <div class="demo-pane active" id="tab-ai">
+              <!-- Fluxo visual de nós -->
+              <div class="demo-ai-workflow">
+                <div class="workflow-node">
+                  <div class="workflow-icon-wrap blue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <div>
+                    <div class="workflow-title">Entrada Telegram / WhatsApp B2B</div>
+                    <div class="workflow-desc">Pergunta de cliente sobre contrato de locação #4820</div>
+                  </div>
+                  <div class="workflow-time">14ms</div>
                 </div>
-              </li>
-              <li class="pillar-feature-item">
-                <span class="bullet">▸</span>
-                <div>
-                  <strong>Robôs de Monitoramento Ativo (Scrapers):</strong> Rastreamento autônomo de licitações públicas, editais, oportunidades freela e preços da concorrência 24/7 com alertas imediatos.
+
+                <div class="workflow-node">
+                  <div class="workflow-icon-wrap pink">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </div>
+                  <div>
+                    <div class="workflow-title">ManoLabs RAG // Busca Vetorial Local</div>
+                    <div class="workflow-desc">Leitura semântica em PDF de 84 páginas com SQLite local</div>
+                  </div>
+                  <div class="workflow-time">82ms</div>
                 </div>
-              </li>
-              <li class="pillar-feature-item">
-                <span class="bullet">▸</span>
-                <div>
-                  <strong>Curadoria & Fluxos de Dados:</strong> Rotinas automáticas de coleta de informações, estruturação de pautas para conteúdo e integração entre planilhas e sistemas.
+
+                <div class="workflow-node">
+                  <div class="workflow-icon-wrap green">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </div>
+                  <div>
+                    <div class="workflow-title">Síntese Estruturada & Resposta Validada</div>
+                    <div class="workflow-desc">Retorno instantâneo com cláusula e valor exatos</div>
+                  </div>
+                  <div class="workflow-time">184ms</div>
                 </div>
+              </div>
+
+              <!-- Preview de Chat Interativo -->
+              <div class="demo-chat-preview">
+                <div class="chat-bubble user">
+                  Qual o prazo de carência e reajuste da cláusula 8 do contrato da Empresa Alpha?
+                </div>
+                <div class="chat-bubble bot">
+                  <div class="chat-bot-header">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>MANOLABS AGENT // VERIFICADO</span>
+                  </div>
+                  De acordo com a <strong>Cláusula 8.2 (pág. 14)</strong>: A carência é de <strong>60 dias</strong> a contar da assinatura, e o reajuste anual é fixado pelo <strong>IPCA</strong> com notificação prévia de 30 dias.
+                </div>
+              </div>
+            </div>
+
+            <!-- ABA 02: DSP & HARDWARE LAB -->
+            <div class="demo-pane" id="tab-dsp">
+              <!-- Visualizador de Áudio Osciloscópio -->
+              <div class="dsp-visualizer-box">
+                <div class="dsp-box-title">
+                  <span>OSCILOSCÓPIO DSP // HARMONIZER RP2350</span>
+                  <span style="color: var(--color-cyan);">440.0 Hz (LÁ)</span>
+                </div>
+                <canvas id="demoAudioCanvas"></canvas>
+              </div>
+
+              <!-- Matriz MIDI 3x7 Interativa -->
+              <div class="midi-matrix-box">
+                <div class="dsp-box-title">
+                  <span id="midiActiveNote">MATRIZ DE PÉ 3x7 // TOQUE PARA ATIVAR</span>
+                  <span style="color: var(--color-pink);">LATÊNCIA &lt; 2ms</span>
+                </div>
+                <div class="midi-grid">
+                  <button class="midi-demo-btn active" data-note="C Major">I (C)</button>
+                  <button class="midi-demo-btn" data-note="D minor">ii (Dm)</button>
+                  <button class="midi-demo-btn" data-note="E minor">iii (Em)</button>
+                  <button class="midi-demo-btn" data-note="F Major">IV (F)</button>
+                  <button class="midi-demo-btn" data-note="G Dominant">V (G7)</button>
+                  <button class="midi-demo-btn" data-note="A minor">vi (Am)</button>
+                  <button class="midi-demo-btn" data-note="B Diminished">vii° (Bdim)</button>
+                  <button class="midi-demo-btn" data-note="VS Mode Trigger">VS MODE</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Barra Inferior com Botão Circular de Play -->
+          <div class="demo-bottom-bar">
+            <span class="demo-caption">Engenharia sob medida construída do zero // Hardware, Firmware e Software unificados.</span>
+            <a href="audio-lab/index.html" target="_blank" rel="noopener" class="btn-demo-play" title="Abrir Áudio Lab no Navegador">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SEÇÃO INTRODUTÓRIA (EDITORIAL STATEMENT)
+         ========================================================== -->
+    <section class="statement-section" id="sobre">
+      <div class="container">
+        <h2 class="statement-title reveal-on-scroll">
+          MANOLABS é o laboratório de engenharia que conecta <span class="statement-highlight">inteligência artificial</span>, automação profunda e hardware de precisão ao mundo real.
+        </h2>
+        <p class="statement-desc reveal-on-scroll reveal-delay-1">
+          Fundado por <strong>Emanoel Ferreira</strong> em Salgueiro, Sertão de Pernambuco, atuamos sem intermediários ou jargões vazios: construímos agentes inteligentes que aceleram operações de empresas e desenhamos eletrônica de bancada com processamento digital de áudio em tempo real.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SEÇÃO DE PRODUTOS OU RECURSOS (VERTICAL SEQUENCE)
+         ========================================================== -->
+    <section class="features-section" id="recursos">
+      <div class="container">
+        <div class="features-list">
+
+          <!-- 01: CENTRAL DE COMANDO -->
+          <div class="feature-item reveal-on-scroll" id="ia-b2b">
+            <div class="feature-info">
+              <span class="feature-tag">01 // AUTOMAÇÃO CORPORATIVA</span>
+              <h3 class="feature-title">Central de comando e inteligência de dados</h3>
+              <p class="feature-desc">
+                Conectamos os dados desestruturados do seu negócio (contratos, planilhas, PDFs e mensagens) a agentes autônomos que operam 24/7 com máxima segurança e privacidade.
+              </p>
+              <ul class="feature-bullets">
+                <li class="feature-bullet-item">
+                  <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Segundo Cérebro:</strong> Respostas imediatas para sua equipe via Telegram e WhatsApp.</span>
+                </li>
+                <li class="feature-bullet-item">
+                  <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Scrapers Ativos:</strong> Monitoramento contínuo de licitações, diários oficiais e editais.</span>
+                </li>
+              </ul>
+              <div class="feature-tech-tags">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">FastMCP</span>
+                <span class="tech-pill">RAG Vetorial</span>
+                <span class="tech-pill">Telegram Bot API</span>
+              </div>
+              <a href="#contato" class="btn btn-primary">Solicitar automação sob medida ↗</a>
+            </div>
+
+            <div class="feature-visual">
+              <div class="feature-frame">
+                <div class="feature-mockup-inner">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-tertiary);">RAG PIPELINE // STATUS 200 OK</span>
+                    <span class="badge-dot"></span>
+                  </div>
+                  <div style="background: rgba(13, 13, 18, 0.95); border-radius: 12px; padding: 1.2rem; border: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--text-primary);">
+                    <div><span style="color: var(--color-pink);">def</span> <span style="color: var(--color-blue);">query_enterprise_brain</span>(prompt):</div>
+                    <div style="padding-left: 1.2rem; color: var(--text-secondary);">embeddings = vector_store.search(prompt, top_k=3)</div>
+                    <div style="padding-left: 1.2rem; color: var(--text-secondary);">verified_context = guardrails.validate(embeddings)</div>
+                    <div style="padding-left: 1.2rem; color: var(--color-green);">return synthesize_response(verified_context)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02: ENGENHARIA & DSP HARDWARE -->
+          <div class="feature-item reverse reveal-on-scroll" id="hardware">
+            <div class="feature-info">
+              <span class="feature-tag">02 // HARDWARE & DSP</span>
+              <h3 class="feature-title">Engenharia física e controladores de áudio</h3>
+              <p class="feature-desc">
+                Desenvolvimento de instrumentos eletrônicos, pedais de palco com baixa latência e dispositivos baseados em microcontroladores de alto desempenho como o Raspberry Pi Pico 2 (RP2350).
+              </p>
+              <ul class="feature-bullets">
+                <li class="feature-bullet-item">
+                  <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Matriz 3x7 de Chão:</strong> 20 switches arcade com diodos anti-ghosting para condução harmônica.</span>
+                </li>
+                <li class="feature-bullet-item">
+                  <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Harmonizer DSP:</strong> Pitch tracking YIN em tempo real e conversão I2S PCM5102A.</span>
+                </li>
+              </ul>
+              <div class="feature-tech-tags">
+                <span class="tech-pill">Raspberry Pi Pico 2</span>
+                <span class="tech-pill">MicroPython</span>
+                <span class="tech-pill">DSP de Sinal</span>
+                <span class="tech-pill">DAC I2S 32-bit</span>
+              </div>
+              <a href="#contato" class="btn btn-secondary">Encomendar hardware ↗</a>
+            </div>
+
+            <div class="feature-visual">
+              <div class="feature-frame">
+                <div class="feature-mockup-inner">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-tertiary);">HARDWARE SCHEMATIC // RP2350</span>
+                    <span class="accent-multi-dot"><span></span><span></span><span></span><span></span></span>
+                  </div>
+                  <div style="background: rgba(13, 13, 18, 0.95); border-radius: 12px; padding: 1.2rem; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center;">
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                      <div style="background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.06);">I2S AUDIO<br><strong style="color: var(--color-cyan);">48kHz / 24b</strong></div>
+                      <div style="background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.06);">DUAL CORE<br><strong style="color: var(--color-pink);">150MHz</strong></div>
+                      <div style="background: rgba(255, 255, 255, 0.04); padding: 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.06);">LATÊNCIA<br><strong style="color: var(--color-green);">&lt; 1.8ms</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03: LABORATÓRIO WEB ABERTO -->
+          <div class="feature-item reveal-on-scroll">
+            <div class="feature-info">
+              <span class="feature-tag">03 // WEB LABS GRATUITOS</span>
+              <h3 class="feature-title">Ambiente interativo e síntese no navegador</h3>
+              <p class="feature-desc">
+                Criamos aplicações musicais completas que rodam 100% no seu navegador através da Web Audio API — com síntese em tempo real, zero latência e sem necessidade de cadastro.
+              </p>
+              <ul class="feature-bullets">
+                <li class="feature-bullet-item">
+                  <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Fretboard Mapper:</strong> Visualizador do sistema CAGED com gerador de backing tracks ao vivo.</span>
+                </li>
+                <li class="feature-bullet-item">
+                  <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Áudio Lab FX Engine:</strong> Efeitos de estúdio (Reverb, Delay, Bass Boost) com exportação MP3 local.</span>
+                </li>
+              </ul>
+              <div class="feature-tech-tags">
+                <span class="tech-pill">Web Audio API</span>
+                <span class="tech-pill">Canvas 60fps</span>
+                <span class="tech-pill">Sistema CAGED</span>
+                <span class="tech-pill">OfflineAudioContext</span>
+              </div>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="guitar/index.html" target="_blank" rel="noopener" class="btn btn-primary">Abrir Fretboard Mapper ↗</a>
+                <a href="audio-lab/index.html" target="_blank" rel="noopener" class="btn btn-secondary">Abrir Áudio Lab ↗</a>
+              </div>
+            </div>
+
+            <div class="feature-visual">
+              <div class="feature-frame">
+                <div class="feature-mockup-inner">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-tertiary);">WEB AUDIO // REAL-TIME SYNTH</span>
+                    <span class="badge-dot"></span>
+                  </div>
+                  <div style="background: rgba(13, 13, 18, 0.95); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.08); text-align: center;">
+                    <div style="font-size: 1.4rem; font-weight: 600; color: #ffffff; margin-bottom: 4px;">Fretboard Mapper 2.0</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">Escalas Pentatônicas & Síntese Subtrativa no Browser</div>
+                    <a href="guitar/index.html" target="_blank" rel="noopener" class="btn btn-outline" style="font-size: 0.82rem; padding: 0.5rem 1.2rem;">Executar Agora ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SEÇÃO DE CASOS DE USO (EDITORIAL STORY CAROUSEL)
+         ========================================================== -->
+    <section class="stories-section">
+      <div class="container">
+        <div class="stories-header reveal-on-scroll">
+          <div class="stories-title-wrap">
+            <span class="badge-pill">Casos de Uso Reais</span>
+            <h2 class="stories-title">Feito para quem está construindo o futuro.</h2>
+          </div>
+          <div class="stories-controls">
+            <span class="story-counter" id="storyCounter">01 / 03</span>
+            <button class="btn-nav-story" id="storyPrevBtn" aria-label="Caso Anterior">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="btn-nav-story" id="storyNextBtn" aria-label="Próximo Caso">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carrossel de Histórias -->
+        <div class="story-carousel-container reveal-on-scroll reveal-delay-1">
+          <div class="story-carousel-track" id="storyCarouselTrack">
+
+            <!-- HISTÓRIA 01: ADVOCACIA & IMOBILIÁRIAS -->
+            <div class="story-slide">
+              <div class="story-visual-side">
+                <span class="story-badge">CASO 01 // ESCRITÓRIO JURÍDICO & B2B</span>
+                <p class="story-quote">
+                  “Reduzimos em 85% o tempo gasto procurando cláusulas e tabelas em centenas de arquivos. Nosso bot no Telegram responde em segundos com a página exata do documento.”
+                </p>
+                <span class="story-author">Operações B2B — Automação Documental RAG</span>
+              </div>
+              <div class="story-info-side">
+                <span class="story-category">Inteligência Artificial B2B</span>
+                <h3 class="story-heading">Segundo cérebro para acervos complexos</h3>
+                <p class="story-paragraph">
+                  Implementação de pipelines de recuperação semântica conectando milhares de páginas a um bot seguro no Telegram. A equipe faz perguntas em linguagem natural e recebe respostas auditáveis com links para o arquivo de origem.
+                </p>
+                <div>
+                  <a href="#contato" class="btn btn-primary">Fazer um projeto similar ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- HISTÓRIA 02: MÚSICOS & PEDALBOARDS -->
+            <div class="story-slide">
+              <div class="story-visual-side">
+                <span class="story-badge">CASO 02 // PERFORMANCE AO VIVO</span>
+                <p class="story-quote">
+                  “Conduzir acordes e disparar sequências com os pés sem tirar a mão da guitarra transformou o show ao vivo. Resposta instantânea e chassi ultra-resistente.”
+                </p>
+                <span class="story-author">Músicos Profissionais — Hardware Lab</span>
+              </div>
+              <div class="story-info-side">
+                <span class="story-category">Hardware Embarcado</span>
+                <h3 class="story-heading">Controlador MIDI de chão com Matriz 3x7</h3>
+                <p class="story-paragraph">
+                  Desenvolvido com Raspberry Pi Pico 2 e 20 botões arcade com isolamento elétrico. Permite condução de campos harmônicos inteiros, acordes diminutos e disparo de backing tracks via USB MIDI com latência imperceptível.
+                </p>
+                <div>
+                  <a href="#hardware" class="btn btn-primary">Conhecer o Hardware ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- HISTÓRIA 03: ESTUDANTES & GUITARRISTAS -->
+            <div class="story-slide">
+              <div class="story-visual-side">
+                <span class="story-badge">CASO 03 // EDUCAÇÃO & HARMONIA</span>
+                <p class="story-quote">
+                  “Visualizar as 5 posições do CAGED e treinar solos com a backing track sintetizada no navegador acelerou meu aprendizado como nenhuma outra ferramenta.”
+                </p>
+                <span class="story-author">Comunidade Web Labs — Acesso Aberto</span>
+              </div>
+              <div class="story-info-side">
+                <span class="story-category">Web Audio & Ferramentas Gratuitas</span>
+                <h3 class="story-heading">Fretboard Mapper & Backing Studio</h3>
+                <p class="story-paragraph">
+                  Ferramenta web leve, responsiva e independente que sintetiza bateria, baixo e piano em tempo real para treino prático de improvisação e mapeamento de acordes no braço do instrumento.
+                </p>
+                <div>
+                  <a href="guitar/index.html" target="_blank" rel="noopener" class="btn btn-primary">Abrir Ferramenta Grátis ↗</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="story-dots-wrap" id="storyDots"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SEÇÃO DE PLANOS OU PÚBLICOS (AUDIENCE BLOCKS)
+         ========================================================== -->
+    <section class="audience-section" id="planos">
+      <div class="container">
+        <div class="section-header text-center" style="text-align: center; max-width: 680px; margin: 0 auto 3rem;">
+          <span class="badge-pill" style="margin-bottom: 0.8rem;">Estrutura de Atendimento</span>
+          <h2 style="font-size: clamp(2.2rem, 3.8vw, 3.2rem); margin-bottom: 1rem; color: #ffffff;">Desenvolvido para sua escala</h2>
+          <p>Escolha o formato ideal para integrar engenharia física e inteligência aplicada ao seu dia a dia.</p>
+        </div>
+
+        <div class="audience-grid">
+
+          <!-- BLOCO 01: PROFISSIONAIS & CRIADORES -->
+          <div class="audience-card reveal-on-scroll">
+            <div class="audience-header">
+              <span class="badge-pill">Disponível Agora // Gratuito & On-Demand</span>
+              <h3 class="audience-title">Para profissionais & criadores</h3>
+              <p class="audience-desc">
+                Acesse nossas ferramentas interativas no navegador e encomende controladores MIDI e equipamentos de áudio diretamente da bancada.
+              </p>
+            </div>
+            <ul class="audience-perks">
+              <li class="audience-perk-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Acesso vitalício ao Fretboard Mapper e Áudio Lab FX</span>
               </li>
+              <li class="audience-perk-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Encomenda de controladores de pé e pedais analógicos DIY</span>
+              </li>
+              <li class="audience-perk-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Código aberto, esquemáticos e firmwares no GitHub</span>
+              </li>
+            </ul>
+            <a href="guitar/index.html" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+              Explorar Ferramentas Gratuitas ↗
+            </a>
+          </div>
+
+          <!-- BLOCO 02: EMPRESAS & ORGANIZAÇÕES -->
+          <div class="audience-card featured reveal-on-scroll reveal-delay-1">
+            <div class="audience-header">
+              <span class="badge-pill" style="border-color: var(--color-pink); color: var(--color-pink);">Sob Medida // Enterprise</span>
+              <h3 class="audience-title">Para organizações & indústrias</h3>
+              <p class="audience-desc">
+                Assistentes de inteligência artificial exclusivos, robôs de monitoramento 24/7 e consultoria de engenharia de ponta a ponta.
+              </p>
+            </div>
+            <ul class="audience-perks">
+              <li class="audience-perk-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Segundo cérebro com RAG integrado aos dados da sua empresa</span>
+              </li>
+              <li class="audience-perk-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Robôs de monitoramento de editais e preços com alertas</span>
+              </li>
+              <li class="audience-perk-item">
+                <svg class="bullet-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Atendimento direto com Emanoel Ferreira (engenheiro líder)</span>
+              </li>
+            </ul>
+            <a href="#contato" class="btn btn-secondary" style="width: 100%; border-color: var(--color-pink);">
+              Agendar Conversa Técnica ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         BLOG / NOVIDADES (CHANGELOG EDITORIAL)
+         ========================================================== -->
+    <section class="news-section" id="novidades">
+      <div class="container">
+        <div class="news-header reveal-on-scroll">
+          <div>
+            <span class="badge-pill">Registro de Engenharia</span>
+            <h2 style="font-size: clamp(2rem, 3.5vw, 2.8rem); margin-top: 0.4rem; color: #ffffff;">Novidades</h2>
+          </div>
+          <a href="https://github.com/emanoelferreirals" target="_blank" rel="noopener" class="btn btn-outline">
+            Ver todas no GitHub ↗
+          </a>
+        </div>
+
+        <div class="news-grid">
+
+          <article class="news-card reveal-on-scroll">
+            <div>
+              <div class="news-meta">
+                <span>01 SET 2026</span>
+                <span>//</span>
+                <span style="color: var(--color-cyan);">WEB AUDIO</span>
+              </div>
+              <h3 class="news-card-title">Fretboard Mapper 2.0 com Backing Studio</h3>
+              <p class="news-card-desc">
+                Adicionamos sintetizador polifônico com Web Audio API para tocar ao vivo sobre qualquer campo harmônico maior ou menor diretamente no browser.
+              </p>
+            </div>
+            <a href="guitar/index.html" target="_blank" rel="noopener" style="margin-top: 1.5rem; font-size: 0.85rem; font-weight: 500; color: var(--color-pink);">Acessar projeto ↗</a>
+          </article>
+
+          <article class="news-card reveal-on-scroll reveal-delay-1">
+            <div>
+              <div class="news-meta">
+                <span>24 AGO 2026</span>
+                <span>//</span>
+                <span style="color: var(--color-pink);">HARDWARE DSP</span>
+              </div>
+              <h3 class="news-card-title">Pitch Tracking YIN no Microcontrolador RP2350</h3>
+              <p class="news-card-desc">
+                Testes de bancada para duplicação harmônica diatônica de guitarra com conversor DAC I2S PCM5102A e latência inferior a 2 milissegundos.
+              </p>
+            </div>
+            <a href="#hardware" style="margin-top: 1.5rem; font-size: 0.85rem; font-weight: 500; color: var(--color-blue);">Ver especificações ↗</a>
+          </article>
+
+          <article class="news-card reveal-on-scroll reveal-delay-2">
+            <div>
+              <div class="news-meta">
+                <span>15 AGO 2026</span>
+                <span>//</span>
+                <span style="color: var(--color-green);">IA & FAST-MCP</span>
+              </div>
+              <h3 class="news-card-title">Arquitetura RAG Local para Telegram Bots B2B</h3>
+              <p class="news-card-desc">
+                Estruturação de bancos vetoriais SQLite com busca semântica em documentos jurídicos e imobiliários com respostas em menos de 300ms.
+              </p>
+            </div>
+            <a href="#contato" style="margin-top: 1.5rem; font-size: 0.85rem; font-weight: 500; color: var(--color-green);">Conversar com engenharia ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CTA FINAL (CLOSING IMMERSIVE SECTION)
+         ========================================================== -->
+    <section class="final-cta-section" id="contato">
+      <div class="container">
+        <div class="final-cta-content reveal-on-scroll">
+          <div class="accent-multi-dot" style="margin-bottom: 1.2rem; justify-content: center;">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <h2 class="final-cta-title">Construa o próximo nível com a ManoLabs.</h2>
+          <p class="final-cta-desc">
+            Precisa de uma automação inteligente para sua empresa, quer um controlador de áudio sob medida ou tem uma ideia de hardware? Fale direto com quem projeta e solda.
+          </p>
+          <div class="final-cta-actions">
+            <a href="https://wa.me/5587988000000?text=Ol%C3%A1%20Emanoel,%20vi%20o%20site%20da%20ManoLabs%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="btn btn-primary">
+              <span>Iniciar Conversa no WhatsApp</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="mailto:emanoelfls.dev@gmail.com" class="btn btn-secondary">
+              <span>Enviar E-mail Oficial</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         RODAPÉ (SPACIOUS, DARK & CLEAN)
+         ========================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+
+          <div class="footer-brand-bio">
+            <div class="footer-logo">
+              <img src="img/logo.png" alt="ManoLabs Logo" width="22" height="22">
+              <span>MANOLABS</span>
+            </div>
+            <p class="footer-bio-text">
+              Laboratório independente de engenharia física, inteligência artificial aplicada e hardware IoT fundado em Salgueiro, Sertão de Pernambuco.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-col-title">Produtos & Labs</h4>
+            <ul class="footer-links">
+              <li><a href="guitar/index.html" target="_blank" rel="noopener" class="footer-link">Fretboard Mapper ↗</a></li>
+              <li><a href="audio-lab/index.html" target="_blank" rel="noopener" class="footer-link">Áudio Lab FX ↗</a></li>
+              <li><a href="#hardware" class="footer-link">Controlador MIDI 3x7</a></li>
+              <li><a href="#hardware" class="footer-link">Harmonizer DSP</a></li>
             </ul>
           </div>
 
           <div>
-            <div class="tech-tags">
-              <span>Python</span><span>Telebot / FastMCP</span><span>APIs LLM</span><span>SQLite / RAG</span><span>VPS Linux 24/7</span>
-            </div>
-            <a href="#contato" class="card-action-link">Solicitar automação sob medida ↗</a>
-          </div>
-        </div>
-
-        <!-- PILAR 2: HARDWARE & IOT -->
-        <div class="pillar-card">
-          <div>
-            <div class="pillar-badge blue">Hardware & IoT // Música e Embarcados</div>
-            <h3 class="pillar-title">ManoLabs Hardware Lab</h3>
-            <p class="pillar-lead">
-              Engenharia de áudio e dispositivos físicos personalizados, unindo microcontroladores modernos, DSP em tempo real e ergonomia no palco.
-            </p>
-
-            <ul class="pillar-features">
-              <li class="pillar-feature-item">
-                <span class="bullet">▸</span>
-                <div>
-                  <strong>Controlador MIDI de Chão (Matriz 3x7):</strong> 20 botões físicos com Raspberry Pi Pico 2 para condução de acordes do campo harmônico, combos cromáticos de diminutos e modo VS interativo com display LCD.
-                </div>
-              </li>
-              <li class="pillar-feature-item">
-                <span class="bullet">▸</span>
-                <div>
-                  <strong>Harmonizer Inteligente (DSP):</strong> Duplicação harmônica diatônica em tempo real para guitarra, com algoritmo de rastreamento de frequência (*pitch tracking* YIN) e conversor DAC I2S PCM5102A.
-                </div>
-              </li>
-              <li class="pillar-feature-item">
-                <span class="bullet">▸</span>
-                <div>
-                  <strong>Pedal de Volume Passivo DIY:</strong> Atenuação analógica em linha 100% transparente para controle de dinâmica e pegada pós-pedaleira, sem risco elétrico e sem ruídos.
-                </div>
-              </li>
+            <h4 class="footer-col-title">Soluções</h4>
+            <ul class="footer-links">
+              <li><a href="#ia-b2b" class="footer-link">Assistentes Telegram & WhatsApp</a></li>
+              <li><a href="#ia-b2b" class="footer-link">Robôs Scrapers 24/7</a></li>
+              <li><a href="#ia-b2b" class="footer-link">RAG Documental Privativo</a></li>
+              <li><a href="#sobre" class="footer-link">Prototipagem de Hardware</a></li>
             </ul>
           </div>
 
           <div>
-            <div class="tech-tags">
-              <span>RP2350 (Pico 2)</span><span>MicroPython</span><span>DSP de Áudio</span><span>I2S DAC PCM5102A</span><span>Prototipagem MDF / 3D</span>
-            </div>
-            <a href="#laboratorio" class="card-action-link">Ver projetos em desenvolvimento ↗</a>
+            <h4 class="footer-col-title">Contato & Redes</h4>
+            <ul class="footer-links">
+              <li><a href="https://wa.me/5587988000000" target="_blank" rel="noopener" class="footer-link">WhatsApp Direto ↗</a></li>
+              <li><a href="mailto:emanoelfls.dev@gmail.com" class="footer-link">emanoelfls.dev@gmail.com</a></li>
+              <li><a href="https://github.com/emanoelferreirals" target="_blank" rel="noopener" class="footer-link">GitHub @emanoelferreirals ↗</a></li>
+              <li><a href="https://instagram.com/manolabsoficial" target="_blank" rel="noopener" class="footer-link">Instagram @manolabsoficial ↗</a></li>
+            </ul>
           </div>
+
         </div>
 
-      </div>
-    </section>
-
-    <!-- LABORATÓRIO WEB & FERRAMENTAS -->
-    <section id="laboratorio" style="margin-bottom: 4rem;">
-      <div class="section-header">
-        <span class="section-label">Acesso Livre no Navegador</span>
-        <h2 class="section-title"><span class="section-index">—</span> Laboratório Web & Ferramentas</h2>
-        <p class="section-desc">
-          Aplicações e experimentos de áudio desenvolvidos para rodar diretamente no seu navegador — sem cadastro, sem servidores intermediários e com síntese em tempo real.
-        </p>
-      </div>
-
-      <div class="logs-grid">
-
-        <!-- PROJETO 01: FRETBOARD MAPPER -->
-        <div class="log-card">
+        <div class="footer-bottom">
           <div>
-            <div class="log-header">
-              <span class="log-id">LAB 01 // MÚSICA & HARMONIA</span>
-              <span class="log-status-pill active">Disponível Online</span>
-            </div>
-            <h3 class="log-title">Fretboard Mapper & Backing Studio</h3>
-            <p class="log-desc">
-              Mapeador visual completo de escalas e tríades no braço da guitarra e violão com suporte ao sistema CAGED. Possui um gerador de base musical (backing track) sintetizado via Web Audio para tocar e improvisar ao vivo no próprio navegador.
-            </p>
-            <div class="tech-tags">
-              <span>Vanilla JS</span><span>Web Audio API</span><span>Sistema CAGED</span><span>Síntese em Tempo Real</span>
-            </div>
+            © 2026 MANOLABS // Fundado por Emanoel Ferreira — Salgueiro, Pernambuco, Brasil.
           </div>
-          <a href="guitar/index.html" target="_blank" rel="noopener" class="card-action-link">
-            Executar no navegador ↗
-          </a>
-        </div>
-
-        <!-- PROJETO 02: AUDIO LAB FX -->
-        <div class="log-card">
-          <div>
-            <div class="log-header">
-              <span class="log-id">LAB 02 // PROCESSAMENTO DSP</span>
-              <span class="log-status-pill active">Disponível Online</span>
-            </div>
-            <h3 class="log-title">Áudio Lab // FX Engine</h3>
-            <p class="log-desc">
-              Estação de efeitos de áudio no browser: faça upload de qualquer gravação, visualize o osciloscópio e a forma de onda em 60fps e aplique Reverb, Delay, Distorção, Lo-Fi ou Bass Boost. Exportação direta em MP3 com processamento local.
-            </p>
-            <div class="tech-tags">
-              <span>Web Audio API</span><span>Canvas 60fps</span><span>OfflineAudioContext</span><span>Lame.js</span>
-            </div>
+          <div style="display: flex; gap: 20px;">
+            <a href="#topo" class="footer-link">Voltar ao topo ↑</a>
+            <span style="color: var(--text-tertiary);">Feito com engenharia e código limpo.</span>
           </div>
-          <a href="audio-lab/index.html" target="_blank" rel="noopener" class="card-action-link">
-            Executar no navegador ↗
-          </a>
         </div>
-
-        <!-- PROJETO 03: HARDWARE MIDI -->
-        <div class="log-card">
-          <div>
-            <div class="log-header">
-              <span class="log-id">LAB 03 // PROJETO FÍSICO</span>
-              <span class="log-status-pill">Em Bancada</span>
-            </div>
-            <h3 class="log-title">Controlador MIDI de Pé (ManoLabs)</h3>
-            <p class="log-desc">
-              Dispositivo físico em construção com chassi ergonômico, 20 botões arcade com diodos anti-ghosting, display LCD I2C e firmware MicroPython nativo USB para acompanhamento dinâmico de pads e backing tracks.
-            </p>
-            <div class="tech-tags">
-              <span>Raspberry Pi Pico 2</span><span>CircuitPython / MicroPython</span><span>Matriz 3x7</span><span>MDF / 3D</span>
-            </div>
-          </div>
-          <span style="display: inline-block; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-label);">
-            Fase de testes e montagem física
-          </span>
-        </div>
-
       </div>
-    </section>
-
-    <!-- CONTATO & NOVOS PROJETOS -->
-    <section class="glass-panel" id="contato" style="margin-top: 2rem;">
-      <div class="section-header" style="margin-bottom: 1.4rem;">
-        <span class="section-label">Atendimento & Parcerias</span>
-        <h2 class="section-title"><span class="section-index">—</span> Contato Direto</h2>
-      </div>
-
-      <p class="contact-text">
-        Precisa de um assistente de inteligência artificial para o acervo da sua empresa, quer encomendar uma automação sob medida ou trocar uma ideia sobre engenharia de hardware e música? Entre em contato direto com quem desenvolve:
-      </p>
-
-      <div class="contact-grid">
-        <a href="https://wa.me/5587988000000?text=Ol%C3%A1%20Emanoel,%20vi%20o%20site%20da%20ManoLabs%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" class="contact-card">
-          <span class="contact-card-type">MENSAGEM DIRETA</span>
-          <span class="contact-card-title">WhatsApp</span>
-          <span class="contact-card-desc">Iniciar conversa ↗</span>
-        </a>
-
-        <a href="mailto:emanoelfls.dev@gmail.com" target="_blank" rel="noopener" class="contact-card">
-          <span class="contact-card-type">E-MAIL OFICIAL</span>
-          <span class="contact-card-title">emanoelfls.dev@gmail.com</span>
-          <span class="contact-card-desc">Enviar mensagem ↗</span>
-        </a>
-
-        <a href="https://github.com/emanoelferreirals" target="_blank" rel="noopener" class="contact-card">
-          <span class="contact-card-type">CÓDIGO & FIRMWARES</span>
-          <span class="contact-card-title">GitHub</span>
-          <span class="contact-card-desc">@emanoelferreirals ↗</span>
-        </a>
-
-        <a href="https://instagram.com/manolabsoficial" target="_blank" rel="noopener" class="contact-card">
-          <span class="contact-card-type">BASTIDORES & ATUALIZAÇÕES</span>
-          <span class="contact-card-title">Instagram</span>
-          <span class="contact-card-desc">@manolabsoficial ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- CONSOLE DE OPERAÇÕES MANOLABS -->
-    <div class="console-panel">
-      <div class="console-header">
-        <div class="console-dots">
-          <span class="console-dot pink"></span>
-          <span class="console-dot cyan"></span>
-          <span class="console-dot green"></span>
-        </div>
-        <span class="console-title">MANOLABS // LIVE CONSOLE</span>
-      </div>
-      <div class="console-body">
-        <span class="prompt">manolabs:~$</span>
-        <span id="typedText"></span><span class="cursor">█</span>
-      </div>
-    </div>
-
-    <!-- RODAPÉ -->
-    <p class="footer-copy">
-      © MANOLABS — 2026 // Salgueiro - PE // Engenharia, Automação & Hardware
-    </p>
+    </footer>
 
   </div>
 
-  <!-- Scripts -->
-  <script src="js/typewriter.js"></script>
+  <!-- Scripts: 3D Neural Brain + Interações & Animações -->
+  <script src="js/brain.js"></script>
+  <script src="js/main.js"></script>
 
 </body>
 </html>
