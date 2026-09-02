@@ -102,118 +102,97 @@ function initNavbar() {
 }
 
 /* ---------------------------------------------------------
-   3. DEMO BLOCK TABS & DSP AUDIO VISUALIZER
+   3. DEMO BLOCK 3D OVERLAPPING DECK & WORKFLOW SYNC
    --------------------------------------------------------- */
 function initDemoBlock() {
-  const tabBtns = document.querySelectorAll('.demo-tab-btn');
-  const tabPanes = document.querySelectorAll('.demo-pane');
-  const audioCanvas = document.getElementById('demoAudioCanvas');
+  const nodeCards = document.querySelectorAll('.workflow-node-card');
+  const deckCards = document.querySelectorAll('.deck-card');
+  const stage = document.getElementById('isometricDeckStage');
 
-  // Tab switching
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
-      
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabPanes.forEach(p => p.classList.remove('active'));
+  if (!nodeCards.length || !deckCards.length) return;
 
-      btn.classList.add('active');
-      const targetPane = document.getElementById(target);
-      if (targetPane) targetPane.classList.add('active');
-    });
-  });
+  let activeIndex = 0;
+  let autoTimer = null;
+  let isHovered = false;
 
-  // DSP Audio Wave Simulation
-  if (audioCanvas) {
-    const ctx = audioCanvas.getContext('2d');
-    let width = audioCanvas.width = audioCanvas.parentElement.offsetWidth || 500;
-    let height = audioCanvas.height = 140;
+  function setActiveStage(index) {
+    activeIndex = index;
+    const total = deckCards.length;
 
-    window.addEventListener('resize', () => {
-      width = audioCanvas.width = audioCanvas.parentElement.offsetWidth || 500;
-      height = audioCanvas.height = 140;
+    // Atualiza nós da coluna da esquerda
+    nodeCards.forEach((node, idx) => {
+      if (idx === index) {
+        node.classList.add('active');
+      } else {
+        node.classList.remove('active');
+      }
     });
 
-    let phase = 0;
-    let harmonics = [
-      { freq: 0.02, amp: 28, speed: 0.04 },
-      { freq: 0.05, amp: 14, speed: 0.07 },
-      { freq: 0.09, amp: 8, speed: 0.09 }
-    ];
-
-    function drawAudioWave() {
-      ctx.clearRect(0, 0, width, height);
-
-      // Grid background lines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < width; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
+    // Atualiza posições e profundidade 3D dos cards sobrepostos
+    deckCards.forEach((card, idx) => {
+      const offset = (idx - index + total) % total;
+      card.setAttribute('data-offset', offset);
+      if (offset === 0) {
+        card.classList.add('active');
+      } else {
+        card.classList.remove('active');
       }
-      ctx.beginPath();
-      ctx.moveTo(0, height / 2);
-      ctx.lineTo(width, height / 2);
-      ctx.stroke();
-
-      // Main audio harmonic curve (ManoLabs Cyan / Blue)
-      ctx.beginPath();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = '#00E5FF';
-
-      for (let x = 0; x < width; x++) {
-        let y = height / 2;
-        harmonics.forEach(h => {
-          y += Math.sin(x * h.freq + phase * h.speed) * h.amp;
-        });
-
-        // Center envelope attenuation
-        const envelope = Math.sin((x / width) * Math.PI);
-        const modulatedY = height / 2 + (y - height / 2) * envelope;
-
-        if (x === 0) ctx.moveTo(x, modulatedY);
-        else ctx.lineTo(x, modulatedY);
-      }
-      ctx.stroke();
-
-      // Second harmonic (ManoLabs Pink Pitch-Shifted)
-      ctx.beginPath();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = 'rgba(242, 7, 160, 0.75)';
-      for (let x = 0; x < width; x++) {
-        let y = height / 2;
-        harmonics.forEach(h => {
-          y += Math.cos(x * h.freq * 1.5 + phase * h.speed * 1.2) * (h.amp * 0.7);
-        });
-        const envelope = Math.sin((x / width) * Math.PI);
-        const modulatedY = height / 2 + (y - height / 2) * envelope;
-
-        if (x === 0) ctx.moveTo(x, modulatedY);
-        else ctx.lineTo(x, modulatedY);
-      }
-      ctx.stroke();
-
-      phase += 1;
-      requestAnimationFrame(drawAudioWave);
-    }
-
-    requestAnimationFrame(drawAudioWave);
+    });
   }
 
-  // Interactive MIDI Matrix buttons in Demo
-  const midiButtons = document.querySelectorAll('.midi-demo-btn');
-  midiButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      btn.classList.toggle('active');
-      const note = btn.getAttribute('data-note') || 'C4';
-      const statusEl = document.getElementById('midiActiveNote');
-      if (statusEl) {
-        statusEl.textContent = `NOTA ATIVA // ${note} (CH 1 — CC 64)`;
-      }
+  // Interatividade nos nós da lista
+  nodeCards.forEach((node, idx) => {
+    node.addEventListener('click', () => {
+      setActiveStage(idx);
+      resetAutoTimer();
+    });
+    node.addEventListener('mouseenter', () => {
+      setActiveStage(idx);
+      isHovered = true;
+    });
+    node.addEventListener('mouseleave', () => {
+      isHovered = false;
     });
   });
+
+  // Interatividade ao clicar em qualquer card no deck 3D
+  deckCards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      setActiveStage(idx);
+      resetAutoTimer();
+    });
+    card.addEventListener('mouseenter', () => {
+      isHovered = true;
+    });
+    card.addEventListener('mouseleave', () => {
+      isHovered = false;
+    });
+  });
+
+  if (stage) {
+    stage.addEventListener('mouseenter', () => { isHovered = true; });
+    stage.addEventListener('mouseleave', () => { isHovered = false; });
+  }
+
+  // Inicializa offsets dos cards 3D
+  setActiveStage(0);
+
+  // Ciclo automático suave a cada 4 segundos
+  function startAutoCycle() {
+    autoTimer = setInterval(() => {
+      if (!isHovered) {
+        const nextIndex = (activeIndex + 1) % nodeCards.length;
+        setActiveStage(nextIndex);
+      }
+    }, 4000);
+  }
+
+  function resetAutoTimer() {
+    clearInterval(autoTimer);
+    startAutoCycle();
+  }
+
+  startAutoCycle();
 }
 
 /* ---------------------------------------------------------

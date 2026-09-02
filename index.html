@@ -111,7 +111,7 @@
               <svg id="brainSvg" viewBox="0 0 1024 838" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rede Neural — Atividade Cerebral"></svg>
               <div class="brain-hint">
                 <span class="brain-hint-dot"></span>
-                <span>SEGUNDO CÉREBRO // ATIVIDADE CEREBRAL</span>
+                <span>Interligando suas ideias</span>
               </div>
             </div>
           </div>
@@ -121,7 +121,7 @@
             <div class="hero-status-wrap">
               <div class="badge-pill">
                 <span class="badge-dot"></span>
-                <span>SISTEMA INTELIGENTE // SALGUEIRO - PE // MANOLABS CORE</span>
+                <span>Automação e Inteligência • Salgueiro, PE</span>
               </div>
             </div>
 
@@ -149,57 +149,71 @@
     </section>
 
     <!-- ==========================================================
-         SEÇÃO DE ANIMAÇÃO: DA SOBRECARGA AO SEGUNDO CÉREBRO
+         SEÇÃO DE TRANSFORMAÇÃO: DA SOBRECARGA AO SEGUNDO CÉREBRO
          ========================================================== -->
     <section class="story-animation-section" id="transformacao">
       <div class="container-wide">
 
-        <!-- Cabeçalho Editorial -->
-        <div class="section-header text-center reveal-on-scroll">
-          <div class="badge-pill">
-            <span class="badge-dot"></span>
-            <span>DA SOBRECARGA À POTENCIALIZAÇÃO</span>
-          </div>
-          <h2 class="section-title">O que acontece quando você organiza o caos</h2>
-          <p class="section-subtitle">
-            De dezenas de tarefas desconectadas na sua mente para um Segundo Cérebro trabalhando na palma da sua mão.
-          </p>
-        </div>
+        <!-- Grid Lado a Lado: Copy à Esquerda + Animação à Direita -->
+        <div class="transformation-grid reveal-on-scroll">
 
-        <!-- Palco Dark Glass com Canvas Interativo -->
-        <div class="story-stage-frame reveal-on-scroll">
-
-          <!-- Header da Telemetria e Status -->
-          <div class="story-stage-header">
-            <div class="story-status-badge" id="storyLiveStatus">
-              <span class="badge-dot" style="background:#F207A0;box-shadow:0 0 8px #F207A0;"></span>
-              SOBRECARGA MENTAL // 10 FLUXOS DESCONEXOS
+          <!-- Coluna 1: Copy Editorial -->
+          <div class="transformation-content">
+            <div class="badge-pill">
+              <span class="badge-dot"></span>
+              <span>DA SOBRECARGA À POTENCIALIZAÇÃO</span>
             </div>
-            <div class="badge-pill" style="font-size: 0.72rem;">
-              <span>TRANSFORMAÇÃO EM TEMPO REAL</span>
+
+            <h2 class="transformation-title">
+              O que acontece quando você organiza o caos
+            </h2>
+
+            <p class="transformation-subtitle">
+              De dezenas de tarefas desconectadas na sua mente para um Segundo Cérebro trabalhando na palma da sua mão.
+            </p>
+
+            <div class="transformation-highlights">
+              <div class="transformation-item">
+                <div class="transformation-item-icon blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div>
+                  <h4 class="transformation-item-title">Eliminação do Ruído Mental</h4>
+                  <p class="transformation-item-desc">Tudo o que sobrecarrega a sua rotina é estruturado em uma base semântica privada.</p>
+                </div>
+              </div>
+
+              <div class="transformation-item">
+                <div class="transformation-item-icon cyan">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                  <h4 class="transformation-item-title">Segundo Cérebro em Ação</h4>
+                  <p class="transformation-item-desc">Autonomia e foco para executar o que realmente importa com respostas instantâneas.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Barra de Progresso da Linha do Tempo -->
-          <div class="story-progress-wrap">
-            <div class="story-progress-fill" id="storyProgressFill"></div>
-          </div>
-
-          <!-- Canvas da Animação -->
-          <div class="story-canvas-container">
-            <canvas id="transformationCanvas"></canvas>
-          </div>
-
-          <!-- Barra de Controles na Base -->
-          <div class="story-controls-bar">
-            <div class="story-buttons-group">
-              <button class="story-control-btn active" id="btnStoryChaos">01 // O Caos Mental</button>
-              <button class="story-control-btn" id="btnStorySynthesis">02 // A Síntese</button>
-              <button class="story-control-btn" id="btnStoryBrain">03 // Segundo Cérebro (Na Mão)</button>
-              <button class="story-control-btn" id="btnStoryTogglePlay">⏸ Pausar</button>
-            </div>
-            <div class="story-caption-info">
-              // PASSE O MOUSE OU CLIQUE NOS BOTÕES PARA NAVEGAR NA HISTÓRIA
+          <!-- Coluna 2: Animação em Loop Contínuo -->
+          <div class="transformation-visual-col">
+            <div class="transformation-visual" id="storyVideoContainer">
+              <video 
+                id="storyAnimationVideo" 
+                class="transformation-video"
+                autoplay 
+                loop 
+                muted 
+                playsinline
+                disablepictureinpicture
+                disableremoteplayback
+                preload="auto"
+                aria-label="Animação da transformação ao segundo cérebro"
+              >
+                <source src="video/animacao-personagem.webm" type="video/webm">
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+              <div class="transformation-glow" aria-hidden="true"></div>
             </div>
           </div>
 
@@ -209,7 +223,7 @@
     </section>
 
     <!-- ==========================================================
-         BLOCO DE DEMONSTRAÇÃO INTERATIVA (ESTILO GOOGLE ANTIGRAVITY)
+         BLOCO DE DEMONSTRAÇÃO INTERATIVA
          ========================================================== -->
     <section class="demo-section" id="demonstracao">
       <div class="container-wide">
@@ -224,117 +238,151 @@
             <div class="demo-particle cyan"></div>
           </div>
 
-          <!-- Header da Demonstração & Abas Interativas -->
-          <div class="demo-header">
-            <div class="demo-tabs">
-              <button class="demo-tab-btn active" data-tab="tab-ai">
-                01 // Segundo Cérebro RAG
-              </button>
-              <button class="demo-tab-btn" data-tab="tab-dsp">
-                02 // Telemetria & DSP Lab
-              </button>
-            </div>
+          <!-- Grid com Explicações Claras à Esquerda + Visualizador Completo à Direita -->
+          <div class="demo-grid">
 
-            <div class="demo-live-badge">
-              <span class="badge-dot" style="background-color: var(--color-cyan); box-shadow: 0 0 8px var(--color-cyan);"></span>
-              <span>LIVE TELEMETRY // SALGUEIRO CORE NODE 01</span>
-            </div>
-          </div>
-
-          <!-- Corpo da Demonstração -->
-          <div class="demo-body">
-
-            <!-- ABA 01: SEGUNDO CÉREBRO RAG & WORKFLOW -->
-            <div class="demo-pane active" id="tab-ai">
-              <!-- Fluxo visual de nós com latência instantânea -->
-              <div class="demo-ai-workflow">
-                <div class="workflow-node">
+            <!-- Coluna 1: Explicação Acessível e Técnica dos 4 Pilares -->
+            <div class="demo-workflow-col">
+              <div class="demo-workflow-list" id="demoWorkflowList">
+                
+                <!-- PILAR 01: WHATSAPP & TELEGRAM -->
+                <div class="workflow-node-card active" data-stage="0">
                   <div class="workflow-icon-wrap blue">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   </div>
-                  <div>
-                    <div class="workflow-title">Entrada WhatsApp / Telegram B2B</div>
-                    <div class="workflow-desc">Pergunta da equipe ou cliente sobre contrato e projeto ativo</div>
+                  <div class="workflow-text-content">
+                    <div class="workflow-title">
+                      <span>1. Comunicação Direta via WhatsApp e Telegram</span>
+                    </div>
+                    <p class="workflow-desc">Ponto de contato natural: você e sua equipe enviam mensagens de texto, gravações de áudio e arquivos diretamente pelo aplicativo que já usam diariamente, sem barreiras de uso.</p>
                   </div>
                   <div class="workflow-time">14ms</div>
                 </div>
 
-                <div class="workflow-node">
+                <!-- PILAR 02: MOTORES IA -->
+                <div class="workflow-node-card" data-stage="1">
                   <div class="workflow-icon-wrap pink">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </div>
-                  <div>
-                    <div class="workflow-title">ManoLabs RAG // Busca Vetorial Local</div>
-                    <div class="workflow-desc">Consulta semântica imediata em base de dados e documentos privados</div>
+                  <div class="workflow-text-content">
+                    <div class="workflow-title">
+                      <span>2. Motores de Inteligência Artificial Integrados</span>
+                    </div>
+                    <p class="workflow-desc">Processamento inteligente nos bastidores: os melhores modelos (ChatGPT, Gemini e Claude) atuam em conjunto para compreender o contexto, resumir demandas e raciocinar sobre suas informações.</p>
+                  </div>
+                  <div class="workflow-time">Multi-IA</div>
+                </div>
+
+                <!-- PILAR 03: GRAFO NEURAL E BUSCA VETORIAL -->
+                <div class="workflow-node-card" data-stage="2">
+                  <div class="workflow-icon-wrap purple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="6" y1="9" x2="6" y2="15"/><line x1="18" y1="9" x2="18" y2="15"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+                  </div>
+                  <div class="workflow-text-content">
+                    <div class="workflow-title">
+                      <span>3. Grafo de Conexões e Busca Vetorial</span>
+                    </div>
+                    <p class="workflow-desc">Mapeamento em rede relacional: o sistema cruza contratos, notas, histórico e tarefas para encontrar com precisão exata qualquer dado arquivado, em questão de milissegundos.</p>
                   </div>
                   <div class="workflow-time">82ms</div>
                 </div>
 
-                <div class="workflow-node">
+                <!-- PILAR 04: OBSIDIAN -->
+                <div class="workflow-node-card" data-stage="3">
                   <div class="workflow-icon-wrap green">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M14 9h4"/><path d="M14 15h4"/></svg>
                   </div>
-                  <div>
-                    <div class="workflow-title">Síntese Estruturada & Ação Validada</div>
-                    <div class="workflow-desc">Retorno instantâneo com resposta precisa e prioridades atualizadas</div>
+                  <div class="workflow-text-content">
+                    <div class="workflow-title">
+                      <span>4. Base de Conhecimento Central no Obsidian</span>
+                    </div>
+                    <p class="workflow-desc">Armazenamento privado e seguro em formato aberto (Markdown). Suas notas e documentos pertencem 100% a você, com sincronização contínua entre computador e celular.</p>
                   </div>
                   <div class="workflow-time">184ms</div>
                 </div>
-              </div>
 
-              <!-- Preview de Chat Interativo do Segundo Cérebro -->
-              <div class="demo-chat-preview">
-                <div class="chat-bubble user">
-                  Qual a prioridade de entrega da sprint do projeto Alpha e o prazo da cláusula 8?
-                </div>
-                <div class="chat-bubble bot">
-                  <div class="chat-bot-header">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span>MANOLABS AGENT // SEGUNDO CÉREBRO</span>
+              </div>
+            </div>
+
+            <!-- Coluna 2: Sobreposições Inclinadas 3D com Animação Automática -->
+            <div class="demo-deck-col">
+              <div class="isometric-deck-stage" id="isometricDeckStage">
+
+                <!-- CARD 0: TELEGRAM -->
+                <div class="deck-card active" data-index="0" data-offset="0">
+                  <div class="deck-card-topbar">
+                    <div class="deck-card-badge">
+                      <span class="dot"></span>
+                      <span>Interface de Entrada • Telegram e WhatsApp</span>
+                    </div>
+                    <span>Etapa 01</span>
                   </div>
-                  Prioridade 01: <strong>Validação do firmware DSP</strong> até sexta. Conforme a <strong>Cláusula 8.2</strong> do contrato, o prazo de carência é de <strong>60 dias</strong> com reajuste pelo <strong>IPCA</strong>.
+                  <div class="deck-card-media">
+                    <img src="img/showcase/telegran-enviar-mensagem.webp" alt="Interface de envio de mensagens no Telegram" loading="lazy">
+                  </div>
+                  <div class="deck-card-footer">
+                    <span>Comunicação direta na palma da mão</span>
+                    <span class="tag">Latência 14ms</span>
+                  </div>
                 </div>
+
+                <!-- CARD 1: CHATGPT / GEMINI / CLAUDE -->
+                <div class="deck-card" data-index="1" data-offset="1">
+                  <div class="deck-card-topbar">
+                    <div class="deck-card-badge">
+                      <span class="dot" style="background:#F207A0;box-shadow:0 0 6px #F207A0;"></span>
+                      <span>Inteligência Artificial • ChatGPT, Gemini e Claude</span>
+                    </div>
+                    <span>Etapa 02</span>
+                  </div>
+                  <div class="deck-card-media">
+                    <img src="img/showcase/chatgpt-gemini-claude.webp" alt="Assistentes de IA ChatGPT, Gemini e Claude" loading="lazy">
+                  </div>
+                  <div class="deck-card-footer">
+                    <span>Orquestração multi-modelo de alto desempenho</span>
+                    <span class="tag" style="color:#F207A0;">Processamento</span>
+                  </div>
+                </div>
+
+                <!-- CARD 2: OBSIDIAN GRAPH -->
+                <div class="deck-card" data-index="2" data-offset="2">
+                  <div class="deck-card-topbar">
+                    <div class="deck-card-badge">
+                      <span class="dot" style="background:#A855F7;box-shadow:0 0 6px #A855F7;"></span>
+                      <span>Grafo de Conhecimento • Conexões Semânticas</span>
+                    </div>
+                    <span>Etapa 03</span>
+                  </div>
+                  <div class="deck-card-media">
+                    <img src="img/showcase/obsidian-ligacoes.webp" alt="Mapa de conexões em teia no Obsidian" loading="lazy">
+                  </div>
+                  <div class="deck-card-footer">
+                    <span>Busca vetorial e correlações semânticas</span>
+                    <span class="tag" style="color:#A855F7;">Indexação 82ms</span>
+                  </div>
+                </div>
+
+                <!-- CARD 3: OBSIDIAN WORKSPACE -->
+                <div class="deck-card" data-index="3" data-offset="3">
+                  <div class="deck-card-topbar">
+                    <div class="deck-card-badge">
+                      <span class="dot" style="background:#10B981;box-shadow:0 0 6px #10B981;"></span>
+                      <span>Obsidian • Base de Conhecimento Privada</span>
+                    </div>
+                    <span>Etapa 04</span>
+                  </div>
+                  <div class="deck-card-media">
+                    <img src="img/showcase/obsidian-tela.webp" alt="Interface completa do Obsidian com gráfico e notas diárias" loading="lazy">
+                  </div>
+                  <div class="deck-card-footer">
+                    <span>Armazenamento local em Markdown sincronizado</span>
+                    <span class="tag" style="color:#10B981;">Síntese 184ms</span>
+                  </div>
+                </div>
+
               </div>
             </div>
 
-            <!-- ABA 02: DSP AUDIO & HARDWARE LAB -->
-            <div class="demo-pane" id="tab-dsp">
-              <!-- Visualizador de Áudio Osciloscópio -->
-              <div class="dsp-visualizer-box">
-                <div class="dsp-box-title">
-                  <span>OSCILOSCÓPIO DSP // HARMONIZER RP2350</span>
-                  <span style="color: var(--color-cyan);">440.0 Hz (LÁ) // TELEMETRIA AO VIVO</span>
-                </div>
-                <canvas id="demoAudioCanvas"></canvas>
-              </div>
-
-              <!-- Matriz MIDI 3x7 Interativa -->
-              <div class="midi-matrix-box">
-                <div class="dsp-box-title">
-                  <span id="midiActiveNote">MATRIZ DE PÉ 3x7 // TOQUE PARA ATIVAR</span>
-                  <span style="color: var(--color-pink);">LATÊNCIA &lt; 1.8ms</span>
-                </div>
-                <div class="midi-grid">
-                  <button class="midi-demo-btn active" data-note="C Major">I (C)</button>
-                  <button class="midi-demo-btn" data-note="D minor">ii (Dm)</button>
-                  <button class="midi-demo-btn" data-note="E minor">iii (Em)</button>
-                  <button class="midi-demo-btn" data-note="F Major">IV (F)</button>
-                  <button class="midi-demo-btn" data-note="G Dominant">V (G7)</button>
-                  <button class="midi-demo-btn" data-note="A minor">vi (Am)</button>
-                  <button class="midi-demo-btn" data-note="B Diminished">vii° (Bdim)</button>
-                  <button class="midi-demo-btn" data-note="VS Mode Trigger">VS MODE</button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Barra Inferior com Informações de Engenharia -->
-          <div class="demo-bottom-bar">
-            <span class="demo-caption">Engenharia sob medida construída do zero // Automação humanizada, RAG e hardware unificados.</span>
-            <a href="como-funciona.html" class="btn-demo-play" title="Assistir Vídeo Explicativo Completo">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </a>
           </div>
 
         </div>
@@ -364,7 +412,7 @@
 
           <!-- 01: NÃO MÁGICA -->
           <div class="pillar-card">
-            <div class="pillar-number">01 // RIGOR TÉCNICO</div>
+            <div class="pillar-number">01. Rigor Técnico</div>
             <h3 class="pillar-title">Não mágica.</h3>
             <p class="pillar-desc">
               Sem promessas irreais ou atalhos ilusórios. Construímos sistemas baseados em lógica, bancos de dados estruturados e engenharia sólida.
@@ -373,7 +421,7 @@
 
           <!-- 02: NÃO COMODISMO -->
           <div class="pillar-card">
-            <div class="pillar-number">02 // AUTONOMIA</div>
+            <div class="pillar-number">02. Autonomia</div>
             <h3 class="pillar-title">Não comodismo.</h3>
             <p class="pillar-desc">
               A tecnologia não é para terceirizar a mente ou substituir o pensamento crítico, mas para eliminar a fricção mecânica e as tarefas repetitivas.
@@ -382,7 +430,7 @@
 
           <!-- 03: POTENCIALIZAÇÃO -->
           <div class="pillar-card highlight">
-            <div class="pillar-number" style="color: var(--color-cyan);">03 // RESULTADO REAL</div>
+            <div class="pillar-number" style="color: var(--color-cyan);">03. Resultado Real</div>
             <h3 class="pillar-title">Potencialização.</h3>
             <p class="pillar-desc">
               Amplificação direta da sua capacidade de raciocínio, memória operacional, síntese e gestão de projetos em tempo recorde.
@@ -394,8 +442,8 @@
         <!-- Box Central: Explicação do Segundo Cérebro -->
         <div class="second-brain-box reveal-on-scroll reveal-delay-1">
           <div class="second-brain-header">
-            <span class="second-brain-tag">// ARQUITETURA OPERACIONAL</span>
-            <span class="badge-pill" style="font-size: 0.72rem;">STATUS: PERSONALIZADO</span>
+            <span class="second-brain-tag">Arquitetura Operacional</span>
+            <span class="badge-pill" style="font-size: 0.72rem;">Solução Sob Medida</span>
           </div>
 
           <p class="second-brain-main-text">
@@ -543,7 +591,7 @@
 
         <div class="footer-bottom">
           <div>
-            © 2026 MANOLABS // Fundado por Emanoel Ferreira — Salgueiro, Pernambuco, Brasil.
+            © 2026 ManoLabs • Fundado por Emanoel Ferreira — Salgueiro, Pernambuco, Brasil.
           </div>
           <div>
             <a href="#topo" class="footer-link">Voltar ao topo ↑</a>
