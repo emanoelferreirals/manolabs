@@ -28,7 +28,7 @@ function initHeroTyping() {
   const titleEl = document.getElementById('heroTypewriter');
   if (!titleEl) return;
 
-  const phrase = 'Automação humanizada';
+  const phrase = 'Automação e Agentes Pessoais';
   let index = 0;
   const speed = 45; // ms per char
 
